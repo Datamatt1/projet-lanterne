@@ -19,7 +19,7 @@ Les deux frères choisissent le gameplay, la direction artistique et le prochain
 1. Chaque frère vérifie que son GitHub et son Git local sont connectés à son propre compte. Chacun ouvre son clone et fait tourner F5.
 2. Le Dot de Matthieu ouvre la petite PR du ticket de démarrage A0. Il fait une seule modification utile et explique le parcours de test.
 3. Le Dot de ton frère récupère la PR, exécute le parcours sur son PC et ajoute à la PR le SHA et son résultat. Il rend le ticket B0 par commentaire.
-4. L’un des frères fusionne. Ensuite, le responsable de l’intégration crée et attribue les deux premières missions parallèles.
+4. La fusion admissible est prioritaire après l’approbation du partenaire sur le SHA courant. Ensuite, répartir les deux premières missions en parallèle.
 5. Les deux Dots commencent depuis le `main` fusionné. Pour une revue locale sur le même PC qu’une tâche en cours, utiliser un worktree de revue distinct.
 
 ## Contrat de mission
@@ -29,7 +29,7 @@ Les deux frères choisissent le gameplay, la direction artistique et le prochain
 - Une branche par tâche, par exemple `feat/12-parcelle`. Préférer une PR courte avec un parcours cohérent. Un ticket interrompu conserve son contexte sur l’issue ou la PR brouillon.
 - Scènes partagées, Input Map, contrats de zones, format de sauvegarde et fichiers centraux ont un responsable temporaire désigné dans le ticket. Un seul Dot écrit ces fichiers pendant la mission. Les zones indépendantes sont développées dans des fichiers séparés.
 - Quand `main` bouge, actualiser la branche selon les règles de l’équipe, puis rejouer les critères touchés. En conflit sur une scène, reconstituer le résultat dans Godot et vérifier le rendu.
-- La PR contient comportement attendu, procédure, tests effectués, observations et limites. Le relecteur teste le commit courant et répond avec résultat, éventuels bloqueurs et étapes pour les reproduire. Une personne fusionne après revue.
+- La PR contient comportement attendu, procédure, tests effectués, observations et limites. Le relecteur teste le commit courant et répond avec résultat, éventuels bloqueurs et étapes pour les reproduire. Un Dot peut fusionner ce SHA après revue indépendante, sans blocage et avec les contrôles requis au vert.
 - Utiliser GitHub Projects si souhaité pour les colonnes **Prêt**, **En cours**, **En revue**, **Bloqué**, **Terminé**. En l’absence de tableau, l’assignation, les commentaires et la PR restent suffisants.
 
 ## Autonomie
