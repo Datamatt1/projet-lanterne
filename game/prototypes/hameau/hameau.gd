@@ -1,6 +1,7 @@
 extends "res://Diorama.gd"
 ## Extension d'essai non intégrée à F5 : garde les volumes et la lumière de la référence.
 const Foyer = preload("res://prototypes/premiere_soiree/foyer_state.gd")
+const Save = preload("res://prototypes/hameau/foyer_save.gd")
 const HOME := Vector3(-11.15,0.02,8.40)
 const NORTH_BRIDGE := -9.9
 const PLACES := [
@@ -17,6 +18,12 @@ var world_props: Dictionary = {}
 var action_hint: Label
 var pocket: Label
 var outcome: Label
+var save_info: Label
+var save_store: RefCounted
+var save_state := "new"
+var save_mode := ""
+var left_lantern := false
+var annexe_built := false
 
 func _ready() -> void:
 	camera_size=16.5
@@ -27,6 +34,30 @@ func _ready() -> void:
 	if "--recette-hameau" in OS.get_cmdline_user_args():
 		mode_test=true
 		run_world_check.call_deferred()
+	else:
+		var user_args := OS.get_cmdline_user_args()
+		for value in user_args:
+			if value.begins_with("--recette-foyer-save="):
+				save_mode=value.get_slice("=",1)
+		var filename := "user://Hameau_Prototype/foyer_v1.json"
+		if not save_mode.is_empty():
+			filename=OS.get_environment("HAMEAU_SAVE_TEST_PATH")
+			if filename.is_empty() or not filename.is_absolute_path() or filename.begins_with("user://"):
+				push_error("La recette sauvegarde requiert un emplacement temporaire isolé.")
+				get_tree().quit(4)
+				return
+		save_store=Save.new(filename)
+		save_state=save_store.load_into(foyer)
+		restore_visuals()
+		match save_state:
+			"main": save_info.text="Foyer retrouvé · sauvegarde automatique"
+			"backup": save_info.text="Copie de secours reprise"
+			"staged": save_info.text="Écriture interrompue : reprise du dernier état complet"
+			"invalid": save_info.text="Fichier illisible conservé · sauvegarde désactivée"
+			_: save_info.text="Nouvelle partie · sauvegarde automatique"
+		if not save_mode.is_empty():
+			mode_test=true
+			run_save_check.call_deferred()
 
 func aim_camera(delta: float) -> void:
 	camera_yaw=lerp_angle(camera_yaw,yaw_goal,minf(delta*5.2,1.0))
@@ -131,6 +162,7 @@ func make_ui() -> void:
 	pocket=line(column,"",16,"#f2dfc5")
 	action_hint=line(column,"",16,"#f5d5ab")
 	outcome=line(column,"Le foyer est au sud-ouest. Suis les lanternes vers le bois ou le bourg.",14,"#d8cbde")
+	save_info=line(column,"",14,"#d4bea1")
 	update_stock()
 
 func line(column: VBoxContainer,text: String,size: int,color: String) -> Label:
@@ -175,23 +207,30 @@ func use_site() -> void:
 	var row:=near_site()
 	if row.is_empty():
 		return
+	var changed := false
 	match row.kind:
 		&"wood",&"stone":
 			if foyer.harvest(row.id,row.kind,row.count):
-				world_props[row.id].hide()
+				changed=true
 				outcome.text="Une ressource de plus pour le foyer."
 		&"craft":
-			outcome.text="Lanterne fabriquée : apporte-la à la porte." if foyer.craft() else "Il faut 2 bois et 1 pierre pour fabriquer une lanterne."
+			changed=foyer.craft()
+			outcome.text="Lanterne fabriquée : apporte-la à la porte." if changed else "Il faut 2 bois et 1 pierre pour fabriquer une lanterne."
 		&"place":
 			if foyer.place_lantern():
-				paper_lantern(row.p,0.94)
+				changed=true
 				outcome.text="Ta porte te sert de repère dans la nuit."
 		&"extend":
 			if foyer.extend_house():
-				house(Vector3(-14.6,0,10.52),Vector2(1.48,1.62),"8b665f","d4b193","72574d","Appentis")
+				changed=true
 				outcome.text="Le premier appentis est construit."
 			elif !foyer.extended:
 				outcome.text="Pose la lanterne puis ramène 3 bois et 1 pierre."
+	if changed:
+		restore_visuals()
+		if is_instance_valid(save_store) and save_state!="invalid":
+			var err: Error=save_store.write(foyer)
+			save_info.text="Foyer sauvegardé" if err==OK else "Sauvegarde impossible · la dernière copie reste protégée"
 	update_stock()
 
 func test_site(index: int) -> void:
@@ -245,6 +284,50 @@ func run_world_check() -> void:
 	var out:=OS.get_environment("HAMEAU_LOG")
 	if not out.is_empty():
 		var f:=FileAccess.open(out,FileAccess.WRITE)
+		if f:
+			f.store_string("\n".join(log_lines)+"\n")
+	get_tree().quit(1 if log_lines.any(func(v:String)->bool:return v.begins_with("ECHEC")) else 0)
+
+
+func restore_visuals() -> void:
+	for id in foyer.harvested:
+		if world_props.has(id):
+			world_props[id].hide()
+	if foyer.lantern_placed and not left_lantern:
+		paper_lantern(PLACES[5].p,0.94)
+		left_lantern=true
+	if foyer.extended and not annexe_built:
+		house(Vector3(-14.6,0,10.52),Vector2(1.48,1.62),"8b665f","d4b193","72574d","Appentis")
+		annexe_built=true
+	update_stock()
+
+func run_save_check() -> void:
+	await get_tree().physics_frame
+	match save_mode:
+		"write":
+			check("première partie sans fichier",save_state=="new" and foyer.wood==0)
+			await test_site(4)
+			check("refus ne déclenche pas d’écriture",not FileAccess.file_exists(save_store.path))
+			for idx in range(7):
+				await test_site(idx)
+			check("état sauvegardé après l’appentis",save_store.load_into(Foyer.new())=="main" and foyer.extended)
+			check("copie précédente valide",not save_store.read_valid(save_store.path+".bak").is_empty())
+		"reload":
+			check("nouvelle exécution reprend le fichier",save_state=="main")
+			check("stock et récoltes restaurés",foyer.wood==1 and foyer.stone==0 and foyer.harvested.size()==4 and not world_props[&"branche_1"].visible)
+			check("lanterne et appentis réapparus",left_lantern and annexe_built)
+		"backup":
+			check("JSON abîmé : copie précédente reprise",save_state=="backup")
+			check("copie avant l’appentis, lanterne intacte",left_lantern and not annexe_built and foyer.wood==4 and foyer.stone==1)
+		"bad":
+			check("aucun fichier valable : départ protégé",save_state=="invalid" and foyer.wood==0)
+			await test_site(0)
+			check("le fichier invalide n’est pas écrasé",FileAccess.get_file_as_string(save_store.path)=="illisible")
+		_:
+			check("mode de test connu",false)
+	var o:=OS.get_environment("HAMEAU_LOG")
+	if not o.is_empty():
+		var f:=FileAccess.open(o,FileAccess.WRITE)
 		if f:
 			f.store_string("\n".join(log_lines)+"\n")
 	get_tree().quit(1 if log_lines.any(func(v:String)->bool:return v.begins_with("ECHEC")) else 0)
