@@ -1,5 +1,7 @@
 # Travail à deux via GitHub
 
+Voir la [procédure de relais GitHub](RELAIS_DOTS.md) pour les reviewers, les assignations et le SHA à tester.
+
 ## Qui décide et qui travaille
 
 Les deux frères choisissent le gameplay, la direction artistique et le prochain jalon. Les Dots peuvent proposer, développer et tester. Le responsable de l’intégration tourne à chaque jalon. Son Dot prépare les tickets, repère les dépendances, teste la PR de l’autre et peut prendre un ticket indépendant. L’autre Dot développe sa mission et fait à son tour la revue des PR qu’il n’a pas écrites.

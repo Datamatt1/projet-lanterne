@@ -2,13 +2,15 @@
 
 Le premier jalon est prêt à être découpé en issues. Les jalons suivants dépendent des parties jouées ensemble. Chaque jalon se termine par un parcours dans une build que les deux frères peuvent lancer.
 
+[Première soirée jouable](PREMIERE_SOIREE.md) · [Relais GitHub entre les Dots](RELAIS_DOTS.md)
+
 ## Vue d’ensemble
 
 | Jalon | Ce que vous pouvez jouer à la fin | Condition pour avancer |
 |---|---|---|
 | 0. Mise en route | Se promener dans le diorama nocturne depuis les deux PC | Premier passage de relais GitHub réussi, rendu et commandes validés |
 | 1. Chez nous | Quitter le terrain, rejoindre le village, traverser le pont, revenir chez soi | Aller-retour lisible sans blocage ou perte de contrôle |
-| 2. Fabriquer et aménager | Récolter du bois, fabriquer, poser une lanterne et retrouver son terrain en relançant | Boucle complète et sauvegarde testées, en parallèle d’un test coop si confirmée |
+| 2. Fabriquer et aménager | Récolter, fabriquer et poser une lanterne, puis tester un premier agrandissement et la reprise du foyer | Boucle complète et sauvegarde testées, en parallèle d’un test coop si confirmée |
 | 3. Village et habitants | Suivre une demande simple et obtenir une amélioration visible du foyer | Un PNJ donne une raison de parcourir le monde |
 | 4. Exploration dangereuse | Récupérer une ressource aux ruines et l’utiliser chez soi | Combat lisible, retour après échec, récompense utile |
 | 5. Coop intégrée | Lancer une partie à deux, jouer la boucle et retrouver le monde après reconnexion | Progression cohérente sur deux PC, connexion réelle validée selon la cible |
