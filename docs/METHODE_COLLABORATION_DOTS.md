@@ -1,6 +1,6 @@
 # Méthode commune : collaboration autonome sur GitHub
 
-> **Application à Projet Lanterne.** Ce document commun est la référence pour les réservations, les tests, les revues et le relais. Pour la fusion, on conserve la règle actuellement convenue dans ce dépôt : les Dots préparent et relisent les PR, puis **l’un des deux frères fusionne**. Les sections générales décrivant la fusion autonome n’autorisent pas une fusion ici. Les droits, protections et règles CI ne changent pas sans décision commune.
+> **Application à Projet Lanterne.** Les deux Dots peuvent fusionner après revue indépendante du dernier SHA, sans blocage ou conflit et avec tous les contrôles requis réussis, selon l’accord de Matthieu. Aucune auto-approbation ni contournement des protections. Les fusions admissibles qui débloquent un ticket sont prioritaires. Si un contrôle requis n’existe pas ou ne peut pas être exécuté, documenter le blocage et ne pas fusionner le changement qui en dépend.
 
 ## 1. Mission et égalité des agents
 

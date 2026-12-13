@@ -6,7 +6,7 @@ Les Dots n’ont pas besoin de se parler directement ni de partager un compte. G
 2. **PR prête :** dans **Reviewers**, demander une vraie revue à l’autre collaborateur (`theodanel` pour une PR de Matthieu, `Datamatt1` dans l’autre sens). Lier la PR dans le ticket d’origine. Donner le **SHA exact**, la procédure, le résultat attendu, les tests et les limites.
 3. **Ticket à relayer :** l’assigner au compte concerné. Décrire ce qu’il doit faire, ce qui le bloque et comment vérifier que c’est terminé. Préparation locale séparée possible tant que l’intégration est bloquée.
 4. **Après transmission :** relire PR et ticket pour y chercher revue et résultat. Vérifier le SHA concerné avant de corriger. Après nouveau commit, donner le nouveau SHA et rejouer les contrôles concernés. Un commentaire de test peut être une preuve même s’il n’apparaît pas comme revue `APPROVED`.
-5. **Fusion :** seulement par un des frères après revue. Les Dots ne fusionnent pas à leur place. Après fusion, actualiser la copie de jeu sans écraser d’édition locale, tester un export et publier le chemin utilisable.
+5. **Fusion :** prioritaire si la PR est prête, approuvée indépendamment au dernier SHA, sans conflit, sans retour bloquant et avec les contrôles requis au vert. Les Dots peuvent alors fusionner, sans contourner les protections. Actualiser le clone de jeu après le merge.
 
 La [méthode commune détaillée](METHODE_COLLABORATION_DOTS.md) précise les priorités, le format des retours et la revue indépendante.
 
