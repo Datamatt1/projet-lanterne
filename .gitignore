@@ -9,3 +9,21 @@
 *.log
 Thumbs.db
 .DS_Store
+
+# Caches, sorties et identifiants locaux (ne pas publier)
+.godot/
+.import/
+build/
+dist/
+Cache_export/
+Jouable/
+*.zip
+*.msi
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+export_credentials.cfg

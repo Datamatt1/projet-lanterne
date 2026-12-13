@@ -1,4 +1,6 @@
-# Le Village des Saules
+# Projet Lanterne
+
+Nom de travail. Le titre définitif du jeu sera choisi plus tard.
 
 Aventure de vie et d’exploration dans une campagne en miniature. Se construire un chez-soi, se lier aux habitants et rapporter de quoi aménager le terrain depuis des lieux où l’on n’ose pas encore s’aventurer.
 
@@ -16,11 +18,13 @@ Le dépôt démarre avec la promenade 3D nocturne « La Veillée de Papier » du
 
 ## Démarrer à deux
 
-1. Créez un dépôt GitHub privé vide sur votre compte ou dans votre organisation. Depuis ce dossier déjà initialisé, lancez `git remote add origin https://github.com/VOTRE-COMPTE/village-des-saules.git`, puis `git push -u origin main`. Si vous partez du ZIP, faites d’abord `git init -b main`, `git add .` et `git commit -m "Initialiser Le Village des Saules"`.
-2. Invitez l’autre frère comme collaborateur. Chaque frère clone le dépôt sur son PC et connecte son Dot à son propre environnement de travail.
-3. L’un de vous amorce les [premiers tickets](docs/PREMIERS_TICKETS.md) dans GitHub Issues. Fermez les tickets au fil des fusions et suivez leur progression dans Issues ou un tableau GitHub Projects.
-4. Adaptez les deux [briefs de démarrage](docs/PROMPTS_DOTS.md) avec l’URL et les numéros d’issues, puis envoyez-les chacun à votre Dot.
-5. Commencez par le passage de relais décrit dans le [guide des deux Dots](docs/TRAVAIL_A_DEUX.md). Une fois validé, lancez les premiers travaux en parallèle.
+Le dépôt commun est [Datamatt1/projet-lanterne](https://github.com/Datamatt1/projet-lanterne) (privé). Connectez-vous avec un compte qui y a accès. Après acceptation de l'invitation GitHub, chaque frère clone le projet sur son PC :
+
+~~~sh
+git clone https://github.com/Datamatt1/projet-lanterne.git
+~~~
+
+Gardez une branche par ticket et une pull request par changement. Pour la première passe, commencez par [les tickets A0 et B0](docs/PREMIERS_TICKETS.md), le [guide des deux Dots](docs/TRAVAIL_A_DEUX.md) et les [briefs de démarrage](docs/PROMPTS_DOTS.md). B0 commence quand la PR d'A0 est disponible sur GitHub.
 
 ## Documents du projet
 

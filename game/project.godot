@@ -1,6 +1,6 @@
 config_version=5
 [application]
-config/name="Le Village des Saules — La Veillée de Papier"
+config/name="Projet Lanterne"
 run/main_scene="res://Maquette.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 [display]

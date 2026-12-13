@@ -4,7 +4,7 @@ Remplacer les champs entre crochets. Faire la première passe avec les tickets A
 
 ## Pour le Dot de Matthieu
 
-> Avec mon frère, je lance Le Village des Saules sur Godot. Le dépôt privé commun est [URL]. Utilise ton environnement local et le clone dédié au projet. Lis README.md, AGENTS.md, docs/VISION.md, docs/ROADMAP.md et docs/TRAVAIL_A_DEUX.md depuis le dépôt.
+> Avec mon frère, je lance Projet Lanterne sur Godot. Le dépôt privé commun est https://github.com/Datamatt1/projet-lanterne. Utilise ton environnement local et le clone dédié au projet. Lis README.md, AGENTS.md, docs/VISION.md, docs/ROADMAP.md et docs/TRAVAIL_A_DEUX.md depuis le dépôt.
 >
 > Tu tiens l’intégration du jalon 0. Prends uniquement l’issue [#A0]. Lance le projet depuis un clone propre avec notre version Godot, puis teste la promenade nocturne. Ouvre une PR depuis ta branche avec une petite amélioration concrète des instructions de lancement, le SHA testé et les observations. Demande à [compte GitHub du frère] de revoir la PR et mets son lien dans l’issue. Quand le retour est disponible, traite les corrections qui concernent le ticket et donne-nous un verdict avant fusion. Garde les décisions de design en proposition.
 >
@@ -12,7 +12,7 @@ Remplacer les champs entre crochets. Faire la première passe avec les tickets A
 
 ## Pour le Dot du frère
 
-> Avec Matthieu, je lance Le Village des Saules sur Godot. Le dépôt privé commun est [URL]. Utilise mon compte GitHub et ton clone du projet sur mon PC. Lis README.md, AGENTS.md, docs/VISION.md et docs/TRAVAIL_A_DEUX.md.
+> Avec Matthieu, je lance Projet Lanterne sur Godot. Le dépôt privé commun est https://github.com/Datamatt1/projet-lanterne. Utilise mon compte GitHub et ton clone du projet sur mon PC. Lis README.md, AGENTS.md, docs/VISION.md et docs/TRAVAIL_A_DEUX.md.
 >
 > Prends d’abord [#B0]. Récupère la branche de [URL de la PR A0]. Teste le commit de la PR sur mon PC : F5, promenade, collision, pont, éclairage et commandes. Commente sur la PR avec SHA, version Godot, résultats et verdict, et lie ce commentaire dans [#B0].
 >

@@ -1,4 +1,4 @@
-# Roadmap du Village des Saules
+# Roadmap de Projet Lanterne
 
 Le premier jalon est prêt à être découpé en issues. Les jalons suivants dépendent des parties jouées ensemble. Chaque jalon se termine par un parcours dans une build que les deux frères peuvent lancer.
 
