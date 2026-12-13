@@ -1,0 +1,51 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://levels/home/forage_session.gd" id="1"]
+[ext_resource type="Script" path="res://levels/home/forage_spot.gd" id="2"]
+[ext_resource type="PackedScene" path="res://props/forage/fallen_branch.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://props/forage/loose_flint.tscn" id="4"]
+
+[node name="Forage" type="Node3D"]
+script = ExtResource("1")
+
+[node name="BranchArrival" type="Node3D" parent="."]
+position = Vector3(1.05, 0, 4.12)
+rotation_degrees = Vector3(0, 17, 0)
+script = ExtResource("2")
+pickup_id = &"home.wood.arrival"
+
+[node name="Model" parent="BranchArrival" instance=ExtResource("3")]
+
+[node name="BranchHouse" type="Node3D" parent="."]
+position = Vector3(-2.0, 0, 3.14)
+rotation_degrees = Vector3(0, -28, 0)
+script = ExtResource("2")
+pickup_id = &"home.wood.house"
+
+[node name="Model" parent="BranchHouse" instance=ExtResource("3")]
+
+[node name="BranchEast" type="Node3D" parent="."]
+position = Vector3(5.83, 0, -0.29)
+rotation_degrees = Vector3(0, 48, 0)
+script = ExtResource("2")
+pickup_id = &"home.wood.east"
+
+[node name="Model" parent="BranchEast" instance=ExtResource("3")]
+
+[node name="StoneEntry" type="Node3D" parent="."]
+position = Vector3(2.65, 0, 3.16)
+rotation_degrees = Vector3(0, 23, 0)
+script = ExtResource("2")
+pickup_id = &"home.stone.entry"
+material_kind = 1
+
+[node name="Model" parent="StoneEntry" instance=ExtResource("4")]
+
+[node name="StoneBench" type="Node3D" parent="."]
+position = Vector3(3.1, 0, 1.44)
+rotation_degrees = Vector3(0, -17, 0)
+script = ExtResource("2")
+pickup_id = &"home.stone.bench"
+material_kind = 1
+
+[node name="Model" parent="StoneBench" instance=ExtResource("4")]
