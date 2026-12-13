@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="StandardMaterial3D" id="GreyFlint"]
+albedo_color = Color(0.59, 0.65, 0.69, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="LightVein"]
+albedo_color = Color(0.83, 0.87, 0.79, 1)
+roughness = 0.77
+
+[sub_resource type="SphereMesh" id="Chunk"]
+material = SubResource("GreyFlint")
+radial_segments = 6
+rings = 3
+
+[sub_resource type="SphereMesh" id="Flake"]
+material = SubResource("LightVein")
+radial_segments = 6
+rings = 2
+
+[node name="LooseFlint" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+position = Vector3(-0.022, 0.115, -0.024)
+rotation_degrees = Vector3(8, 23, 11)
+scale = Vector3(0.56, 0.23, 0.43)
+mesh = SubResource("Chunk")
+
+[node name="WhiteRidge" type="MeshInstance3D" parent="."]
+position = Vector3(0.026, 0.196, -0.052)
+rotation_degrees = Vector3(0, 24, 16)
+scale = Vector3(0.248, 0.065, 0.17)
+mesh = SubResource("Flake")
+
+[node name="SmallChip" type="MeshInstance3D" parent="."]
+position = Vector3(0.24, 0.048, 0.12)
+rotation_degrees = Vector3(12, -42, 5)
+scale = Vector3(0.19, 0.098, 0.16)
+mesh = SubResource("Chunk")
