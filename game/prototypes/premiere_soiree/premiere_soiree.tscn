@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://prototypes/premiere_soiree/premiere_soiree.gd" id="1"]
+[ext_resource type="PackedScene" path="res://actors/player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://camera/orbit_camera.tscn" id="3"]
+
+[node name="PremiereSoiree" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Player" parent="." node_paths=PackedStringArray("steering_camera") instance=ExtResource("2")]
+position = Vector3(1.0, 0.02, 3.2)
+steering_camera = NodePath("../OrbitCamera/Camera3D")
+
+[node name="OrbitCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("3")]
+target = NodePath("../Player")
+initial_size = 12.2
+
+[node name="Interface" type="CanvasLayer" parent="."]
