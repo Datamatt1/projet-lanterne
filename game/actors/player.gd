@@ -9,9 +9,12 @@ signal interact_requested(actor: LanternePlayer)
 @onready var left_foot: Node3D = $Silhouette/LeftFoot
 @onready var right_foot: Node3D = $Silhouette/RightFoot
 var gait := 0.0
+var controls_suspended := false
 
 func _physics_process(delta: float) -> void:
 	var axis := Input.get_vector(&"lanterne_left", &"lanterne_right", &"lanterne_forward", &"lanterne_back")
+	if controls_suspended:
+		axis = Vector2.ZERO
 	var wanted := Vector3(axis.x, 0, axis.y)
 	if is_instance_valid(steering_camera):
 		var right := steering_camera.global_basis.x
@@ -32,5 +35,5 @@ func _physics_process(delta: float) -> void:
 	left_foot.rotation.x = lerpf(left_foot.rotation.x, step, minf(delta * 14.0, 1.0))
 	right_foot.rotation.x = -left_foot.rotation.x
 	silhouette.position.y = lerpf(silhouette.position.y, absf(step) * 0.074, minf(delta * 14.0, 1.0))
-	if Input.is_action_just_pressed(&"lanterne_interact"):
+	if not controls_suspended and Input.is_action_just_pressed(&"lanterne_interact"):
 		interact_requested.emit(self)

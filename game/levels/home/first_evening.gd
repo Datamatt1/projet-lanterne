@@ -16,3 +16,10 @@ func _ready() -> void:
 	player.reset_physics_interpolation()
 	rig.snap_to_target(rig.initial_yaw)
 	rig.camera.make_current()
+
+	var craft = preload("res://levels/home/craft/workbench.gd").new()
+	craft.name = "CraftWorkbench"
+	craft.player = player
+	craft.forage = $Forage
+	craft.bench = $Plot/Accessories/Workbench
+	add_child(craft)

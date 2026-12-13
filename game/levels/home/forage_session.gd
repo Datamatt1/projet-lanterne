@@ -2,6 +2,8 @@ class_name LanterneForageSession
 extends Node3D
 ## Stock léger propre à la partie. Pas de sauvegarde ou de recette de craft.
 
+signal empty_interact_requested
+
 const REACH := 1.10
 @export var player: LanternePlayer
 @export var stock_label: Label
@@ -60,6 +62,7 @@ func _collect(actor: LanternePlayer) -> void:
 		return
 	var spot := target_at(actor.global_position)
 	if spot == null:
+		empty_interact_requested.emit()
 		return
 	_taken[spot.pickup_id] = true
 	if spot.material_kind == LanterneForageSpot.MaterialKind.WOOD:
@@ -71,6 +74,13 @@ func _collect(actor: LanternePlayer) -> void:
 	feedback_label.text = "+1 %s" % spot.material_label().to_lower()
 	feedback_label.show()
 	_feedback_time = 1.35
+
+func set_stock(remaining: Vector2i) -> void:
+	wood = remaining.x
+	stone = remaining.y
+	_feedback_time = 0.0
+	feedback_label.hide()
+	_update_stock()
 
 func _update_stock() -> void:
 	stock_label.text = "Bois  %d     Pierre  %d" % [wood, stone]
