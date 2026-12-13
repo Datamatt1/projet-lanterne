@@ -66,3 +66,8 @@ if (Test-Path -LiteralPath (Join-Path $project $parcel) -PathType Leaf) {
 else {
     Write-Host 'Parcelle jouable : non presente sur ce SHA.'
 }
+
+$forage='levels/home/check_forage.gd'
+if (Test-Path -LiteralPath (Join-Path $project $forage) -PathType Leaf) {
+    Invoke-Godot -Name 'ramassage' -Arguments @('--quit-after','600','--script',('res://'+$forage)) -Marker '^\s*PASS\b' -Minimum 13
+}

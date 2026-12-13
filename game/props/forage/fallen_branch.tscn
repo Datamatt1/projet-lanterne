@@ -1,0 +1,88 @@
+[gd_scene load_steps=10 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Bark"]
+albedo_color = Color(0.52, 0.305, 0.19, 1)
+roughness = 0.96
+
+[sub_resource type="StandardMaterial3D" id="Cut"]
+albedo_color = Color(0.97, 0.64, 0.35, 1)
+roughness = 0.83
+
+[sub_resource type="StandardMaterial3D" id="Grain"]
+albedo_color = Color(0.31, 0.161, 0.09, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="LimbMesh"]
+material = SubResource("Bark")
+top_radius = 0.051
+bottom_radius = 0.076
+height = 0.878
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="ForkMesh"]
+material = SubResource("Bark")
+top_radius = 0.029
+bottom_radius = 0.045
+height = 0.433
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="ShortMesh"]
+material = SubResource("Bark")
+top_radius = 0.022
+bottom_radius = 0.033
+height = 0.282
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="RootChip"]
+material = SubResource("Cut")
+top_radius = 0.069
+bottom_radius = 0.072
+height = 0.018
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="TipChip"]
+material = SubResource("Cut")
+top_radius = 0.038
+bottom_radius = 0.05
+height = 0.019
+radial_segments = 6
+[sub_resource type="BoxMesh" id="BarkRidge"]
+material = SubResource("Grain")
+
+[node name="FallenBranch" type="Node3D"]
+
+[node name="Limb" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.1, -0.005)
+rotation_degrees = Vector3(0, -11.2, -88.7)
+mesh = SubResource("LimbMesh")
+
+[node name="Fork" type="MeshInstance3D" parent="."]
+position = Vector3(0.155, 0.128, -0.1595)
+rotation_degrees = Vector3(0, 47.9, -84.7)
+mesh = SubResource("ForkMesh")
+
+[node name="ShortTwig" type="MeshInstance3D" parent="."]
+position = Vector3(-0.255, 0.105, 0.085)
+rotation_degrees = Vector3(0, -117.5, -88)
+mesh = SubResource("ShortMesh")
+
+[node name="FreshBarkAtRoot" type="MeshInstance3D" parent="."]
+position = Vector3(-0.433, 0.09, -0.09)
+rotation_degrees = Vector3(0, -11.2, -88.7)
+mesh = SubResource("RootChip")
+
+[node name="FreshBarkAtTip" type="MeshInstance3D" parent="."]
+position = Vector3(0.433, 0.11, 0.081)
+rotation_degrees = Vector3(0, -11.2, -88.7)
+mesh = SubResource("TipChip")
+[node name="BarkScar" type="MeshInstance3D" parent="."]
+position = Vector3(-0.24, 0.148, -0.049)
+rotation_degrees = Vector3(0, -11, 0)
+scale = Vector3(0.17, 0.017, 0.024)
+mesh = SubResource("BarkRidge")
+
+[node name="ForkBarkScar" type="MeshInstance3D" parent="."]
+position = Vector3(0.154, 0.154, -0.148)
+rotation_degrees = Vector3(0, 42, 0)
+scale = Vector3(0.14, 0.017, 0.018)
+mesh = SubResource("BarkRidge")
