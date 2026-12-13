@@ -1,0 +1,49 @@
+name: Godot 4.8 smoke
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'game/**'
+      - 'tools/Test-Godot.ps1'
+      - '.github/workflows/godot-smoke.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'game/**'
+      - 'tools/Test-Godot.ps1'
+      - '.github/workflows/godot-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: godot-smoke-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  godot-smoke:
+    name: Godot 4.8 smoke
+    # Activer explicitement seulement après vérification de la limite de dépenses.
+    # Une exécution ignorée n’est jamais une preuve de recette.
+    if: vars.LANTERNE_CI_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Cloner le SHA à tester
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Télécharger et vérifier Godot 4.8 officiel
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/godot-lanterne.zip"
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location \
+            --retry 2 --max-time 95 \
+            'https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip' \
+            -o "$archive"
+          printf '%s  %s\n' 'df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893' "$archive" | sha256sum --check
+          unzip -q "$archive" -d "$RUNNER_TEMP/lanterne-godot"
+      - name: Importer et lancer les scènes
+        shell: pwsh
+        run: |
+          $bin = Join-Path $env:RUNNER_TEMP 'lanterne-godot/Godot_v4.8-stable_linux.x86_64'
+          & ./tools/Test-Godot.ps1 -GodotPath $bin
