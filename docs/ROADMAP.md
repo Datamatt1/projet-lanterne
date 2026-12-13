@@ -4,6 +4,8 @@ Le premier jalon est prêt à être découpé en issues. Les jalons suivants dé
 
 [Première soirée jouable](PREMIERE_SOIREE.md) · [Vision et roadmap détaillées](ROADMAP_COMPLETE.md) · [Relais GitHub entre les Dots](RELAIS_DOTS.md)
 
+[Plan des livraisons jouables et critères de recette](ROADMAP_EXECUTION.md) : commencer par une seule partie sur la parcelle ; la vision générale reste dans la roadmap complète.
+
 ## Vue d’ensemble
 
 | Jalon | Ce que vous pouvez jouer à la fin | Condition pour avancer |
