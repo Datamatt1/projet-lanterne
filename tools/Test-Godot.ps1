@@ -1,0 +1,60 @@
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory=$true)][string]$GodotPath,
+    [string]$ProjectDirectory = (Join-Path $PSScriptRoot '../game'),
+    [string]$LogDirectory = (Join-Path ([IO.Path]::GetTempPath()) ('Lanterne_CI_'+[guid]::NewGuid().ToString('N')))
+)
+$ErrorActionPreference='Stop'
+$engine=(Get-Item -LiteralPath $GodotPath -ErrorAction Stop).FullName
+$project=(Get-Item -LiteralPath $ProjectDirectory -ErrorAction Stop).FullName
+if (-not (Test-Path -LiteralPath (Join-Path $project 'project.godot') -PathType Leaf)) {throw 'Projet Godot absent'}
+$logs=[IO.Directory]::CreateDirectory($LogDirectory).FullName
+# Attendre la fin du processus natif avant de sélectionner la première ligne.
+$versionOutput=@(& $engine --version)
+$versionExitCode=$LASTEXITCODE
+$version=([string]($versionOutput | Select-Object -First 1)).Trim()
+if ($versionExitCode -ne 0 -or $version -ne '4.8.stable.official.6b1d9928d') {throw "Version Godot attendue : 4.8 stable 6b1d9928d ; reçu : $version"}
+Write-Host "Version : $version"
+function Invoke-Godot {
+    param([string]$Name,[string[]]$Arguments,[string]$Marker,[int]$Minimum = 0)
+    $log=Join-Path $logs ($Name+'.log')
+    # Les journaux sont séparés et toute erreur moteur bloquante est un échec,
+    # même si Godot renvoie exit 0 à cause de --quit-after.
+    & $engine --headless --path $project @Arguments *> $log
+    $code=$LASTEXITCODE
+    $bad=Select-String -Quiet -LiteralPath $log -Pattern '^\s*(SCRIPT ERROR|ERROR|USER ERROR):|^\s*(SAULES_PAPIER|LANTERNE_A1)\s+ECHEC\b|^\s*FAIL\s'
+    if ($code -ne 0 -or $bad) {
+        Get-Content -LiteralPath $log -Tail 36 | ForEach-Object { Write-Host $_ }
+        throw "Échec de $Name (Godot exit $code)"
+    }
+    if ($Minimum -gt 0) {
+        $count=@(Select-String -LiteralPath $log -Pattern $Marker).Count
+        if ($count -lt $Minimum) {
+            Get-Content -LiteralPath $log -Tail 32 | ForEach-Object { Write-Host $_ }
+            throw "Recette incomplète : $Name ($count/$Minimum contrôles au minimum)."
+        }
+        Write-Host "OK $Name : $count vérifications"
+    } else {
+        Write-Host "OK $Name"
+    }
+}
+
+# La CI ne doit ni charger ni écrire de sauvegarde de joueur. Ces deux scènes
+# ne persistent rien dans leurs recettes ; on n’exécute pas de script tiers.
+Invoke-Godot -Name 'import' -Arguments @('--editor','--import')
+Invoke-Godot -Name 'lancement' -Arguments @('--quit-after','180')
+Invoke-Godot -Name 'diorama' -Arguments @('--quit-after','950','--','--recette-papier') -Marker '^\s*SAULES_PAPIER\s+OK\b' -Minimum 11
+$a1='levels/a1/movement_lab.tscn'
+if (Test-Path -LiteralPath (Join-Path $project $a1) -PathType Leaf) {
+    Invoke-Godot -Name 'a1' -Arguments @('--quit-after','950',('res://'+$a1),'--','--recette-a1') -Marker '^\s*LANTERNE_A1\s+OK\b' -Minimum 13
+}
+else {
+    Write-Host 'A1 : non présente sur ce SHA (recette non applicable).'
+}
+$b1='levels/b1/check_plot.gd'
+if (Test-Path -LiteralPath (Join-Path $project $b1) -PathType Leaf) {
+    Invoke-Godot -Name 'b1' -Arguments @('--quit-after','950','--script',('res://'+$b1)) -Marker '^\s*PASS\b' -Minimum 10
+}
+else {
+    Write-Host 'B1 : non présente sur ce SHA (recette non applicable).'
+}
