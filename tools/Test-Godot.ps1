@@ -43,7 +43,7 @@ function Invoke-Godot {
 # ne persistent rien dans leurs recettes ; on n’exécute pas de script tiers.
 Invoke-Godot -Name 'import' -Arguments @('--editor','--import')
 Invoke-Godot -Name 'lancement' -Arguments @('--quit-after','180')
-Invoke-Godot -Name 'diorama' -Arguments @('--quit-after','950','--','--recette-papier') -Marker '^\s*SAULES_PAPIER\s+OK\b' -Minimum 11
+Invoke-Godot -Name 'diorama' -Arguments @('--quit-after','950','res://Maquette.tscn','--','--recette-papier') -Marker '^\s*SAULES_PAPIER\s+OK\b' -Minimum 11
 $a1='levels/a1/movement_lab.tscn'
 if (Test-Path -LiteralPath (Join-Path $project $a1) -PathType Leaf) {
     Invoke-Godot -Name 'a1' -Arguments @('--quit-after','950',('res://'+$a1),'--','--recette-a1') -Marker '^\s*LANTERNE_A1\s+OK\b' -Minimum 13
@@ -57,4 +57,12 @@ if (Test-Path -LiteralPath (Join-Path $project $b1) -PathType Leaf) {
 }
 else {
     Write-Host 'B1 : non présente sur ce SHA (recette non applicable).'
+}
+
+$parcel='levels/home/check_first_evening.gd'
+if (Test-Path -LiteralPath (Join-Path $project $parcel) -PathType Leaf) {
+    Invoke-Godot -Name 'parcelle' -Arguments @('--quit-after','1700','--script',('res://'+$parcel)) -Marker '^\s*PASS\b' -Minimum 13
+}
+else {
+    Write-Host 'Parcelle jouable : non presente sur ce SHA.'
 }

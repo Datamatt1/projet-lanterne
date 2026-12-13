@@ -1,0 +1,694 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Meadow"]
+albedo_color = Color(0.26275, 0.4, 0.35686, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color = Color(0.39, 0.28, 0.25, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Foliage"]
+albedo_color = Color(0.21, 0.35, 0.34, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="LeafTips"]
+albedo_color = Color(0.327, 0.46, 0.402, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Slate"]
+albedo_color = Color(0.36, 0.413, 0.44, 1)
+roughness = 1.0
+
+[sub_resource type="PlaneMesh" id="Ground"]
+material = SubResource("Meadow")
+size = Vector2(62, 62)
+
+[sub_resource type="BoxMesh" id="Timber"]
+material = SubResource("Wood")
+
+[sub_resource type="SphereMesh" id="Shrub"]
+material = SubResource("Foliage")
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Leaf"]
+material = SubResource("LeafTips")
+radial_segments = 7
+rings = 3
+
+[sub_resource type="SphereMesh" id="Stone"]
+material = SubResource("Slate")
+radial_segments = 7
+rings = 3
+
+[node name="MeadowEdges" type="Node3D"]
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.024, 0)
+mesh = SubResource("Ground")
+
+[node name="RailFences" type="Node3D" parent="."]
+
+[node name="OutsidePlanting" type="Node3D" parent="."]
+
+[node name="Post1_0" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-6.925, 0.27, -5.03)
+rotation_degrees = Vector3(0, 0, -2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post1_1" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-5.386, 0.27, -5.03)
+rotation_degrees = Vector3(0, 0, 2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post1_2" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-3.847, 0.27, -5.03)
+rotation_degrees = Vector3(0, 0, -2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post1_3" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-2.308, 0.27, -5.03)
+rotation_degrees = Vector3(0, 0, 2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post1_4" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-0.769, 0.27, -5.03)
+rotation_degrees = Vector3(0, 0, -2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post1_5" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(0.769, 0.27, -5.03)
+rotation_degrees = Vector3(0, 0, 2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post1_6" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(2.308, 0.27, -5.03)
+rotation_degrees = Vector3(0, 0, -2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post1_7" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(3.847, 0.27, -5.03)
+rotation_degrees = Vector3(0, 0, 2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post1_8" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(5.386, 0.27, -5.03)
+rotation_degrees = Vector3(0, 0, -2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post1_9" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(6.925, 0.27, -5.03)
+rotation_degrees = Vector3(0, 0, 2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Rail1_0" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(0, 0.21, -5.03)
+scale = Vector3(13.85, 0.051, 0.056)
+mesh = SubResource("Timber")
+
+[node name="Rail1_1" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(0, 0.39, -5.03)
+scale = Vector3(13.85, 0.051, 0.056)
+mesh = SubResource("Timber")
+
+[node name="Post2_0" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-6.9, 0.27, -5.03)
+rotation_degrees = Vector3(0, 90, -2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post2_1" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-6.9, 0.27, -3.593)
+rotation_degrees = Vector3(0, 90, 2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post2_2" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-6.9, 0.27, -2.156)
+rotation_degrees = Vector3(0, 90, -2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post2_3" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-6.9, 0.27, -0.719)
+rotation_degrees = Vector3(0, 90, 2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post2_4" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-6.9, 0.27, 0.719)
+rotation_degrees = Vector3(0, 90, -2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post2_5" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-6.9, 0.27, 2.156)
+rotation_degrees = Vector3(0, 90, 2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post2_6" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-6.9, 0.27, 3.593)
+rotation_degrees = Vector3(0, 90, -2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post2_7" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-6.9, 0.27, 5.03)
+rotation_degrees = Vector3(0, 90, 2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Rail2_0" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-6.9, 0.21, 0)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(10.06, 0.051, 0.056)
+mesh = SubResource("Timber")
+
+[node name="Rail2_1" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-6.9, 0.39, 0)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(10.06, 0.051, 0.056)
+mesh = SubResource("Timber")
+
+[node name="Post3_0" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(6.9, 0.27, -5.03)
+rotation_degrees = Vector3(0, 90, -2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post3_1" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(6.9, 0.27, -3.595)
+rotation_degrees = Vector3(0, 90, 2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post3_2" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(6.9, 0.27, -2.16)
+rotation_degrees = Vector3(0, 90, -2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post3_3" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(6.9, 0.27, -0.725)
+rotation_degrees = Vector3(0, 90, 2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post3_4" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(6.9, 0.27, 0.71)
+rotation_degrees = Vector3(0, 90, -2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Rail3_0" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(6.9, 0.21, -2.16)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(5.74, 0.051, 0.056)
+mesh = SubResource("Timber")
+
+[node name="Rail3_1" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(6.9, 0.39, -2.16)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(5.74, 0.051, 0.056)
+mesh = SubResource("Timber")
+
+[node name="Post4_0" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(6.9, 0.27, 2.05)
+rotation_degrees = Vector3(0, 90, -2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post4_1" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(6.9, 0.27, 3.54)
+rotation_degrees = Vector3(0, 90, 2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post4_2" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(6.9, 0.27, 5.03)
+rotation_degrees = Vector3(0, 90, -2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Rail4_0" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(6.9, 0.21, 3.54)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(2.98, 0.051, 0.056)
+mesh = SubResource("Timber")
+
+[node name="Rail4_1" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(6.9, 0.39, 3.54)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(2.98, 0.051, 0.056)
+mesh = SubResource("Timber")
+
+[node name="Post5_0" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-6.865, 0.27, 5.03)
+rotation_degrees = Vector3(0, 0, -2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post5_1" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-5.533, 0.27, 5.03)
+rotation_degrees = Vector3(0, 0, 2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post5_2" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-4.202, 0.27, 5.03)
+rotation_degrees = Vector3(0, 0, -2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post5_3" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-2.87, 0.27, 5.03)
+rotation_degrees = Vector3(0, 0, 2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post5_4" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-1.538, 0.27, 5.03)
+rotation_degrees = Vector3(0, 0, -2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post5_5" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-0.207, 0.27, 5.03)
+rotation_degrees = Vector3(0, 0, 2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post5_6" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(1.125, 0.27, 5.03)
+rotation_degrees = Vector3(0, 0, -2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Rail5_0" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-2.87, 0.21, 5.03)
+scale = Vector3(7.99, 0.051, 0.056)
+mesh = SubResource("Timber")
+
+[node name="Rail5_1" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(-2.87, 0.39, 5.03)
+scale = Vector3(7.99, 0.051, 0.056)
+mesh = SubResource("Timber")
+
+[node name="Post6_0" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(2.59, 0.27, 5.03)
+rotation_degrees = Vector3(0, 0, -2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post6_1" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(4.027, 0.27, 5.03)
+rotation_degrees = Vector3(0, 0, 2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post6_2" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(5.463, 0.27, 5.03)
+rotation_degrees = Vector3(0, 0, -2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Post6_3" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(6.9, 0.27, 5.03)
+rotation_degrees = Vector3(0, 0, 2)
+scale = Vector3(0.095, 0.56, 0.095)
+mesh = SubResource("Timber")
+
+[node name="Rail6_0" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(4.745, 0.21, 5.03)
+scale = Vector3(4.31, 0.051, 0.056)
+mesh = SubResource("Timber")
+
+[node name="Rail6_1" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(4.745, 0.39, 5.03)
+scale = Vector3(4.31, 0.051, 0.056)
+mesh = SubResource("Timber")
+
+[node name="EastGate" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(6.9, 0.26, 1.22)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.04, 0.09, 0.078)
+mesh = SubResource("Timber")
+
+[node name="EastGateBrace" type="MeshInstance3D" parent="RailFences"]
+position = Vector3(6.9, 0.26, 1.22)
+rotation_degrees = Vector3(0, 90, 20)
+scale = Vector3(1.03, 0.05, 0.077)
+mesh = SubResource("Timber")
+
+[node name="Brush0" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-8.571, 0.063, -5.7)
+rotation_degrees = Vector3(0, 160, 0)
+scale = Vector3(0.386, 0.226, 0.309)
+mesh = SubResource("Stone")
+
+[node name="Tip0" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-8.401, 0.161, -5.82)
+rotation_degrees = Vector3(0, 136, 0)
+scale = Vector3(0.198, 0.148, 0.185)
+mesh = SubResource("Leaf")
+
+[node name="Brush1" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(8.969, 0.186, -1.881)
+rotation_degrees = Vector3(0, 68, 0)
+scale = Vector3(0.939, 0.549, 0.752)
+mesh = SubResource("Shrub")
+
+[node name="Brush2" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(6.341, 0.048, 7.4)
+rotation_degrees = Vector3(0, 46, 0)
+scale = Vector3(0.321, 0.188, 0.257)
+mesh = SubResource("Shrub")
+
+[node name="Brush3" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(8.212, 0.082, -10.26)
+rotation_degrees = Vector3(0, 332, 0)
+scale = Vector3(0.471, 0.275, 0.377)
+mesh = SubResource("Shrub")
+
+[node name="Tip3" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(8.382, 0.196, -10.38)
+rotation_degrees = Vector3(0, 226, 0)
+scale = Vector3(0.241, 0.181, 0.226)
+mesh = SubResource("Leaf")
+
+[node name="Brush4" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-10.621, 0.033, -4.193)
+rotation_degrees = Vector3(0, 130, 0)
+scale = Vector3(0.256, 0.149, 0.204)
+mesh = SubResource("Shrub")
+
+[node name="Brush5" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(9.726, 0.113, 4.555)
+rotation_degrees = Vector3(0, 195, 0)
+scale = Vector3(0.613, 0.358, 0.491)
+mesh = SubResource("Shrub")
+
+[node name="Brush7" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-0.88, 0.151, -6.033)
+rotation_degrees = Vector3(0, 100, 0)
+scale = Vector3(0.78, 0.455, 0.624)
+mesh = SubResource("Shrub")
+
+[node name="Brush8" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-10.352, 0.088, -7)
+rotation_degrees = Vector3(0, 1, 0)
+scale = Vector3(0.498, 0.291, 0.398)
+mesh = SubResource("Shrub")
+
+[node name="Brush9" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(10.338, 0.18, -1.181)
+rotation_degrees = Vector3(0, 230, 0)
+scale = Vector3(0.911, 0.532, 0.729)
+mesh = SubResource("Shrub")
+
+[node name="Tip9" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(10.508, 0.379, -1.301)
+rotation_degrees = Vector3(0, 218, 0)
+scale = Vector3(0.466, 0.35, 0.437)
+mesh = SubResource("Leaf")
+
+[node name="Brush10" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(5.886, 0.118, 7.53)
+rotation_degrees = Vector3(0, 275, 0)
+scale = Vector3(0.634, 0.37, 0.507)
+mesh = SubResource("Shrub")
+
+[node name="Brush11" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-7.794, 0.029, -8.042)
+rotation_degrees = Vector3(0, 197, 0)
+scale = Vector3(0.235, 0.137, 0.188)
+mesh = SubResource("Shrub")
+
+[node name="Brush12" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-12.118, 0.066, -5.813)
+rotation_degrees = Vector3(0, 345, 0)
+scale = Vector3(0.4, 0.234, 0.32)
+mesh = SubResource("Stone")
+
+[node name="Tip12" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-11.948, 0.167, -5.933)
+rotation_degrees = Vector3(0, 310, 0)
+scale = Vector3(0.205, 0.154, 0.192)
+mesh = SubResource("Leaf")
+
+[node name="Brush13" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(10.782, 0.151, -4.521)
+rotation_degrees = Vector3(0, 121, 0)
+scale = Vector3(0.783, 0.458, 0.627)
+mesh = SubResource("Shrub")
+
+[node name="Brush14" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-0.976, 0.163, 5.655)
+rotation_degrees = Vector3(0, 209, 0)
+scale = Vector3(0.834, 0.487, 0.667)
+mesh = SubResource("Shrub")
+
+[node name="Brush15" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-7.952, 0.079, -9.757)
+rotation_degrees = Vector3(0, 35, 0)
+scale = Vector3(0.458, 0.267, 0.366)
+mesh = SubResource("Shrub")
+
+[node name="Tip15" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-7.782, 0.19, -9.877)
+rotation_degrees = Vector3(0, 196, 0)
+scale = Vector3(0.234, 0.176, 0.22)
+mesh = SubResource("Leaf")
+
+[node name="Brush16" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-10.436, 0.066, -0.593)
+rotation_degrees = Vector3(0, 341, 0)
+scale = Vector3(0.404, 0.236, 0.323)
+mesh = SubResource("Shrub")
+
+[node name="Brush17" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(10.814, 0.076, 3.931)
+rotation_degrees = Vector3(0, 13, 0)
+scale = Vector3(0.446, 0.26, 0.357)
+mesh = SubResource("Shrub")
+
+[node name="Brush18" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(6.821, 0.072, 9.773)
+rotation_degrees = Vector3(0, 22, 0)
+scale = Vector3(0.428, 0.25, 0.343)
+mesh = SubResource("Stone")
+
+[node name="Tip18" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(6.991, 0.178, 9.653)
+rotation_degrees = Vector3(0, 110, 0)
+scale = Vector3(0.219, 0.164, 0.206)
+mesh = SubResource("Leaf")
+
+[node name="Brush19" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(8.316, 0.036, -6.398)
+rotation_degrees = Vector3(0, 227, 0)
+scale = Vector3(0.27, 0.158, 0.216)
+mesh = SubResource("Shrub")
+
+[node name="Brush20" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-8.433, 0.055, -2.022)
+rotation_degrees = Vector3(0, 25, 0)
+scale = Vector3(0.352, 0.205, 0.281)
+mesh = SubResource("Shrub")
+
+[node name="Brush21" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(11.905, 0.096, 5.275)
+rotation_degrees = Vector3(0, 295, 0)
+scale = Vector3(0.535, 0.313, 0.428)
+mesh = SubResource("Shrub")
+
+[node name="Tip21" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(12.075, 0.223, 5.155)
+rotation_degrees = Vector3(0, 321, 0)
+scale = Vector3(0.274, 0.206, 0.257)
+mesh = SubResource("Leaf")
+
+[node name="Brush22" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-3.5, 0.199, 8.079)
+rotation_degrees = Vector3(0, 92, 0)
+scale = Vector3(0.997, 0.582, 0.798)
+mesh = SubResource("Shrub")
+
+[node name="Brush23" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-0.417, 0.201, -7.741)
+rotation_degrees = Vector3(0, 134, 0)
+scale = Vector3(1.002, 0.585, 0.802)
+mesh = SubResource("Shrub")
+
+[node name="Brush24" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-10.488, 0.029, -5.113)
+rotation_degrees = Vector3(0, 358, 0)
+scale = Vector3(0.238, 0.139, 0.19)
+mesh = SubResource("Stone")
+
+[node name="Tip24" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-10.318, 0.099, -5.233)
+rotation_degrees = Vector3(0, 140, 0)
+scale = Vector3(0.122, 0.091, 0.114)
+mesh = SubResource("Leaf")
+
+[node name="Brush25" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(11.105, 0.156, -6.894)
+rotation_degrees = Vector3(0, 162, 0)
+scale = Vector3(0.804, 0.47, 0.643)
+mesh = SubResource("Shrub")
+
+[node name="Brush26" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-4.297, 0.122, 9.292)
+rotation_degrees = Vector3(0, 77, 0)
+scale = Vector3(0.654, 0.382, 0.523)
+mesh = SubResource("Shrub")
+
+[node name="Brush27" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-9.427, 0.114, -6.221)
+rotation_degrees = Vector3(0, 229, 0)
+scale = Vector3(0.617, 0.36, 0.494)
+mesh = SubResource("Shrub")
+
+[node name="Tip27" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-9.257, 0.257, -6.341)
+rotation_degrees = Vector3(0, 86, 0)
+scale = Vector3(0.316, 0.237, 0.296)
+mesh = SubResource("Leaf")
+
+[node name="Brush28" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-8.699, 0.187, 0.656)
+rotation_degrees = Vector3(0, 65, 0)
+scale = Vector3(0.942, 0.55, 0.754)
+mesh = SubResource("Shrub")
+
+[node name="Brush29" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(9.146, 0.144, -6.277)
+rotation_degrees = Vector3(0, 108, 0)
+scale = Vector3(0.75, 0.438, 0.6)
+mesh = SubResource("Shrub")
+
+[node name="Brush30" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(5.569, 0.092, 7.193)
+rotation_degrees = Vector3(0, 128, 0)
+scale = Vector3(0.518, 0.303, 0.415)
+mesh = SubResource("Stone")
+
+[node name="Tip30" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(5.739, 0.216, 7.073)
+rotation_degrees = Vector3(0, 29, 0)
+scale = Vector3(0.265, 0.199, 0.249)
+mesh = SubResource("Leaf")
+
+[node name="Brush31" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(6.175, 0.09, -9.173)
+rotation_degrees = Vector3(0, 84, 0)
+scale = Vector3(0.509, 0.297, 0.407)
+mesh = SubResource("Shrub")
+
+[node name="Brush32" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-8.559, 0.081, -0.359)
+rotation_degrees = Vector3(0, 142, 0)
+scale = Vector3(0.469, 0.274, 0.376)
+mesh = SubResource("Shrub")
+
+[node name="Brush33" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(7.532, 0.114, 0.475)
+rotation_degrees = Vector3(0, 219, 0)
+scale = Vector3(0.618, 0.361, 0.494)
+mesh = SubResource("Shrub")
+
+[node name="Tip33" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(7.702, 0.257, 0.355)
+rotation_degrees = Vector3(0, 339, 0)
+scale = Vector3(0.316, 0.237, 0.297)
+mesh = SubResource("Leaf")
+
+[node name="Brush34" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(7.778, 0.156, 11.222)
+rotation_degrees = Vector3(0, 183, 0)
+scale = Vector3(0.803, 0.469, 0.643)
+mesh = SubResource("Shrub")
+
+[node name="Brush35" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-3.588, 0.125, -8.418)
+rotation_degrees = Vector3(0, 100, 0)
+scale = Vector3(0.666, 0.389, 0.533)
+mesh = SubResource("Shrub")
+
+[node name="Brush36" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-11.579, 0.174, -6.461)
+rotation_degrees = Vector3(0, 127, 0)
+scale = Vector3(0.884, 0.516, 0.707)
+mesh = SubResource("Stone")
+
+[node name="Tip36" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(-11.409, 0.368, -6.581)
+rotation_degrees = Vector3(0, 102, 0)
+scale = Vector3(0.452, 0.339, 0.424)
+mesh = SubResource("Leaf")
+
+[node name="Brush37" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(8.079, 0.026, -8.208)
+rotation_degrees = Vector3(0, 217, 0)
+scale = Vector3(0.225, 0.132, 0.18)
+mesh = SubResource("Shrub")
+
+[node name="ArrivalStone0" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(1.88, -0.008, 5.5)
+scale = Vector3(0.59, 0.045, 0.58)
+mesh = SubResource("Stone")
+
+[node name="ArrivalStone1" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(1.991, -0.008, 6.03)
+rotation_degrees = Vector3(0, 19, 0)
+scale = Vector3(0.59, 0.045, 0.58)
+mesh = SubResource("Stone")
+
+[node name="ArrivalStone2" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(2.077, -0.008, 6.56)
+rotation_degrees = Vector3(0, 38, 0)
+scale = Vector3(0.59, 0.045, 0.58)
+mesh = SubResource("Stone")
+
+[node name="ArrivalStone3" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(2.118, -0.008, 7.13)
+rotation_degrees = Vector3(0, 57, 0)
+scale = Vector3(0.59, 0.045, 0.58)
+mesh = SubResource("Stone")
+
+[node name="ArrivalStone4" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(2.106, -0.008, 7.71)
+rotation_degrees = Vector3(0, 76, 0)
+scale = Vector3(0.59, 0.045, 0.58)
+mesh = SubResource("Stone")
+
+[node name="ArrivalStone5" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(2.042, -0.008, 8.29)
+rotation_degrees = Vector3(0, 95, 0)
+scale = Vector3(0.59, 0.045, 0.58)
+mesh = SubResource("Stone")
+
+[node name="ArrivalStone6" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(1.942, -0.008, 8.89)
+rotation_degrees = Vector3(0, 114, 0)
+scale = Vector3(0.59, 0.045, 0.58)
+mesh = SubResource("Stone")
+
+[node name="ArrivalStone7" type="MeshInstance3D" parent="OutsidePlanting"]
+position = Vector3(1.828, -0.008, 9.52)
+rotation_degrees = Vector3(0, 133, 0)
+scale = Vector3(0.59, 0.045, 0.58)
+mesh = SubResource("Stone")

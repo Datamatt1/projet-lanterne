@@ -11,16 +11,16 @@ Aventure de vie et d’exploration dans une campagne en miniature. Se construire
 Importez `game/project.godot` avec **Godot 4.8 standard** (GDScript, rendu Compatibility), puis lancez le projet avec **F5**. Version vérifiée localement : `4.8.stable.official.6b1d9928d`. Pour ouvrir depuis un terminal, avec Godot dans le PATH, lancez `godot --path game`.
 
 - ZQSD, WASD ou flèches pour marcher.
-- E/R pour pivoter de 45°, molette pour zoomer, Tab pour masquer le cartouche.
-- Depuis l’entrée, marchez jusqu’au puits, contournez une maison et traversez le pont.
+- E/R pour pivoter de 45°, molette pour zoomer.
+- Depuis l’arrivée de la parcelle, rejoignez la maison, contournez-la jusqu’à l’établi, puis suivez le sentier de l’Est.
 
-Le dépôt démarre avec la promenade 3D nocturne « La Veillée de Papier » du comparatif réalisé par Dot. Les systèmes du jeu complet sont planifiés dans les jalons ci-dessous.
+C’est la première soirée du jeu. L’établi et la porte sont encore des repères ; le sentier n’ouvre pas encore sur une autre zone. Voir le [guide de la parcelle et sa recette](docs/PARCELLE_JOUABLE.md).
 
-Pour un premier lancement sous Windows, voir le [guide de lancement et de recette](docs/LANCEMENT_WINDOWS.md).
+La Veillée de Papier reste le prototype nocturne d’origine : ouvrir la scène Maquette.tscn dans Godot et lancer avec F6.
+
 
 ## Démarrer à deux
-
-Le dépôt commun est [Datamatt1/projet-lanterne](https://github.com/Datamatt1/projet-lanterne) (privé). Connectez-vous avec un compte qui y a accès. Après acceptation de l'invitation GitHub, chaque frère clone le projet sur son PC :
+Le dépôt GitHub est public. Pour contribuer, connectez-vous avec un compte collaborateur, puis clonez le projet :
 
 ~~~sh
 git clone https://github.com/Datamatt1/projet-lanterne.git
