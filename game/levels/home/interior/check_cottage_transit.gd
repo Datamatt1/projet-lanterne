@@ -17,15 +17,7 @@ func run() -> void:
 	var rig := home.get_node("OrbitCamera") as LanterneOrbitCamera
 	var forage := home.get_node("Forage") as LanterneForageSession
 	var craft = home.get_node("CraftWorkbench")
-	var door := home.get_node("Plot/House/Door") as Node3D
-	var transit := Transit.new()
-	transit.player = player
-	transit.rig = rig
-	transit.forage = forage
-	transit.craft = craft
-	transit.entrance = door.global_position + Vector3(0, -0.61, 0.50)
-	transit.return_point = door.global_position + Vector3(0, -0.62, 1.57)
-	home.add_child(transit)
+	var transit = home.get_node("CottageTransit")
 	var original_player := player.get_instance_id()
 	var original_forage := forage.get_instance_id()
 	var original_craft := craft.get_instance_id()
@@ -44,13 +36,21 @@ func run() -> void:
 	await tap()
 	check(not transit.inside and not transit.prompt.visible, "Panneau ouvert : F ne change pas de zone")
 	craft.panel.hide()
+	var east = home.get_node("WoodcutSession/EastWillow")
+	var north = home.get_node("WoodcutSession/NorthWillow")
+	await move_player(player, Vector3(east.global_position.x - 0.75, 0, east.global_position.z))
+	for hit in range(3):
+		await tap()
+		await create_timer(0.44).timeout
+	await create_timer(0.95).timeout
+	check(east.chopped and east.stump.visible and north.hits == 0 and forage.wood == 4, "Recolte et souche avant le foyer")
 	for trip in range(5):
 		await move_player(player, transit.entrance + Vector3(0, 0.02, 0.18))
 		rig.size_goal = 8.6 if trip == 2 else 10.3
 		var expected_yaw := -0.75 if trip == 2 else 0.36
 		rig.yaw_goal = expected_yaw
 		await tap()
-		check(transit.inside and transit.heading.visible and player.global_position.distance_to(transit.room.arrival.global_position) < 0.24, "entrée et caméra %d" % (trip + 1))
+		check(transit.inside and transit.heading.visible and not transit.exterior_title.visible and player.global_position.distance_to(transit.room.arrival.global_position) < 0.24, "entrée et caméra %d" % (trip + 1))
 		check(is_equal_approx(rig.size_goal, Transit.INTERIOR_ZOOM) and is_equal_approx(rig.camera.size, Transit.INTERIOR_ZOOM), "cadrage du foyer %d" % (trip + 1))
 		check(not transit.prompt.visible and root.get_camera_3d() == rig.camera, "pas de rebond au point d’arrivée %d" % (trip + 1))
 		var dir := OS.get_environment("LANTERNE_TRANSIT_CAPTURE")
@@ -61,11 +61,11 @@ func run() -> void:
 		await move_player(player, transit.room.exit_marker.global_position - Vector3(0, -0.04, 0.2))
 		await tap()
 		check(not transit.inside and player.global_position.distance_to(transit.return_point) < 0.26, "retour au seuil extérieur %d" % (trip + 1))
-		check(not transit.heading.visible and is_zero_approx(angle_difference(rig.yaw_goal, expected_yaw)), "cap caméra restauré et titre intérieur masqué %d" % (trip + 1))
+		check(not transit.heading.visible and transit.exterior_title.visible and is_zero_approx(angle_difference(rig.yaw_goal, expected_yaw)), "cap caméra restauré et titre intérieur masqué %d" % (trip + 1))
 		check(forage.get_instance_id() == original_forage and craft.get_instance_id() == original_craft, "modules de stock et établi non recréés %d" % (trip + 1))
 		if trip == 2:
 			check(is_equal_approx(rig.size_goal, 8.6), "zoom extérieur conservé")
-		check(forage.wood == 1 and forage.stone == 1 and craft.recipe.equipped and player.get_instance_id() == original_player, "même personnage, stock et hache %d" % (trip + 1))
+		check(east.chopped and east.stump.visible and north.hits == 0 and forage.wood == 4 and forage.stone == 1 and craft.recipe.equipped and player.get_instance_id() == original_player, "même personnage, stock et hache %d" % (trip + 1))
 	print("COTTAGE_TRANSIT %d/%d" % [passed, passed + failed])
 	quit(0 if failed == 0 else 1)
 

@@ -14,6 +14,7 @@ var inside := false
 var room: Node3D
 var prompt: Label
 var heading: Label
+var exterior_title: Label
 var outside_yaw := 0.0
 var outside_zoom := 10.3
 
@@ -77,6 +78,8 @@ func _cross_if_near() -> void:
 		_place(room.arrival.global_position, 0.51, INTERIOR_ZOOM)
 	inside = not inside
 	heading.visible = inside
+	if exterior_title != null:
+		exterior_title.visible = not inside
 	prompt.hide()
 
 func _place(position_in_world: Vector3, yaw: float, zoom: float) -> void:
