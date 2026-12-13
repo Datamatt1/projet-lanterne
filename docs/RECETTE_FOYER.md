@@ -35,7 +35,9 @@ godot --headless --path game --script res://levels/home/interior/check_cottage_r
 godot --headless --path game --script res://levels/home/interior/check_cottage_transit.gd
 ```
 
-Le test de transition actuel instancie le contrôleur autour du personnage de
-la parcelle. Il injecte F et positionne le personnage pour vérifier la logique
-du seuil. Il ne valide pas à lui seul le parcours au clavier ni le maintien
-d’un arbre abattu une fois la porte raccordée au démarrage.
+La recette charge la vraie scène de départ. Après fabrication et équipement
+de la hache, elle abat le saule est, puis effectue cinq entrées et sorties.
+Elle vérifie la souche, le bois, la hache, le personnage, les invites de porte,
+la priorité de l’établi, l’angle et le zoom. Les déplacements sont positionnés
+par le test et la touche F est injectée : le parcours au clavier reste à faire
+pour la revue indépendante.
