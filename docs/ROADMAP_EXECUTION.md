@@ -2,21 +2,23 @@
 
 **13 décembre 2026 · Plan d’exécution pour les deux Dots**
 
-**Prochain livrable : démarrer une partie sur une belle parcelle, avec une maison, trois arbres, un établi et un chemin vers l’est.** Le joueur s’y déplace avec la caméra du jeu. Tous les prochains systèmes partent de cette même partie.
+**Point d’étape du 14 décembre 2026 à 00 h 30 (Paris) : la parcelle jouable et la récolte du bois sont livrées. Le prochain livrable est l’intérieur du foyer.** Toutes les étapes partent de la même partie.
 
 La roadmap complète reste la vision du jeu final. Ce document fixe **l’ordre des livraisons, le contenu de chaque étape et le test qui permet de passer à la suivante**. Pour le jeu, chacun développe ou relit le premier lot encore ouvert. L’autre Dot peut préparer une scène ou un asset indépendant pour l’étape suivante si cela libère du temps sans modifier les mêmes fichiers.
 
 ## 0. Reprendre le travail existant
 
-Au moment du relevé GitHub, ces trois PR étaient ouvertes :
+État vérifié sur `main` au commit [`79ab108`](https://github.com/Datamatt1/projet-lanterne/commit/79ab1080fbfe427be2bb00667beae1641bd82a67). Le tableau ci-dessous est daté ; vérifier GitHub avant de prendre un ticket.
 
-| PR | Ce qu’elle apporte | Action |
-|---|---|---|
-| [#9 · A1](https://github.com/Datamatt1/projet-lanterne/pull/9) | Personnage et caméra réutilisables, interaction F, banc d’essai. | Vérifier le dernier SHA, faire la revue et intégrer si conforme. |
-| [#13 · B1](https://github.com/Datamatt1/projet-lanterne/pull/13) | Parcelle éditable avec maison, établi et repères d’arrivée et de sortie. | Vérifier le dernier SHA, faire la revue et intégrer si conforme. |
-| [#12 · Sauvegarde Hameau](https://github.com/Datamatt1/projet-lanterne/pull/12) | Aperçu de sauvegarde avec stock, placements et récupération. La base de cette PR est la branche de prototype. | Poursuivre la revue dans son périmètre et récupérer les solutions utiles quand la sauvegarde du jeu principal arrive. |
+| Lot | État au 14 décembre |
+|---|---|
+| A1 et B1 | [#9](https://github.com/Datamatt1/projet-lanterne/pull/9) et [#13](https://github.com/Datamatt1/projet-lanterne/pull/13) intégrées : personnage, caméra, interaction F et parcelle éditable. |
+| Étape 1 · Parcelle | [#22](https://github.com/Datamatt1/projet-lanterne/pull/22) intégrée : la partie démarre sur la vraie parcelle. |
+| Étapes 2 à 4 | [#24](https://github.com/Datamatt1/projet-lanterne/pull/24), [#26](https://github.com/Datamatt1/projet-lanterne/pull/26) et [#28](https://github.com/Datamatt1/projet-lanterne/pull/28) intégrées : ramassage, établi, hache et coupe des arbres. |
+| Étape 5 · Foyer | [Ticket #29](https://github.com/Datamatt1/projet-lanterne/issues/29) pris par Théo ; [PR #30](https://github.com/Datamatt1/projet-lanterne/pull/30) testée, non fusionnée à ce relevé. |
+| Prototype de sauvegarde | [#12](https://github.com/Datamatt1/projet-lanterne/pull/12) reste sur la branche du Hameau. C’est une référence pour l’étape 9, pas la sauvegarde du jeu principal. |
 
-Vérifier l’état actuel de ces PR avant d’ouvrir un ticket doublon. Une fois A1 et B1 intégrées ou leur équivalent confirmé sur `main`, prendre le ticket d’intégration de l’étape 1. S’il existe déjà un ticket A2 plus large, retenir comme premier livrable la parcelle avec A1, puis programmer la liaison entre zones à l’étape 6. Les captures déjà produites sont des références. La décision sur le rendu se prend avec le personnage, le zoom et la caméra utilisés dans la version jouable.
+Ne pas doubler un ticket actif. Après livraison du foyer, la prochaine liaison jouable reste la berge à l’est (étape 6). Pour tout lot visuel, examiner le résultat avec le personnage, le zoom et la caméra utilisés dans le jeu.
 
 ## Vue d’ensemble
 
