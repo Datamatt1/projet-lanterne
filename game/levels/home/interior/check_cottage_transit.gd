@@ -27,6 +27,8 @@ func run() -> void:
 	transit.return_point = door.global_position + Vector3(0, -0.62, 1.57)
 	home.add_child(transit)
 	var original_player := player.get_instance_id()
+	var original_forage := forage.get_instance_id()
+	var original_craft := craft.get_instance_id()
 	await tap()
 	check(not transit.inside, "F hors de portée ne change pas de zone")
 	forage.set_stock(Vector2i(3, 2))
@@ -36,9 +38,17 @@ func run() -> void:
 	craft.equip_button.pressed.emit()
 	craft.close_button.pressed.emit()
 	check(craft.recipe.equipped and forage.wood == 1 and forage.stone == 1, "hache équipée et stock de départ non vide")
+	await move_player(player, transit.entrance + Vector3(0, 0.02, 0.18))
+	check(transit.prompt.visible and transit.prompt.text.contains("Entrer"), "invite visible près de la porte")
+	craft.panel.show()
+	await tap()
+	check(not transit.inside and not transit.prompt.visible, "Panneau ouvert : F ne change pas de zone")
+	craft.panel.hide()
 	for trip in range(5):
 		await move_player(player, transit.entrance + Vector3(0, 0.02, 0.18))
 		rig.size_goal = 8.6 if trip == 2 else 10.3
+		var expected_yaw := -0.75 if trip == 2 else 0.36
+		rig.yaw_goal = expected_yaw
 		await tap()
 		check(transit.inside and transit.heading.visible and player.global_position.distance_to(transit.room.arrival.global_position) < 0.24, "entrée et caméra %d" % (trip + 1))
 		check(is_equal_approx(rig.size_goal, Transit.INTERIOR_ZOOM) and is_equal_approx(rig.camera.size, Transit.INTERIOR_ZOOM), "cadrage du foyer %d" % (trip + 1))
@@ -51,6 +61,8 @@ func run() -> void:
 		await move_player(player, transit.room.exit_marker.global_position - Vector3(0, -0.04, 0.2))
 		await tap()
 		check(not transit.inside and player.global_position.distance_to(transit.return_point) < 0.26, "retour au seuil extérieur %d" % (trip + 1))
+		check(not transit.heading.visible and is_zero_approx(angle_difference(rig.yaw_goal, expected_yaw)), "cap caméra restauré et titre intérieur masqué %d" % (trip + 1))
+		check(forage.get_instance_id() == original_forage and craft.get_instance_id() == original_craft, "modules de stock et établi non recréés %d" % (trip + 1))
 		if trip == 2:
 			check(is_equal_approx(rig.size_goal, 8.6), "zoom extérieur conservé")
 		check(forage.wood == 1 and forage.stone == 1 and craft.recipe.equipped and player.get_instance_id() == original_player, "même personnage, stock et hache %d" % (trip + 1))
