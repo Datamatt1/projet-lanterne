@@ -41,6 +41,7 @@ func run() -> void:
 		rig.size_goal = 8.6 if trip == 2 else 10.3
 		await tap()
 		check(transit.inside and transit.heading.visible and player.global_position.distance_to(transit.room.arrival.global_position) < 0.24, "entrée et caméra %d" % (trip + 1))
+		check(is_equal_approx(rig.size_goal, Transit.INTERIOR_ZOOM) and is_equal_approx(rig.camera.size, Transit.INTERIOR_ZOOM), "cadrage du foyer %d" % (trip + 1))
 		check(not transit.prompt.visible and root.get_camera_3d() == rig.camera, "pas de rebond au point d’arrivée %d" % (trip + 1))
 		var dir := OS.get_environment("LANTERNE_TRANSIT_CAPTURE")
 		if trip == 0 and not dir.is_empty() and DisplayServer.get_name() != "headless":

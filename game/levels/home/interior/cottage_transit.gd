@@ -3,6 +3,7 @@ extends Node3D
 const Cottage = preload("res://levels/home/interior/cottage_room.tscn")
 const INTERIOR_ORIGIN := Vector3(96, 0, 0)
 const REACH := 0.94
+const INTERIOR_ZOOM := 10.1
 var player: LanternePlayer
 var rig: LanterneOrbitCamera
 var forage: LanterneForageSession
@@ -73,7 +74,7 @@ func _cross_if_near() -> void:
 	else:
 		outside_yaw = rig.yaw_goal
 		outside_zoom = rig.size_goal
-		_place(room.arrival.global_position, 0.51, 9.1)
+		_place(room.arrival.global_position, 0.51, INTERIOR_ZOOM)
 	inside = not inside
 	heading.visible = inside
 	prompt.hide()
