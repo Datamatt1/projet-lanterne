@@ -1,0 +1,3665 @@
+[gd_scene load_steps=180 format=3]
+
+[sub_resource type="StandardMaterial3D" id="M_soil"]
+albedo_color = Color(0.52157, 0.37647, 0.38039, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Box_soil_14p6000_0p2400_10p8000"]
+material = SubResource("M_soil")
+size = Vector3(14.6, 0.24, 10.8)
+
+[sub_resource type="StandardMaterial3D" id="M_cut"]
+albedo_color = Color(0.76863, 0.55294, 0.40784, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Box_cut_14p4500_0p1700_10p6500"]
+material = SubResource("M_cut")
+size = Vector3(14.45, 0.17, 10.65)
+
+[sub_resource type="StandardMaterial3D" id="M_grass"]
+albedo_color = Color(0.26275, 0.4, 0.35686, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Box_grass_14p3000_0p2800_10p5000"]
+material = SubResource("M_grass")
+size = Vector3(14.3, 0.28, 10.5)
+
+[sub_resource type="StandardMaterial3D" id="M_ground"]
+albedo_color = Color(0.40784, 0.52549, 0.45882, 1)
+roughness = 0.86
+
+[sub_resource type="CylinderMesh" id="Cyl_ground_0p1400_0p1840_0p0230_5p0000"]
+material = SubResource("M_ground")
+top_radius = 0.14
+bottom_radius = 0.184
+height = 0.023
+radial_segments = 5
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="M_moss"]
+albedo_color = Color(0.44314, 0.54902, 0.39608, 1)
+roughness = 0.86
+
+[sub_resource type="CylinderMesh" id="Cyl_moss_0p1400_0p1840_0p0230_5p0000"]
+material = SubResource("M_moss")
+top_radius = 0.14
+bottom_radius = 0.184
+height = 0.023
+radial_segments = 5
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="M_grass2"]
+albedo_color = Color(0.32549, 0.47451, 0.40784, 1)
+roughness = 0.86
+
+[sub_resource type="CylinderMesh" id="Cyl_grass2_0p1400_0p1840_0p0230_5p0000"]
+material = SubResource("M_grass2")
+top_radius = 0.14
+bottom_radius = 0.184
+height = 0.023
+radial_segments = 5
+rings = 0
+
+[sub_resource type="BoxShape3D" id="Shape_TerrainFloor"]
+size = Vector3(14.3, 0.29, 10.5)
+
+[sub_resource type="BoxShape3D" id="Shape_HouseBlock"]
+size = Vector3(3.8, 1.8, 3)
+
+[sub_resource type="BoxShape3D" id="Shape_WorkbenchBlock"]
+size = Vector3(1.72, 0.74, 0.66)
+
+[sub_resource type="StandardMaterial3D" id="M_stone"]
+albedo_color = Color(0.55686, 0.52941, 0.56471, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Box_stone_3p9200_0p1700_3p0800"]
+material = SubResource("M_stone")
+size = Vector3(3.92, 0.17, 3.08)
+
+[sub_resource type="StandardMaterial3D" id="M_house"]
+albedo_color = Color(0.8902, 0.7098, 0.55686, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Box_house_3p7400_1p8400_2p8800"]
+material = SubResource("M_house")
+size = Vector3(3.74, 1.84, 2.88)
+
+[sub_resource type="StandardMaterial3D" id="M_frame"]
+albedo_color = Color(0.40784, 0.27451, 0.2902, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Box_frame_0p1400_1p9600_0p1400"]
+material = SubResource("M_frame")
+size = Vector3(0.14, 1.96, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="M_trim"]
+albedo_color = Color(0.68627, 0.43137, 0.32941, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Box_trim_3p6500_0p0270_0p0140"]
+material = SubResource("M_trim")
+size = Vector3(3.65, 0.027, 0.014)
+
+[sub_resource type="BoxMesh" id="Box_trim_0p0140_0p0270_2p7600"]
+material = SubResource("M_trim")
+size = Vector3(0.014, 0.027, 2.76)
+
+[sub_resource type="BoxMesh" id="Box_frame_3p9300_0p1600_0p1700"]
+material = SubResource("M_frame")
+size = Vector3(3.93, 0.16, 0.17)
+
+[sub_resource type="BoxMesh" id="Box_frame_0p9200_1p3200_0p0800"]
+material = SubResource("M_frame")
+size = Vector3(0.92, 1.32, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="M_shadow"]
+albedo_color = Color(0.36471, 0.27843, 0.28627, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Box_shadow_0p7300_1p1700_0p0640"]
+material = SubResource("M_shadow")
+size = Vector3(0.73, 1.17, 0.064)
+
+[sub_resource type="BoxMesh" id="Box_trim_0p1160_1p0900_0p0270"]
+material = SubResource("M_trim")
+size = Vector3(0.116, 1.09, 0.027)
+
+[sub_resource type="StandardMaterial3D" id="M_gold"]
+albedo_color = Color(0.84706, 0.61961, 0.40392, 1)
+roughness = 0.86
+
+[sub_resource type="CylinderMesh" id="Cyl_gold_0p0410_0p0550_0p0600_8p0000"]
+material = SubResource("M_gold")
+top_radius = 0.041
+bottom_radius = 0.055
+height = 0.06
+radial_segments = 8
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="M_stone2"]
+albedo_color = Color(0.66667, 0.58039, 0.58431, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Box_stone2_1p2800_0p1100_0p3000"]
+material = SubResource("M_stone2")
+size = Vector3(1.28, 0.11, 0.3)
+
+[sub_resource type="BoxMesh" id="Box_stone2_1p1600_0p1380_0p3000"]
+material = SubResource("M_stone2")
+size = Vector3(1.16, 0.138, 0.3)
+
+[sub_resource type="BoxMesh" id="Box_stone2_1p0400_0p1660_0p3000"]
+material = SubResource("M_stone2")
+size = Vector3(1.04, 0.166, 0.3)
+
+[sub_resource type="BoxMesh" id="Box_frame_0p9300_0p7500_0p1120"]
+material = SubResource("M_frame")
+size = Vector3(0.93, 0.75, 0.112)
+
+[sub_resource type="StandardMaterial3D" id="M_glass"]
+albedo_color = Color(1.0, 0.89412, 0.65882, 1)
+roughness = 0.86
+emission_enabled = true
+emission = Color(1.0, 0.89412, 0.65882, 1)
+emission_energy_multiplier = 0.78
+
+[sub_resource type="BoxMesh" id="Box_glass_0p7000_0p5300_0p0650"]
+material = SubResource("M_glass")
+size = Vector3(0.7, 0.53, 0.065)
+
+[sub_resource type="BoxMesh" id="Box_trim_0p0410_0p5700_0p0350"]
+material = SubResource("M_trim")
+size = Vector3(0.041, 0.57, 0.035)
+
+[sub_resource type="BoxMesh" id="Box_trim_0p7300_0p0420_0p0350"]
+material = SubResource("M_trim")
+size = Vector3(0.73, 0.042, 0.035)
+
+[sub_resource type="BoxMesh" id="Box_stone2_1p0100_0p0870_0p2300"]
+material = SubResource("M_stone2")
+size = Vector3(1.01, 0.087, 0.23)
+
+[sub_resource type="StandardMaterial3D" id="M_cloth2"]
+albedo_color = Color(0.27451, 0.38431, 0.41176, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Box_cloth2_0p2000_0p6700_0p0850"]
+material = SubResource("M_cloth2")
+size = Vector3(0.2, 0.67, 0.085)
+
+[sub_resource type="StandardMaterial3D" id="M_roof4"]
+albedo_color = Color(0.37647, 0.27843, 0.38039, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Box_roof4_0p4100_0p1030_3p3400"]
+material = SubResource("M_roof4")
+size = Vector3(0.41, 0.103, 3.34)
+
+[sub_resource type="StandardMaterial3D" id="M_roof"]
+albedo_color = Color(0.44706, 0.32941, 0.43529, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Box_roof_0p3890_0p0670_0p2650"]
+material = SubResource("M_roof")
+size = Vector3(0.389, 0.067, 0.265)
+
+[sub_resource type="StandardMaterial3D" id="M_roof3"]
+albedo_color = Color(0.67059, 0.44314, 0.53725, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Box_roof3_0p3890_0p0670_0p2650"]
+material = SubResource("M_roof3")
+size = Vector3(0.389, 0.067, 0.265)
+
+[sub_resource type="StandardMaterial3D" id="M_roof2"]
+albedo_color = Color(0.57255, 0.38824, 0.51373, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Box_roof2_0p3890_0p0670_0p2650"]
+material = SubResource("M_roof2")
+size = Vector3(0.389, 0.067, 0.265)
+
+[sub_resource type="BoxMesh" id="Box_frame_2p3200_0p1700_0p1300"]
+material = SubResource("M_frame")
+size = Vector3(2.32, 0.17, 0.13)
+
+[sub_resource type="BoxMesh" id="Box_roof3_0p1800_0p1500_3p4000"]
+material = SubResource("M_roof3")
+size = Vector3(0.18, 0.15, 3.4)
+
+[sub_resource type="StandardMaterial3D" id="M_house2"]
+albedo_color = Color(0.72157, 0.52549, 0.42745, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Box_house2_0p4500_0p3760_0p1090"]
+material = SubResource("M_house2")
+size = Vector3(0.45, 0.376, 0.109)
+
+[sub_resource type="BoxMesh" id="Box_house2_0p4500_0p6016_0p1090"]
+material = SubResource("M_house2")
+size = Vector3(0.45, 0.6016, 0.109)
+
+[sub_resource type="BoxMesh" id="Box_house2_0p4500_0p8272_0p1090"]
+material = SubResource("M_house2")
+size = Vector3(0.45, 0.8272, 0.109)
+
+[sub_resource type="BoxMesh" id="Box_stone_0p5200_0p9200_0p5000"]
+material = SubResource("M_stone")
+size = Vector3(0.52, 0.92, 0.5)
+
+[sub_resource type="BoxMesh" id="Box_frame_0p5200_0p0220_0p0180"]
+material = SubResource("M_frame")
+size = Vector3(0.52, 0.022, 0.018)
+
+[sub_resource type="BoxMesh" id="Box_stone2_0p6700_0p1400_0p6200"]
+material = SubResource("M_stone2")
+size = Vector3(0.67, 0.14, 0.62)
+
+[sub_resource type="BoxMesh" id="Box_frame_0p1300_0p6200_0p1350"]
+material = SubResource("M_frame")
+size = Vector3(0.13, 0.62, 0.135)
+
+[sub_resource type="BoxMesh" id="Box_trim_1p5600_0p1000_0p1050"]
+material = SubResource("M_trim")
+size = Vector3(1.56, 0.1, 0.105)
+
+[sub_resource type="BoxMesh" id="Box_frame_1p6500_0p1370_0p0950"]
+material = SubResource("M_frame")
+size = Vector3(1.65, 0.137, 0.095)
+
+[sub_resource type="BoxMesh" id="Box_gold_1p8100_0p1050_0p1320"]
+material = SubResource("M_gold")
+size = Vector3(1.81, 0.105, 0.132)
+
+[sub_resource type="BoxMesh" id="Box_trim_1p8100_0p1050_0p1320"]
+material = SubResource("M_trim")
+size = Vector3(1.81, 0.105, 0.132)
+
+[sub_resource type="StandardMaterial3D" id="M_steel"]
+albedo_color = Color(0.37647, 0.42745, 0.45882, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Box_steel_0p3000_0p1330_0p1230"]
+material = SubResource("M_steel")
+size = Vector3(0.3, 0.133, 0.123)
+
+[sub_resource type="CylinderMesh" id="Cyl_trim_0p0230_0p0230_0p2400_8p0000"]
+material = SubResource("M_trim")
+top_radius = 0.023
+bottom_radius = 0.023
+height = 0.24
+radial_segments = 8
+rings = 0
+
+[sub_resource type="BoxMesh" id="Box_house_0p5600_0p0700_0p2900"]
+material = SubResource("M_house")
+size = Vector3(0.56, 0.07, 0.29)
+
+[sub_resource type="BoxMesh" id="Box_gold_0p0250_0p0250_0p3100"]
+material = SubResource("M_gold")
+size = Vector3(0.025, 0.025, 0.31)
+
+[sub_resource type="CylinderMesh" id="Cyl_cloth2_0p1060_0p0840_0p2300_9p0000"]
+material = SubResource("M_cloth2")
+top_radius = 0.106
+bottom_radius = 0.084
+height = 0.23
+radial_segments = 9
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Cyl_gold_0p0180_0p0210_0p2200_6p0000"]
+material = SubResource("M_gold")
+top_radius = 0.018
+bottom_radius = 0.021
+height = 0.22
+radial_segments = 6
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Cyl_gold_0p0180_0p0210_0p2600_6p0000"]
+material = SubResource("M_gold")
+top_radius = 0.018
+bottom_radius = 0.021
+height = 0.26
+radial_segments = 6
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Cyl_frame_0p0510_0p0710_0p8008_8p0000"]
+material = SubResource("M_frame")
+top_radius = 0.051
+bottom_radius = 0.071
+height = 0.8008000000000001
+radial_segments = 8
+rings = 0
+
+[sub_resource type="BoxMesh" id="Box_frame_0p2800_0p0480_0p2900"]
+material = SubResource("M_frame")
+size = Vector3(0.28, 0.048, 0.29)
+
+[sub_resource type="StandardMaterial3D" id="M_lamp"]
+albedo_color = Color(1.0, 0.77255, 0.5451, 1)
+roughness = 0.86
+emission_enabled = true
+emission = Color(1.0, 0.77255, 0.5451, 1)
+emission_energy_multiplier = 0.78
+
+[sub_resource type="BoxMesh" id="Box_lamp_0p1950_0p2200_0p2000"]
+material = SubResource("M_lamp")
+size = Vector3(0.195, 0.22, 0.2)
+
+[sub_resource type="BoxMesh" id="Box_frame_0p0280_0p2400_0p0280"]
+material = SubResource("M_frame")
+size = Vector3(0.028, 0.24, 0.028)
+
+[sub_resource type="CylinderMesh" id="Cyl_roof2_0p1050_0p2230_0p1260_4p0000"]
+material = SubResource("M_roof2")
+top_radius = 0.105
+bottom_radius = 0.223
+height = 0.126
+radial_segments = 4
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Cyl_frame_0p0510_0p0710_1p0208_8p0000"]
+material = SubResource("M_frame")
+top_radius = 0.051
+bottom_radius = 0.071
+height = 1.0208
+radial_segments = 8
+rings = 0
+
+[sub_resource type="BoxMesh" id="Box_shadow_0p5800_0p4200_0p5200"]
+material = SubResource("M_shadow")
+size = Vector3(0.58, 0.42, 0.52)
+
+[sub_resource type="BoxMesh" id="Box_trim_0p6000_0p0710_0p0360"]
+material = SubResource("M_trim")
+size = Vector3(0.6, 0.071, 0.036)
+
+[sub_resource type="BoxMesh" id="Box_frame_0p0720_0p4000_0p0380"]
+material = SubResource("M_frame")
+size = Vector3(0.072, 0.4, 0.038)
+
+[sub_resource type="BoxMesh" id="Box_trim_0p1300_0p2700_0p1200"]
+material = SubResource("M_trim")
+size = Vector3(0.13, 0.27, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="M_road2"]
+albedo_color = Color(0.84314, 0.7098, 0.59216, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Box_road2_0p1740_0p0200_0p0450"]
+material = SubResource("M_road2")
+size = Vector3(0.174, 0.02, 0.045)
+
+[sub_resource type="BoxMesh" id="Box_road2_0p0460_0p0200_0p1660"]
+material = SubResource("M_road2")
+size = Vector3(0.046, 0.02, 0.166)
+
+[sub_resource type="BoxMesh" id="Box_frame_0p0620_0p4800_0p0600"]
+material = SubResource("M_frame")
+size = Vector3(0.062, 0.48, 0.06)
+
+[sub_resource type="BoxMesh" id="Box_shadow_1p2300_0p2900_0p0850"]
+material = SubResource("M_shadow")
+size = Vector3(1.23, 0.29, 0.085)
+
+[sub_resource type="StandardMaterial3D" id="M_road"]
+albedo_color = Color(0.78824, 0.65882, 0.54118, 1)
+roughness = 0.86
+
+[sub_resource type="CylinderMesh" id="Cyl_road_0p5700_0p6100_0p0350_7p0000"]
+material = SubResource("M_road")
+top_radius = 0.57
+bottom_radius = 0.61
+height = 0.035
+radial_segments = 7
+rings = 0
+
+[sub_resource type="SphereMesh" id="Sphere_stone2_0p0700_0p0250_0p0430"]
+material = SubResource("M_stone2")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="M_gravel"]
+albedo_color = Color(0.68627, 0.58431, 0.5098, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Sphere_gravel_0p0700_0p0250_0p0430"]
+material = SubResource("M_gravel")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="Cyl_road2_0p5700_0p6100_0p0350_7p0000"]
+material = SubResource("M_road2")
+top_radius = 0.57
+bottom_radius = 0.61
+height = 0.035
+radial_segments = 7
+rings = 0
+
+[sub_resource type="SphereMesh" id="Sphere_road2_0p0700_0p0250_0p0430"]
+material = SubResource("M_road2")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxMesh" id="Box_frame_0p0850_0p7600_0p0810"]
+material = SubResource("M_frame")
+size = Vector3(0.085, 0.76, 0.081)
+
+[sub_resource type="BoxMesh" id="Box_trim_0p8800_0p2490_0p0870"]
+material = SubResource("M_trim")
+size = Vector3(0.88, 0.249, 0.087)
+
+[sub_resource type="StandardMaterial3D" id="M_trunk"]
+albedo_color = Color(0.42353, 0.31765, 0.30588, 1)
+roughness = 0.86
+
+[sub_resource type="CylinderMesh" id="Cyl_trunk_0p0967_0p1776_1p0532_7p0000"]
+material = SubResource("M_trunk")
+top_radius = 0.09674402296525525
+bottom_radius = 0.17756814341724064
+height = 1.0531627816470825
+radial_segments = 7
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="M_leaf4"]
+albedo_color = Color(0.25882, 0.39608, 0.38824, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Sphere_leaf4_0p6368_0p4394_0p5540"]
+material = SubResource("M_leaf4")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="M_leaf"]
+albedo_color = Color(0.29412, 0.46667, 0.44706, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p6858_0p4732_0p5966"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="M_leaf2"]
+albedo_color = Color(0.41176, 0.57647, 0.52157, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Sphere_leaf2_0p5878_0p4056_0p5114"]
+material = SubResource("M_leaf2")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="M_leaf3"]
+albedo_color = Color(0.50588, 0.63137, 0.56471, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Sphere_leaf3_0p5756_0p3971_0p5007"]
+material = SubResource("M_leaf3")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p4898_0p3380_0p4262"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="Cyl_trunk_0p0906_0p1662_0p9859_7p0000"]
+material = SubResource("M_trunk")
+top_radius = 0.09056161808268946
+bottom_radius = 0.16622069141759457
+height = 0.9858606525457334
+radial_segments = 7
+rings = 0
+
+[sub_resource type="SphereMesh" id="Sphere_leaf4_0p5961_0p4113_0p5186"]
+material = SubResource("M_leaf4")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p6420_0p4429_0p5585"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf2_0p5502_0p3797_0p4787"]
+material = SubResource("M_leaf2")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf3_0p5388_0p3718_0p4687"]
+material = SubResource("M_leaf3")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p4585_0p3164_0p3989"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="Cyl_trunk_0p0825_0p1514_0p8978_7p0000"]
+material = SubResource("M_trunk")
+top_radius = 0.08247312504161719
+bottom_radius = 0.15137472317765177
+height = 0.8978087029846934
+radial_segments = 7
+rings = 0
+
+[sub_resource type="SphereMesh" id="Sphere_leaf4_0p5429_0p3746_0p4723"]
+material = SubResource("M_leaf4")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p5846_0p4034_0p5086"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf2_0p5011_0p3458_0p4360"]
+material = SubResource("M_leaf2")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf3_0p4907_0p3386_0p4269"]
+material = SubResource("M_leaf3")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p4176_0p2881_0p3633"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="Cyl_trunk_0p0791_0p1452_0p8613_7p0000"]
+material = SubResource("M_trunk")
+top_radius = 0.07912262314013602
+bottom_radius = 0.14522506778885724
+height = 0.8613348848166705
+radial_segments = 7
+rings = 0
+
+[sub_resource type="SphereMesh" id="Sphere_leaf4_0p5208_0p3594_0p4531"]
+material = SubResource("M_leaf4")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p5609_0p3870_0p4880"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf2_0p4807_0p3317_0p4182"]
+material = SubResource("M_leaf2")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf3_0p4707_0p3248_0p4095"]
+material = SubResource("M_leaf3")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p4006_0p2764_0p3485"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="Cyl_trunk_0p0971_0p1782_1p0567_7p0000"]
+material = SubResource("M_trunk")
+top_radius = 0.09707021887140502
+bottom_radius = 0.17816685742219907
+height = 1.0567137750558013
+radial_segments = 7
+rings = 0
+
+[sub_resource type="SphereMesh" id="Sphere_leaf4_0p6389_0p4409_0p5559"]
+material = SubResource("M_leaf4")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p6881_0p4748_0p5986"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf2_0p5898_0p4070_0p5131"]
+material = SubResource("M_leaf2")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf3_0p5775_0p3985_0p5024"]
+material = SubResource("M_leaf3")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p4915_0p3391_0p4276"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="Cyl_trunk_0p0660_0p1212_0p7188_7p0000"]
+material = SubResource("M_trunk")
+top_radius = 0.06603111462665105
+bottom_radius = 0.12119634963119495
+height = 0.7188197288470873
+radial_segments = 7
+rings = 0
+
+[sub_resource type="SphereMesh" id="Sphere_leaf4_0p4346_0p2999_0p3781"]
+material = SubResource("M_leaf4")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p4681_0p3230_0p4072"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf2_0p4012_0p2768_0p3490"]
+material = SubResource("M_leaf2")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf3_0p3928_0p2711_0p3418"]
+material = SubResource("M_leaf3")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p3343_0p2307_0p2909"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="Cyl_trunk_0p0874_0p1605_0p9517_7p0000"]
+material = SubResource("M_trunk")
+top_radius = 0.08742235227725435
+bottom_radius = 0.16045874785065672
+height = 0.9516863665625158
+radial_segments = 7
+rings = 0
+
+[sub_resource type="SphereMesh" id="Sphere_leaf4_0p5754_0p3971_0p5006"]
+material = SubResource("M_leaf4")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p6197_0p4276_0p5391"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf2_0p5312_0p3665_0p4621"]
+material = SubResource("M_leaf2")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf3_0p5201_0p3589_0p4525"]
+material = SubResource("M_leaf3")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p4426_0p3054_0p3851"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="Cyl_trunk_0p0952_0p1747_1p0364_7p0000"]
+material = SubResource("M_trunk")
+top_radius = 0.095200814508
+bottom_radius = 0.17473567219822783
+height = 1.0363632971756962
+radial_segments = 7
+rings = 0
+
+[sub_resource type="SphereMesh" id="Sphere_leaf4_0p6266_0p4324_0p5452"]
+material = SubResource("M_leaf4")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p6748_0p4656_0p5871"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf2_0p5784_0p3991_0p5032"]
+material = SubResource("M_leaf2")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf3_0p5664_0p3908_0p4928"]
+material = SubResource("M_leaf3")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p4820_0p3326_0p4194"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="Cyl_trunk_0p0974_0p1788_1p0602_7p0000"]
+material = SubResource("M_trunk")
+top_radius = 0.09739243488498056
+bottom_radius = 0.17875826656104027
+height = 1.0602214430516872
+radial_segments = 7
+rings = 0
+
+[sub_resource type="SphereMesh" id="Sphere_leaf4_0p6411_0p4423_0p5577"]
+material = SubResource("M_leaf4")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p6904_0p4764_0p6006"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf2_0p5918_0p4083_0p5148"]
+material = SubResource("M_leaf2")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf3_0p5794_0p3998_0p5041"]
+material = SubResource("M_leaf3")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p4931_0p3403_0p4290"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="Cyl_trunk_0p0689_0p1264_0p7497_7p0000"]
+material = SubResource("M_trunk")
+top_radius = 0.06886419078744771
+bottom_radius = 0.12639629954658124
+height = 0.7496608111038612
+radial_segments = 7
+rings = 0
+
+[sub_resource type="SphereMesh" id="Sphere_leaf4_0p4533_0p3128_0p3944"]
+material = SubResource("M_leaf4")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p4882_0p3368_0p4247"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf2_0p4184_0p2887_0p3640"]
+material = SubResource("M_leaf2")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf3_0p4097_0p2827_0p3564"]
+material = SubResource("M_leaf3")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p3487_0p2406_0p3034"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="Cyl_trunk_0p0860_0p1578_0p9358_7p0000"]
+material = SubResource("M_trunk")
+top_radius = 0.08596382182972155
+bottom_radius = 0.15778169829505853
+height = 0.9358086933362093
+radial_segments = 7
+rings = 0
+
+[sub_resource type="SphereMesh" id="Sphere_leaf4_0p5658_0p3904_0p4923"]
+material = SubResource("M_leaf4")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p6094_0p4205_0p5301"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf2_0p5223_0p3604_0p4544"]
+material = SubResource("M_leaf2")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf3_0p5114_0p3529_0p4449"]
+material = SubResource("M_leaf3")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p4353_0p3003_0p3787"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf_0p2200_0p1300_0p1600"]
+material = SubResource("M_leaf")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_moss_0p2200_0p1300_0p1600"]
+material = SubResource("M_moss")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Sphere_leaf2_0p2200_0p1300_0p1600"]
+material = SubResource("M_leaf2")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="M_ecru"]
+albedo_color = Color(0.95294, 0.85098, 0.69804, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Sphere_ecru_0p0500_0p0480_0p0400"]
+material = SubResource("M_ecru")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="M_bush"]
+albedo_color = Color(0.7098, 0.47843, 0.48235, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Sphere_bush_0p0500_0p0480_0p0400"]
+material = SubResource("M_bush")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="M_flower"]
+albedo_color = Color(0.94118, 0.69412, 0.52157, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Sphere_flower_0p0500_0p0480_0p0400"]
+material = SubResource("M_flower")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="Environment" id="Evening"]
+background_mode = 1
+background_color = Color(0.18824, 0.16078, 0.25098, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.7098, 0.64314, 0.80784, 1)
+ambient_light_energy = 0.52
+tonemap_mode = 0
+
+[node name="HomePlot" type="Node3D"]
+
+[node name="Terrain" type="Node3D" parent="."]
+
+[node name="PaperBottom" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(0, -0.52, 0)
+mesh = SubResource("Box_soil_14p6000_0p2400_10p8000")
+
+[node name="PaperEdge" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(0, -0.34, 0)
+mesh = SubResource("Box_cut_14p4500_0p1700_10p6500")
+
+[node name="Field" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(0, -0.16, 0)
+mesh = SubResource("Box_grass_14p3000_0p2800_10p5000")
+
+[node name="Tuft00" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(-3.5866, -0.011, -3.356)
+mesh = SubResource("Cyl_ground_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 5.0585, 0)
+
+[node name="Tuft01" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(0.80797, -0.011, 2.0174)
+mesh = SubResource("Cyl_moss_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 3.1635, 0)
+
+[node name="Tuft02" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(0.91431, -0.011, -1.5118)
+mesh = SubResource("Cyl_moss_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 0.19119, 0)
+
+[node name="Tuft03" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(6.5602, -0.011, -0.65639)
+mesh = SubResource("Cyl_grass2_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 2.6168, 0)
+
+[node name="Tuft06" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(-4.3841, -0.011, 2.4149)
+mesh = SubResource("Cyl_grass2_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 2.9007, 0)
+
+[node name="Tuft07" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(0.69527, -0.011, 4.4105)
+mesh = SubResource("Cyl_grass2_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 1.0362, 0)
+
+[node name="Tuft08" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(-5.3485, -0.011, 4.0361)
+mesh = SubResource("Cyl_moss_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 3.7284, 0)
+
+[node name="Tuft09" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(-6.2954, -0.011, 3.776)
+mesh = SubResource("Cyl_ground_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 2.4518, 0)
+
+[node name="Tuft11" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(0.76968, -0.011, 4.162)
+mesh = SubResource("Cyl_moss_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 0.88696, 0)
+
+[node name="Tuft13" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(0.63829, -0.011, -4.5551)
+mesh = SubResource("Cyl_ground_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 1.9643, 0)
+
+[node name="Tuft14" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(-3.3335, -0.011, 3.4833)
+mesh = SubResource("Cyl_moss_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 5.2335, 0)
+
+[node name="Tuft15" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(-0.95236, -0.011, -3.1465)
+mesh = SubResource("Cyl_grass2_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 2.6681, 0)
+
+[node name="Tuft17" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(5.7825, -0.011, 3.9823)
+mesh = SubResource("Cyl_ground_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 5.7879, 0)
+
+[node name="Tuft18" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(0.51359, -0.011, -4.7163)
+mesh = SubResource("Cyl_ground_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 1.2236, 0)
+
+[node name="Tuft19" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(1.2145, -0.011, -2.1461)
+mesh = SubResource("Cyl_ground_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 5.3418, 0)
+
+[node name="Tuft20" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(-3.164, -0.011, 4.306)
+mesh = SubResource("Cyl_grass2_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 3.7526, 0)
+
+[node name="Tuft21" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(-3.3102, -0.011, 4.8268)
+mesh = SubResource("Cyl_ground_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 1.3151, 0)
+
+[node name="Tuft22" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(2.7478, -0.011, 2.2951)
+mesh = SubResource("Cyl_ground_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 0.38252, 0)
+
+[node name="Tuft23" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(6.4023, -0.011, 1.0738)
+mesh = SubResource("Cyl_moss_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 5.788, 0)
+
+[node name="Tuft27" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(0.22841, -0.011, 4.9867)
+mesh = SubResource("Cyl_grass2_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 4.4405, 0)
+
+[node name="Tuft28" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(-3.1367, -0.011, 2.2176)
+mesh = SubResource("Cyl_moss_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 0.44448, 0)
+
+[node name="Tuft29" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(-2.0107, -0.011, 1.7342)
+mesh = SubResource("Cyl_ground_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 3.5018, 0)
+
+[node name="Tuft31" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(-1.8188, -0.011, 3.8054)
+mesh = SubResource("Cyl_ground_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 2.722, 0)
+
+[node name="Tuft32" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(0.37318, -0.011, -4.2877)
+mesh = SubResource("Cyl_ground_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 4.0306, 0)
+
+[node name="Tuft33" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(-0.91965, -0.011, 4.2521)
+mesh = SubResource("Cyl_grass2_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 1.2323, 0)
+
+[node name="Tuft36" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(6.3117, -0.011, 2.0674)
+mesh = SubResource("Cyl_grass2_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 2.9952, 0)
+
+[node name="Tuft40" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(-5.0271, -0.011, 1.628)
+mesh = SubResource("Cyl_grass2_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 3.6928, 0)
+
+[node name="Tuft42" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(1.552, -0.011, 2.2612)
+mesh = SubResource("Cyl_moss_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 2.8766, 0)
+
+[node name="Tuft43" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(-0.57901, -0.011, 4.698)
+mesh = SubResource("Cyl_grass2_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 2.0678, 0)
+
+[node name="Tuft44" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(0.89485, -0.011, -0.79971)
+mesh = SubResource("Cyl_ground_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 0.36265, 0)
+
+[node name="Tuft45" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(5.8773, -0.011, -0.58498)
+mesh = SubResource("Cyl_ground_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 1.8124, 0)
+
+[node name="Tuft46" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(4.6304, -0.011, 4.1869)
+mesh = SubResource("Cyl_moss_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 0.15389, 0)
+
+[node name="Tuft48" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(6.7532, -0.011, 4.6586)
+mesh = SubResource("Cyl_moss_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 5.6473, 0)
+
+[node name="Tuft49" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(2.7362, -0.011, -4.7211)
+mesh = SubResource("Cyl_grass2_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 5.3526, 0)
+
+[node name="Tuft50" type="MeshInstance3D" parent="Terrain"]
+position = Vector3(3.2294, -0.011, 2.936)
+mesh = SubResource("Cyl_grass2_0p1400_0p1840_0p0230_5p0000")
+rotation = Vector3(0, 2.6535, 0)
+
+[node name="Collisions" type="Node3D" parent="."]
+
+[node name="TerrainFloor" type="Node3D" parent="Collisions"]
+position = Vector3(0, -0.17, 0)
+
+[node name="Body" type="StaticBody3D" parent="Collisions/TerrainFloor"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Collisions/TerrainFloor/Body"]
+shape = SubResource("Shape_TerrainFloor")
+
+[node name="HouseBlock" type="Node3D" parent="Collisions"]
+position = Vector3(-3.85, 0.89, -1.3)
+
+[node name="Body" type="StaticBody3D" parent="Collisions/HouseBlock"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Collisions/HouseBlock/Body"]
+shape = SubResource("Shape_HouseBlock")
+
+[node name="WorkbenchBlock" type="Node3D" parent="Collisions"]
+position = Vector3(3.35, 0.37, -1.02)
+
+[node name="Body" type="StaticBody3D" parent="Collisions/WorkbenchBlock"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Collisions/WorkbenchBlock/Body"]
+shape = SubResource("Shape_WorkbenchBlock")
+
+[node name="House" type="Node3D" parent="."]
+position = Vector3(-3.85, 0, -1.3)
+
+[node name="StonePlinth" type="MeshInstance3D" parent="House"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("Box_stone_3p9200_0p1700_3p0800")
+
+[node name="CabinBody" type="MeshInstance3D" parent="House"]
+position = Vector3(0, 1.04, 0)
+mesh = SubResource("Box_house_3p7400_1p8400_2p8800")
+
+[node name="Post1_5" type="MeshInstance3D" parent="House"]
+position = Vector3(-1.84, 0.99, -1.43)
+mesh = SubResource("Box_frame_0p1400_1p9600_0p1400")
+
+[node name="Post1_34" type="MeshInstance3D" parent="House"]
+position = Vector3(-1.84, 0.99, 1.43)
+mesh = SubResource("Box_frame_0p1400_1p9600_0p1400")
+
+[node name="Post38_5" type="MeshInstance3D" parent="House"]
+position = Vector3(1.84, 0.99, -1.43)
+mesh = SubResource("Box_frame_0p1400_1p9600_0p1400")
+
+[node name="Post38_34" type="MeshInstance3D" parent="House"]
+position = Vector3(1.84, 0.99, 1.43)
+mesh = SubResource("Box_frame_0p1400_1p9600_0p1400")
+
+[node name="SidingFront00" type="MeshInstance3D" parent="House"]
+position = Vector3(0, 0.18, 1.448)
+mesh = SubResource("Box_trim_3p6500_0p0270_0p0140")
+
+[node name="SidingSide00" type="MeshInstance3D" parent="House"]
+position = Vector3(1.879, 0.18, 0)
+mesh = SubResource("Box_trim_0p0140_0p0270_2p7600")
+
+[node name="SidingFront01" type="MeshInstance3D" parent="House"]
+position = Vector3(0, 0.376, 1.448)
+mesh = SubResource("Box_trim_3p6500_0p0270_0p0140")
+
+[node name="SidingSide01" type="MeshInstance3D" parent="House"]
+position = Vector3(1.879, 0.376, 0)
+mesh = SubResource("Box_trim_0p0140_0p0270_2p7600")
+
+[node name="SidingFront02" type="MeshInstance3D" parent="House"]
+position = Vector3(0, 0.572, 1.448)
+mesh = SubResource("Box_trim_3p6500_0p0270_0p0140")
+
+[node name="SidingSide02" type="MeshInstance3D" parent="House"]
+position = Vector3(1.879, 0.572, 0)
+mesh = SubResource("Box_trim_0p0140_0p0270_2p7600")
+
+[node name="SidingFront03" type="MeshInstance3D" parent="House"]
+position = Vector3(0, 0.768, 1.448)
+mesh = SubResource("Box_trim_3p6500_0p0270_0p0140")
+
+[node name="SidingSide03" type="MeshInstance3D" parent="House"]
+position = Vector3(1.879, 0.768, 0)
+mesh = SubResource("Box_trim_0p0140_0p0270_2p7600")
+
+[node name="SidingFront04" type="MeshInstance3D" parent="House"]
+position = Vector3(0, 0.964, 1.448)
+mesh = SubResource("Box_trim_3p6500_0p0270_0p0140")
+
+[node name="SidingSide04" type="MeshInstance3D" parent="House"]
+position = Vector3(1.879, 0.964, 0)
+mesh = SubResource("Box_trim_0p0140_0p0270_2p7600")
+
+[node name="SidingFront05" type="MeshInstance3D" parent="House"]
+position = Vector3(0, 1.16, 1.448)
+mesh = SubResource("Box_trim_3p6500_0p0270_0p0140")
+
+[node name="SidingSide05" type="MeshInstance3D" parent="House"]
+position = Vector3(1.879, 1.16, 0)
+mesh = SubResource("Box_trim_0p0140_0p0270_2p7600")
+
+[node name="SidingFront06" type="MeshInstance3D" parent="House"]
+position = Vector3(0, 1.356, 1.448)
+mesh = SubResource("Box_trim_3p6500_0p0270_0p0140")
+
+[node name="SidingSide06" type="MeshInstance3D" parent="House"]
+position = Vector3(1.879, 1.356, 0)
+mesh = SubResource("Box_trim_0p0140_0p0270_2p7600")
+
+[node name="SidingFront07" type="MeshInstance3D" parent="House"]
+position = Vector3(0, 1.552, 1.448)
+mesh = SubResource("Box_trim_3p6500_0p0270_0p0140")
+
+[node name="SidingSide07" type="MeshInstance3D" parent="House"]
+position = Vector3(1.879, 1.552, 0)
+mesh = SubResource("Box_trim_0p0140_0p0270_2p7600")
+
+[node name="SidingFront08" type="MeshInstance3D" parent="House"]
+position = Vector3(0, 1.748, 1.448)
+mesh = SubResource("Box_trim_3p6500_0p0270_0p0140")
+
+[node name="SidingSide08" type="MeshInstance3D" parent="House"]
+position = Vector3(1.879, 1.748, 0)
+mesh = SubResource("Box_trim_0p0140_0p0270_2p7600")
+
+[node name="HeadBeam" type="MeshInstance3D" parent="House"]
+position = Vector3(0, 1.88, 1.52)
+mesh = SubResource("Box_frame_3p9300_0p1600_0p1700")
+
+[node name="DoorRecess" type="MeshInstance3D" parent="House"]
+position = Vector3(-0.3, 0.7, 1.47)
+mesh = SubResource("Box_frame_0p9200_1p3200_0p0800")
+
+[node name="Door" type="MeshInstance3D" parent="House"]
+position = Vector3(-0.3, 0.68, 1.525)
+mesh = SubResource("Box_shadow_0p7300_1p1700_0p0640")
+
+[node name="DoorPlank0" type="MeshInstance3D" parent="House"]
+position = Vector3(-0.584, 0.67, 1.567)
+mesh = SubResource("Box_trim_0p1160_1p0900_0p0270")
+
+[node name="DoorPlank1" type="MeshInstance3D" parent="House"]
+position = Vector3(-0.446, 0.67, 1.567)
+mesh = SubResource("Box_trim_0p1160_1p0900_0p0270")
+
+[node name="DoorPlank2" type="MeshInstance3D" parent="House"]
+position = Vector3(-0.308, 0.67, 1.567)
+mesh = SubResource("Box_trim_0p1160_1p0900_0p0270")
+
+[node name="DoorPlank3" type="MeshInstance3D" parent="House"]
+position = Vector3(-0.17, 0.67, 1.567)
+mesh = SubResource("Box_trim_0p1160_1p0900_0p0270")
+
+[node name="DoorPlank4" type="MeshInstance3D" parent="House"]
+position = Vector3(-0.032, 0.67, 1.567)
+mesh = SubResource("Box_trim_0p1160_1p0900_0p0270")
+
+[node name="DoorKnob" type="MeshInstance3D" parent="House"]
+position = Vector3(-0.085, 0.66, 1.595)
+mesh = SubResource("Cyl_gold_0p0410_0p0550_0p0600_8p0000")
+rotation = Vector3(1.5708, 0, 0)
+
+[node name="EntryStep0" type="MeshInstance3D" parent="House"]
+position = Vector3(-0.3, 0.055, 1.97)
+mesh = SubResource("Box_stone2_1p2800_0p1100_0p3000")
+
+[node name="EntryStep1" type="MeshInstance3D" parent="House"]
+position = Vector3(-0.3, 0.102, 1.78)
+mesh = SubResource("Box_stone2_1p1600_0p1380_0p3000")
+
+[node name="EntryStep2" type="MeshInstance3D" parent="House"]
+position = Vector3(-0.3, 0.149, 1.59)
+mesh = SubResource("Box_stone2_1p0400_0p1660_0p3000")
+
+[node name="FrontWindow" type="Node3D" parent="House"]
+position = Vector3(0.88, 1.08, 1.47)
+rotation = Vector3(0, 0, 0)
+
+[node name="Frame" type="MeshInstance3D" parent="House/FrontWindow"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Box_frame_0p9300_0p7500_0p1120")
+
+[node name="WarmPane" type="MeshInstance3D" parent="House/FrontWindow"]
+position = Vector3(0, 0, 0.068)
+mesh = SubResource("Box_glass_0p7000_0p5300_0p0650")
+
+[node name="Mullion" type="MeshInstance3D" parent="House/FrontWindow"]
+position = Vector3(0, 0, 0.103)
+mesh = SubResource("Box_trim_0p0410_0p5700_0p0350")
+
+[node name="Crossbar" type="MeshInstance3D" parent="House/FrontWindow"]
+position = Vector3(0, 0, 0.103)
+mesh = SubResource("Box_trim_0p7300_0p0420_0p0350")
+
+[node name="Sill" type="MeshInstance3D" parent="House/FrontWindow"]
+position = Vector3(0, -0.376, 0.09)
+mesh = SubResource("Box_stone2_1p0100_0p0870_0p2300")
+
+[node name="ShutterL" type="MeshInstance3D" parent="House/FrontWindow"]
+position = Vector3(-0.54, 0, 0.027)
+mesh = SubResource("Box_cloth2_0p2000_0p6700_0p0850")
+rotation = Vector3(0, -0.13, 0)
+
+[node name="ShutterR" type="MeshInstance3D" parent="House/FrontWindow"]
+position = Vector3(0.54, 0, 0.027)
+mesh = SubResource("Box_cloth2_0p2000_0p6700_0p0850")
+rotation = Vector3(0, 0.13, 0)
+
+[node name="GardenWindow" type="Node3D" parent="House"]
+position = Vector3(1.88, 1.08, 0.32)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Frame" type="MeshInstance3D" parent="House/GardenWindow"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Box_frame_0p9300_0p7500_0p1120")
+
+[node name="WarmPane" type="MeshInstance3D" parent="House/GardenWindow"]
+position = Vector3(0, 0, 0.068)
+mesh = SubResource("Box_glass_0p7000_0p5300_0p0650")
+
+[node name="Mullion" type="MeshInstance3D" parent="House/GardenWindow"]
+position = Vector3(0, 0, 0.103)
+mesh = SubResource("Box_trim_0p0410_0p5700_0p0350")
+
+[node name="Crossbar" type="MeshInstance3D" parent="House/GardenWindow"]
+position = Vector3(0, 0, 0.103)
+mesh = SubResource("Box_trim_0p7300_0p0420_0p0350")
+
+[node name="Sill" type="MeshInstance3D" parent="House/GardenWindow"]
+position = Vector3(0, -0.376, 0.09)
+mesh = SubResource("Box_stone2_1p0100_0p0870_0p2300")
+
+[node name="ShutterL" type="MeshInstance3D" parent="House/GardenWindow"]
+position = Vector3(-0.54, 0, 0.027)
+mesh = SubResource("Box_cloth2_0p2000_0p6700_0p0850")
+rotation = Vector3(0, -0.13, 0)
+
+[node name="ShutterR" type="MeshInstance3D" parent="House/GardenWindow"]
+position = Vector3(0.54, 0, 0.027)
+mesh = SubResource("Box_cloth2_0p2000_0p6700_0p0850")
+rotation = Vector3(0, 0.13, 0)
+
+[node name="WindowSpill" type="OmniLight3D" parent="House"]
+position = Vector3(0.9, 0.86, 1.86)
+light_color = Color(1.0, 0.89412, 0.65882, 1)
+light_energy = 1.5
+omni_range = 3.25
+omni_attenuation = 0.8
+
+[node name="TiledRoof" type="Node3D" parent="House"]
+position = Vector3(0, 1.98, 0)
+
+[node name="LCourse00" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.17, 0.84874, 0)
+mesh = SubResource("Box_roof4_0p4100_0p1030_3p3400")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile00_00" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.17, 0.92631, -1.52)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile00_01" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.17, 0.92865, -1.243)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile00_02" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.17, 0.91789, -0.966)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile00_03" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.17, 0.92982, -0.689)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile00_04" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.17, 0.93048, -0.412)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile00_05" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.17, 0.91523, -0.135)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile00_06" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.17, 0.92425, 0.142)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile00_07" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.17, 0.92602, 0.419)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile00_08" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.17, 0.92308, 0.696)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile00_09" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.17, 0.93282, 0.973)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile00_10" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.17, 0.92626, 1.25)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile00_11" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.17, 0.9219, 1.527)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LCourse01" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.515, 0.68383, 0)
+mesh = SubResource("Box_roof4_0p4100_0p1030_3p3400")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile01_00" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.515, 0.76627, -1.489)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile01_01" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.515, 0.74933, -1.212)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile01_02" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.515, 0.75045, -0.935)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile01_03" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.515, 0.7615, -0.658)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile01_04" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.515, 0.76781, -0.381)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile01_05" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.515, 0.75361, -0.104)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile01_06" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.515, 0.7476, 0.173)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile01_07" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.515, 0.76393, 0.45)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile01_08" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.515, 0.76603, 0.727)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile01_09" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.515, 0.75863, 1.004)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile01_10" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.515, 0.76572, 1.281)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile01_11" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.515, 0.76301, 1.558)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LCourse02" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.86, 0.51892, 0)
+mesh = SubResource("Box_roof4_0p4100_0p1030_3p3400")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile02_00" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.86, 0.5873, -1.52)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile02_01" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.86, 0.58884, -1.243)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile02_02" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.86, 0.58271, -0.966)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile02_03" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.86, 0.58786, -0.689)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile02_04" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.86, 0.58975, -0.412)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile02_05" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.86, 0.60175, -0.135)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile02_06" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.86, 0.59011, 0.142)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile02_07" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.86, 0.59189, 0.419)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile02_08" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.86, 0.59328, 0.696)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile02_09" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.86, 0.60048, 0.973)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile02_10" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.86, 0.58344, 1.25)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile02_11" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.86, 0.59841, 1.527)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LCourse03" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.205, 0.35401, 0)
+mesh = SubResource("Box_roof4_0p4100_0p1030_3p3400")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile03_00" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.205, 0.43663, -1.489)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile03_01" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.205, 0.43592, -1.212)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile03_02" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.205, 0.43263, -0.935)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile03_03" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.205, 0.42673, -0.658)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile03_04" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.205, 0.42592, -0.381)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile03_05" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.205, 0.4338, -0.104)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile03_06" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.205, 0.43076, 0.173)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile03_07" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.205, 0.42249, 0.45)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile03_08" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.205, 0.42146, 0.727)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile03_09" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.205, 0.42231, 1.004)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile03_10" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.205, 0.41759, 1.281)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile03_11" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.205, 0.43147, 1.558)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LCourse04" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.55, 0.1891, 0)
+mesh = SubResource("Box_roof4_0p4100_0p1030_3p3400")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile04_00" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.55, 0.25925, -1.52)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile04_01" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.55, 0.26348, -1.243)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile04_02" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.55, 0.26812, -0.966)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile04_03" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.55, 0.2649, -0.689)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile04_04" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.55, 0.26609, -0.412)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile04_05" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.55, 0.25373, -0.135)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile04_06" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.55, 0.25959, 0.142)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile04_07" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.55, 0.26177, 0.419)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile04_08" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.55, 0.26443, 0.696)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile04_09" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.55, 0.25614, 0.973)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile04_10" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.55, 0.26225, 1.25)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile04_11" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.55, 0.26864, 1.527)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LCourse05" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.895, 0.02419, 0)
+mesh = SubResource("Box_roof4_0p4100_0p1030_3p3400")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile05_00" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.895, 0.093834, -1.489)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile05_01" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.895, 0.092863, -1.212)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile05_02" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.895, 0.10189, -0.935)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile05_03" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.895, 0.098575, -0.658)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile05_04" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.895, 0.088176, -0.381)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile05_05" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.895, 0.099221, -0.104)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile05_06" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.895, 0.090653, 0.173)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile05_07" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.895, 0.10663, 0.45)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile05_08" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.895, 0.094449, 0.727)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile05_09" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.895, 0.1041, 1.004)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile05_10" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.895, 0.10461, 1.281)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LTile05_11" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.895, 0.10444, 1.558)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LFrontFascia" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.13, 0.4, 1.68)
+mesh = SubResource("Box_frame_2p3200_0p1700_0p1300")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="LRearFascia" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.13, 0.4, -1.68)
+mesh = SubResource("Box_frame_2p3200_0p1700_0p1300")
+rotation = Vector3(0, 0, 0.45)
+
+[node name="RCourse00" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.17, 0.84874, 0)
+mesh = SubResource("Box_roof4_0p4100_0p1030_3p3400")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile00_00" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.17, 0.92756, -1.52)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile00_01" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.17, 0.92531, -1.243)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile00_02" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.17, 0.92909, -0.966)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile00_03" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.17, 0.92594, -0.689)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile00_04" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.17, 0.93308, -0.412)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile00_05" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.17, 0.93171, -0.135)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile00_06" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.17, 0.91513, 0.142)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile00_07" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.17, 0.93168, 0.419)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile00_08" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.17, 0.92514, 0.696)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile00_09" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.17, 0.91669, 0.973)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile00_10" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.17, 0.9291, 1.25)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile00_11" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.17, 0.92522, 1.527)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RCourse01" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.515, 0.68383, 0)
+mesh = SubResource("Box_roof4_0p4100_0p1030_3p3400")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile01_00" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.515, 0.76467, -1.489)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile01_01" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.515, 0.76073, -1.212)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile01_02" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.515, 0.74914, -0.935)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile01_03" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.515, 0.76382, -0.658)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile01_04" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.515, 0.76807, -0.381)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile01_05" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.515, 0.74821, -0.104)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile01_06" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.515, 0.75113, 0.173)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile01_07" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.515, 0.76484, 0.45)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile01_08" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.515, 0.75627, 0.727)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile01_09" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.515, 0.76546, 1.004)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile01_10" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.515, 0.76403, 1.281)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile01_11" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.515, 0.75612, 1.558)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RCourse02" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.86, 0.51892, 0)
+mesh = SubResource("Box_roof4_0p4100_0p1030_3p3400")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile02_00" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.86, 0.60141, -1.52)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile02_01" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.86, 0.59145, -1.243)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile02_02" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.86, 0.59457, -0.966)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile02_03" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.86, 0.58979, -0.689)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile02_04" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.86, 0.60293, -0.412)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile02_05" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.86, 0.58361, -0.135)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile02_06" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.86, 0.60103, 0.142)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile02_07" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.86, 0.58315, 0.419)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile02_08" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.86, 0.58851, 0.696)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile02_09" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.86, 0.59242, 0.973)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile02_10" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.86, 0.59667, 1.25)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile02_11" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.86, 0.59773, 1.527)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RCourse03" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.205, 0.35401, 0)
+mesh = SubResource("Box_roof4_0p4100_0p1030_3p3400")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile03_00" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.205, 0.43071, -1.489)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile03_01" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.205, 0.438, -1.212)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile03_02" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.205, 0.43741, -0.935)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile03_03" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.205, 0.43831, -0.658)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile03_04" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.205, 0.42177, -0.381)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile03_05" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.205, 0.43105, -0.104)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile03_06" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.205, 0.43361, 0.173)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile03_07" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.205, 0.43186, 0.45)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile03_08" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.205, 0.43108, 0.727)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile03_09" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.205, 0.4194, 1.004)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile03_10" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.205, 0.4266, 1.281)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile03_11" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.205, 0.43099, 1.558)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RCourse04" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.55, 0.1891, 0)
+mesh = SubResource("Box_roof4_0p4100_0p1030_3p3400")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile04_00" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.55, 0.25421, -1.52)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile04_01" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.55, 0.25914, -1.243)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile04_02" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.55, 0.27123, -0.966)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile04_03" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.55, 0.2593, -0.689)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile04_04" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.55, 0.27171, -0.412)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile04_05" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.55, 0.25734, -0.135)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile04_06" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.55, 0.25891, 0.142)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile04_07" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.55, 0.26891, 0.419)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile04_08" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.55, 0.25685, 0.696)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile04_09" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.55, 0.2564, 0.973)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile04_10" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.55, 0.25642, 1.25)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile04_11" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.55, 0.26821, 1.527)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RCourse05" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.895, 0.02419, 0)
+mesh = SubResource("Box_roof4_0p4100_0p1030_3p3400")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile05_00" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.895, 0.097346, -1.489)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile05_01" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.895, 0.092272, -1.212)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile05_02" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.895, 0.10796, -0.935)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile05_03" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.895, 0.089506, -0.658)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile05_04" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.895, 0.10426, -0.381)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile05_05" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.895, 0.092252, -0.104)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile05_06" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.895, 0.097515, 0.173)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile05_07" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.895, 0.089224, 0.45)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile05_08" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.895, 0.10146, 0.727)
+mesh = SubResource("Box_roof3_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile05_09" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.895, 0.095454, 1.004)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile05_10" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.895, 0.10128, 1.281)
+mesh = SubResource("Box_roof2_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RTile05_11" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.895, 0.094208, 1.558)
+mesh = SubResource("Box_roof_0p3890_0p0670_0p2650")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RFrontFascia" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.13, 0.4, 1.68)
+mesh = SubResource("Box_frame_2p3200_0p1700_0p1300")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="RRearFascia" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.13, 0.4, -1.68)
+mesh = SubResource("Box_frame_2p3200_0p1700_0p1300")
+rotation = Vector3(0, 0, -0.45)
+
+[node name="Ridge" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0, 0.995, 0)
+mesh = SubResource("Box_roof3_0p1800_0p1500_3p4000")
+
+[node name="GableSlat0" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-1.175, 0.188, 1.455)
+mesh = SubResource("Box_house2_0p4500_0p3760_0p1090")
+
+[node name="GableSlat1" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.705, 0.3008, 1.455)
+mesh = SubResource("Box_house2_0p4500_0p6016_0p1090")
+
+[node name="GableSlat2" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(-0.235, 0.4136, 1.455)
+mesh = SubResource("Box_house2_0p4500_0p8272_0p1090")
+
+[node name="GableSlat3" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.235, 0.4136, 1.455)
+mesh = SubResource("Box_house2_0p4500_0p8272_0p1090")
+
+[node name="GableSlat4" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(0.705, 0.3008, 1.455)
+mesh = SubResource("Box_house2_0p4500_0p6016_0p1090")
+
+[node name="GableSlat5" type="MeshInstance3D" parent="House/TiledRoof"]
+position = Vector3(1.175, 0.188, 1.455)
+mesh = SubResource("Box_house2_0p4500_0p3760_0p1090")
+
+[node name="Chimney" type="Node3D" parent="House/TiledRoof"]
+position = Vector3(1.01, 0.67, -0.82)
+
+[node name="BrickBase" type="MeshInstance3D" parent="House/TiledRoof/Chimney"]
+position = Vector3(0, 0.42, 0)
+mesh = SubResource("Box_stone_0p5200_0p9200_0p5000")
+
+[node name="Mortar0" type="MeshInstance3D" parent="House/TiledRoof/Chimney"]
+position = Vector3(0, 0.08, 0.253)
+mesh = SubResource("Box_frame_0p5200_0p0220_0p0180")
+
+[node name="Mortar1" type="MeshInstance3D" parent="House/TiledRoof/Chimney"]
+position = Vector3(0, 0.22, 0.253)
+mesh = SubResource("Box_frame_0p5200_0p0220_0p0180")
+
+[node name="Mortar2" type="MeshInstance3D" parent="House/TiledRoof/Chimney"]
+position = Vector3(0, 0.36, 0.253)
+mesh = SubResource("Box_frame_0p5200_0p0220_0p0180")
+
+[node name="Mortar3" type="MeshInstance3D" parent="House/TiledRoof/Chimney"]
+position = Vector3(0, 0.5, 0.253)
+mesh = SubResource("Box_frame_0p5200_0p0220_0p0180")
+
+[node name="Mortar4" type="MeshInstance3D" parent="House/TiledRoof/Chimney"]
+position = Vector3(0, 0.64, 0.253)
+mesh = SubResource("Box_frame_0p5200_0p0220_0p0180")
+
+[node name="Cap" type="MeshInstance3D" parent="House/TiledRoof/Chimney"]
+position = Vector3(0, 0.89, 0)
+mesh = SubResource("Box_stone2_0p6700_0p1400_0p6200")
+
+[node name="Accessories" type="Node3D" parent="."]
+
+[node name="Workbench" type="Node3D" parent="Accessories"]
+position = Vector3(3.35, 0, -1.02)
+
+[node name="Leg00" type="MeshInstance3D" parent="Accessories/Workbench"]
+position = Vector3(-0.72, 0.31, -0.257)
+mesh = SubResource("Box_frame_0p1300_0p6200_0p1350")
+
+[node name="Leg01" type="MeshInstance3D" parent="Accessories/Workbench"]
+position = Vector3(-0.72, 0.31, 0.257)
+mesh = SubResource("Box_frame_0p1300_0p6200_0p1350")
+
+[node name="Leg10" type="MeshInstance3D" parent="Accessories/Workbench"]
+position = Vector3(0.72, 0.31, -0.257)
+mesh = SubResource("Box_frame_0p1300_0p6200_0p1350")
+
+[node name="Leg11" type="MeshInstance3D" parent="Accessories/Workbench"]
+position = Vector3(0.72, 0.31, 0.257)
+mesh = SubResource("Box_frame_0p1300_0p6200_0p1350")
+
+[node name="CrossBrace" type="MeshInstance3D" parent="Accessories/Workbench"]
+position = Vector3(0, 0.27, -0.23)
+mesh = SubResource("Box_trim_1p5600_0p1000_0p1050")
+
+[node name="Apron" type="MeshInstance3D" parent="Accessories/Workbench"]
+position = Vector3(0, 0.584, 0.265)
+mesh = SubResource("Box_frame_1p6500_0p1370_0p0950")
+
+[node name="TopBoard0" type="MeshInstance3D" parent="Accessories/Workbench"]
+position = Vector3(0, 0.718, -0.273)
+mesh = SubResource("Box_gold_1p8100_0p1050_0p1320")
+
+[node name="TopBoard1" type="MeshInstance3D" parent="Accessories/Workbench"]
+position = Vector3(0, 0.718, -0.133)
+mesh = SubResource("Box_trim_1p8100_0p1050_0p1320")
+
+[node name="TopBoard2" type="MeshInstance3D" parent="Accessories/Workbench"]
+position = Vector3(0, 0.718, 0.007)
+mesh = SubResource("Box_gold_1p8100_0p1050_0p1320")
+
+[node name="TopBoard3" type="MeshInstance3D" parent="Accessories/Workbench"]
+position = Vector3(0, 0.718, 0.147)
+mesh = SubResource("Box_trim_1p8100_0p1050_0p1320")
+
+[node name="TopBoard4" type="MeshInstance3D" parent="Accessories/Workbench"]
+position = Vector3(0, 0.718, 0.287)
+mesh = SubResource("Box_gold_1p8100_0p1050_0p1320")
+
+[node name="ClampingJaw" type="MeshInstance3D" parent="Accessories/Workbench"]
+position = Vector3(0.61, 0.62, 0.361)
+mesh = SubResource("Box_steel_0p3000_0p1330_0p1230")
+
+[node name="Handle" type="MeshInstance3D" parent="Accessories/Workbench"]
+position = Vector3(0.61, 0.61, 0.46)
+mesh = SubResource("Cyl_trim_0p0230_0p0230_0p2400_8p0000")
+rotation = Vector3(1.5708, 0, 0)
+
+[node name="CuttingBlock" type="MeshInstance3D" parent="Accessories/Workbench"]
+position = Vector3(-0.41, 0.8, -0.06)
+mesh = SubResource("Box_house_0p5600_0p0700_0p2900")
+
+[node name="Ruler54" type="MeshInstance3D" parent="Accessories/Workbench"]
+position = Vector3(-0.54, 0.846, -0.09)
+mesh = SubResource("Box_gold_0p0250_0p0250_0p3100")
+rotation = Vector3(0, 0.3, 0)
+
+[node name="Ruler48" type="MeshInstance3D" parent="Accessories/Workbench"]
+position = Vector3(-0.48, 0.846, -0.09)
+mesh = SubResource("Box_gold_0p0250_0p0250_0p3100")
+rotation = Vector3(0, 0.3, 0)
+
+[node name="ToolCup" type="MeshInstance3D" parent="Accessories/Workbench"]
+position = Vector3(0.49, 0.88, -0.14)
+mesh = SubResource("Cyl_cloth2_0p1060_0p0840_0p2300_9p0000")
+
+[node name="Tool0" type="MeshInstance3D" parent="Accessories/Workbench"]
+position = Vector3(0.445, 1.03, -0.14)
+mesh = SubResource("Cyl_gold_0p0180_0p0210_0p2200_6p0000")
+rotation = Vector3(0, 0, -0.26)
+
+[node name="Tool1" type="MeshInstance3D" parent="Accessories/Workbench"]
+position = Vector3(0.474, 1.03, -0.14)
+mesh = SubResource("Cyl_gold_0p0180_0p0210_0p2600_6p0000")
+rotation = Vector3(0.09, 0, -0.13)
+
+[node name="Tool2" type="MeshInstance3D" parent="Accessories/Workbench"]
+position = Vector3(0.503, 1.03, -0.14)
+mesh = SubResource("Cyl_gold_0p0180_0p0210_0p2200_6p0000")
+rotation = Vector3(0.18, 0, 0)
+
+[node name="Tool3" type="MeshInstance3D" parent="Accessories/Workbench"]
+position = Vector3(0.532, 1.03, -0.14)
+mesh = SubResource("Cyl_gold_0p0180_0p0210_0p2600_6p0000")
+rotation = Vector3(0.27, 0, 0.13)
+
+[node name="WorkshopSign" type="Label3D" parent="Accessories/Workbench"]
+position = Vector3(0, 0.5, 0.327)
+rotation = Vector3(0, 0, 0)
+text = "ATELIER"
+font_size = 32
+outline_size = 7
+pixel_size = 0.0036
+modulate = Color(0.95294, 0.85098, 0.69804, 1)
+outline_modulate = Color(0.20392, 0.14902, 0.21961, 1)
+
+[node name="DoorLantern" type="Node3D" parent="Accessories"]
+position = Vector3(-1.88, 0, 0.64)
+
+[node name="Stake" type="MeshInstance3D" parent="Accessories/DoorLantern"]
+position = Vector3(0, 0.4004, 0)
+mesh = SubResource("Cyl_frame_0p0510_0p0710_0p8008_8p0000")
+
+[node name="Bottom" type="MeshInstance3D" parent="Accessories/DoorLantern"]
+position = Vector3(0, 0.8099, 0)
+mesh = SubResource("Box_frame_0p2800_0p0480_0p2900")
+
+[node name="Plaque" type="MeshInstance3D" parent="Accessories/DoorLantern"]
+position = Vector3(0, 0.9009, 0)
+mesh = SubResource("Box_lamp_0p1950_0p2200_0p2000")
+
+[node name="Corner8_9" type="MeshInstance3D" parent="Accessories/DoorLantern"]
+position = Vector3(-0.113, 0.9009, -0.11)
+mesh = SubResource("Box_frame_0p0280_0p2400_0p0280")
+
+[node name="Corner8_31" type="MeshInstance3D" parent="Accessories/DoorLantern"]
+position = Vector3(-0.113, 0.9009, 0.11)
+mesh = SubResource("Box_frame_0p0280_0p2400_0p0280")
+
+[node name="Corner31_9" type="MeshInstance3D" parent="Accessories/DoorLantern"]
+position = Vector3(0.113, 0.9009, -0.11)
+mesh = SubResource("Box_frame_0p0280_0p2400_0p0280")
+
+[node name="Corner31_31" type="MeshInstance3D" parent="Accessories/DoorLantern"]
+position = Vector3(0.113, 0.9009, 0.11)
+mesh = SubResource("Box_frame_0p0280_0p2400_0p0280")
+
+[node name="Hood" type="MeshInstance3D" parent="Accessories/DoorLantern"]
+position = Vector3(0, 1.0374, 0)
+mesh = SubResource("Cyl_roof2_0p1050_0p2230_0p1260_4p0000")
+rotation = Vector3(0, 0.7854, 0)
+
+[node name="WarmHalo" type="OmniLight3D" parent="Accessories/DoorLantern"]
+position = Vector3(0, 0.8918, 0.08)
+light_color = Color(1.0, 0.77255, 0.5451, 1)
+light_energy = 1.35
+omni_range = 3.3
+omni_attenuation = 0.8
+
+[node name="WorkshopLantern" type="Node3D" parent="Accessories"]
+position = Vector3(4.56, 0, -0.33)
+
+[node name="Stake" type="MeshInstance3D" parent="Accessories/WorkshopLantern"]
+position = Vector3(0, 0.5104, 0)
+mesh = SubResource("Cyl_frame_0p0510_0p0710_1p0208_8p0000")
+
+[node name="Bottom" type="MeshInstance3D" parent="Accessories/WorkshopLantern"]
+position = Vector3(0, 1.0324, 0)
+mesh = SubResource("Box_frame_0p2800_0p0480_0p2900")
+
+[node name="Plaque" type="MeshInstance3D" parent="Accessories/WorkshopLantern"]
+position = Vector3(0, 1.1484, 0)
+mesh = SubResource("Box_lamp_0p1950_0p2200_0p2000")
+
+[node name="Corner8_9" type="MeshInstance3D" parent="Accessories/WorkshopLantern"]
+position = Vector3(-0.113, 1.1484, -0.11)
+mesh = SubResource("Box_frame_0p0280_0p2400_0p0280")
+
+[node name="Corner8_31" type="MeshInstance3D" parent="Accessories/WorkshopLantern"]
+position = Vector3(-0.113, 1.1484, 0.11)
+mesh = SubResource("Box_frame_0p0280_0p2400_0p0280")
+
+[node name="Corner31_9" type="MeshInstance3D" parent="Accessories/WorkshopLantern"]
+position = Vector3(0.113, 1.1484, -0.11)
+mesh = SubResource("Box_frame_0p0280_0p2400_0p0280")
+
+[node name="Corner31_31" type="MeshInstance3D" parent="Accessories/WorkshopLantern"]
+position = Vector3(0.113, 1.1484, 0.11)
+mesh = SubResource("Box_frame_0p0280_0p2400_0p0280")
+
+[node name="Hood" type="MeshInstance3D" parent="Accessories/WorkshopLantern"]
+position = Vector3(0, 1.3224, 0)
+mesh = SubResource("Cyl_roof2_0p1050_0p2230_0p1260_4p0000")
+rotation = Vector3(0, 0.7854, 0)
+
+[node name="WarmHalo" type="OmniLight3D" parent="Accessories/WorkshopLantern"]
+position = Vector3(0, 1.1368, 0.08)
+light_color = Color(1.0, 0.77255, 0.5451, 1)
+light_energy = 1.35
+omni_range = 3.3
+omni_attenuation = 0.8
+
+[node name="ExitLantern" type="Node3D" parent="Accessories"]
+position = Vector3(2.3, 0, 4.76)
+
+[node name="Stake" type="MeshInstance3D" parent="Accessories/ExitLantern"]
+position = Vector3(0, 0.4004, 0)
+mesh = SubResource("Cyl_frame_0p0510_0p0710_0p8008_8p0000")
+
+[node name="Bottom" type="MeshInstance3D" parent="Accessories/ExitLantern"]
+position = Vector3(0, 0.8099, 0)
+mesh = SubResource("Box_frame_0p2800_0p0480_0p2900")
+
+[node name="Plaque" type="MeshInstance3D" parent="Accessories/ExitLantern"]
+position = Vector3(0, 0.9009, 0)
+mesh = SubResource("Box_lamp_0p1950_0p2200_0p2000")
+
+[node name="Corner8_9" type="MeshInstance3D" parent="Accessories/ExitLantern"]
+position = Vector3(-0.113, 0.9009, -0.11)
+mesh = SubResource("Box_frame_0p0280_0p2400_0p0280")
+
+[node name="Corner8_31" type="MeshInstance3D" parent="Accessories/ExitLantern"]
+position = Vector3(-0.113, 0.9009, 0.11)
+mesh = SubResource("Box_frame_0p0280_0p2400_0p0280")
+
+[node name="Corner31_9" type="MeshInstance3D" parent="Accessories/ExitLantern"]
+position = Vector3(0.113, 0.9009, -0.11)
+mesh = SubResource("Box_frame_0p0280_0p2400_0p0280")
+
+[node name="Corner31_31" type="MeshInstance3D" parent="Accessories/ExitLantern"]
+position = Vector3(0.113, 0.9009, 0.11)
+mesh = SubResource("Box_frame_0p0280_0p2400_0p0280")
+
+[node name="Hood" type="MeshInstance3D" parent="Accessories/ExitLantern"]
+position = Vector3(0, 1.0374, 0)
+mesh = SubResource("Cyl_roof2_0p1050_0p2230_0p1260_4p0000")
+rotation = Vector3(0, 0.7854, 0)
+
+[node name="WarmHalo" type="OmniLight3D" parent="Accessories/ExitLantern"]
+position = Vector3(0, 0.8918, 0.08)
+light_color = Color(1.0, 0.77255, 0.5451, 1)
+light_energy = 1.35
+omni_range = 3.3
+omni_attenuation = 0.8
+
+[node name="WoodCrate0" type="Node3D" parent="Accessories"]
+position = Vector3(4.24, 0, -1.63)
+rotation = Vector3(0, 0.22, 0)
+
+[node name="Sides" type="MeshInstance3D" parent="Accessories/WoodCrate0"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("Box_shadow_0p5800_0p4200_0p5200")
+
+[node name="Board0" type="MeshInstance3D" parent="Accessories/WoodCrate0"]
+position = Vector3(0, 0.071, 0.274)
+mesh = SubResource("Box_trim_0p6000_0p0710_0p0360")
+
+[node name="Board1" type="MeshInstance3D" parent="Accessories/WoodCrate0"]
+position = Vector3(0, 0.169, 0.274)
+mesh = SubResource("Box_trim_0p6000_0p0710_0p0360")
+
+[node name="Board2" type="MeshInstance3D" parent="Accessories/WoodCrate0"]
+position = Vector3(0, 0.267, 0.274)
+mesh = SubResource("Box_trim_0p6000_0p0710_0p0360")
+
+[node name="Board3" type="MeshInstance3D" parent="Accessories/WoodCrate0"]
+position = Vector3(0, 0.365, 0.274)
+mesh = SubResource("Box_trim_0p6000_0p0710_0p0360")
+
+[node name="Endpiece0" type="MeshInstance3D" parent="Accessories/WoodCrate0"]
+position = Vector3(-0.24, 0.21, 0.301)
+mesh = SubResource("Box_frame_0p0720_0p4000_0p0380")
+
+[node name="Endpiece1" type="MeshInstance3D" parent="Accessories/WoodCrate0"]
+position = Vector3(0.24, 0.21, 0.301)
+mesh = SubResource("Box_frame_0p0720_0p4000_0p0380")
+
+[node name="WoodCrate1" type="Node3D" parent="Accessories"]
+position = Vector3(4.85, 0, -1.48)
+rotation = Vector3(0, 0.43, 0)
+
+[node name="Sides" type="MeshInstance3D" parent="Accessories/WoodCrate1"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("Box_shadow_0p5800_0p4200_0p5200")
+
+[node name="Board0" type="MeshInstance3D" parent="Accessories/WoodCrate1"]
+position = Vector3(0, 0.071, 0.274)
+mesh = SubResource("Box_trim_0p6000_0p0710_0p0360")
+
+[node name="Board1" type="MeshInstance3D" parent="Accessories/WoodCrate1"]
+position = Vector3(0, 0.169, 0.274)
+mesh = SubResource("Box_trim_0p6000_0p0710_0p0360")
+
+[node name="Board2" type="MeshInstance3D" parent="Accessories/WoodCrate1"]
+position = Vector3(0, 0.267, 0.274)
+mesh = SubResource("Box_trim_0p6000_0p0710_0p0360")
+
+[node name="Board3" type="MeshInstance3D" parent="Accessories/WoodCrate1"]
+position = Vector3(0, 0.365, 0.274)
+mesh = SubResource("Box_trim_0p6000_0p0710_0p0360")
+
+[node name="Endpiece0" type="MeshInstance3D" parent="Accessories/WoodCrate1"]
+position = Vector3(-0.24, 0.21, 0.301)
+mesh = SubResource("Box_frame_0p0720_0p4000_0p0380")
+
+[node name="Endpiece1" type="MeshInstance3D" parent="Accessories/WoodCrate1"]
+position = Vector3(0.24, 0.21, 0.301)
+mesh = SubResource("Box_frame_0p0720_0p4000_0p0380")
+
+[node name="ExpansionPlot" type="Node3D" parent="."]
+
+[node name="Peg00" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(2.1, 0.12, -3.54)
+mesh = SubResource("Box_trim_0p1300_0p2700_0p1200")
+
+[node name="Peg01" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(2.1, 0.12, -2.36)
+mesh = SubResource("Box_trim_0p1300_0p2700_0p1200")
+
+[node name="Peg10" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(4.88, 0.12, -3.54)
+mesh = SubResource("Box_trim_0p1300_0p2700_0p1200")
+
+[node name="Peg11" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(4.88, 0.12, -2.36)
+mesh = SubResource("Box_trim_0p1300_0p2700_0p1200")
+
+[node name="ChalkWide00" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(2.1, 0.006, -3.54)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkWide01" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(2.1, 0.006, -2.36)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkWide10" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(2.378, 0.006, -3.54)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkWide11" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(2.378, 0.006, -2.36)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkWide20" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(2.656, 0.006, -3.54)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkWide21" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(2.656, 0.006, -2.36)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkWide30" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(2.934, 0.006, -3.54)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkWide31" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(2.934, 0.006, -2.36)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkWide40" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(3.212, 0.006, -3.54)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkWide41" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(3.212, 0.006, -2.36)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkWide50" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(3.49, 0.006, -3.54)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkWide51" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(3.49, 0.006, -2.36)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkWide60" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(3.768, 0.006, -3.54)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkWide61" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(3.768, 0.006, -2.36)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkWide70" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(4.046, 0.006, -3.54)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkWide71" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(4.046, 0.006, -2.36)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkWide80" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(4.324, 0.006, -3.54)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkWide81" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(4.324, 0.006, -2.36)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkWide90" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(4.602, 0.006, -3.54)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkWide91" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(4.602, 0.006, -2.36)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkWide100" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(4.88, 0.006, -3.54)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkWide101" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(4.88, 0.006, -2.36)
+mesh = SubResource("Box_road2_0p1740_0p0200_0p0450")
+
+[node name="ChalkSide00" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(2.1, 0.006, -3.39)
+mesh = SubResource("Box_road2_0p0460_0p0200_0p1660")
+
+[node name="ChalkSide01" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(4.88, 0.006, -3.39)
+mesh = SubResource("Box_road2_0p0460_0p0200_0p1660")
+
+[node name="ChalkSide10" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(2.1, 0.006, -3.13)
+mesh = SubResource("Box_road2_0p0460_0p0200_0p1660")
+
+[node name="ChalkSide11" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(4.88, 0.006, -3.13)
+mesh = SubResource("Box_road2_0p0460_0p0200_0p1660")
+
+[node name="ChalkSide20" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(2.1, 0.006, -2.87)
+mesh = SubResource("Box_road2_0p0460_0p0200_0p1660")
+
+[node name="ChalkSide21" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(4.88, 0.006, -2.87)
+mesh = SubResource("Box_road2_0p0460_0p0200_0p1660")
+
+[node name="ChalkSide30" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(2.1, 0.006, -2.61)
+mesh = SubResource("Box_road2_0p0460_0p0200_0p1660")
+
+[node name="ChalkSide31" type="MeshInstance3D" parent="ExpansionPlot"]
+position = Vector3(4.88, 0.006, -2.61)
+mesh = SubResource("Box_road2_0p0460_0p0200_0p1660")
+
+[node name="ExpansionSign" type="Node3D" parent="ExpansionPlot"]
+position = Vector3(3.5, 0, -3.74)
+
+[node name="Left" type="MeshInstance3D" parent="ExpansionPlot/ExpansionSign"]
+position = Vector3(-0.39, 0.24, 0)
+mesh = SubResource("Box_frame_0p0620_0p4800_0p0600")
+
+[node name="Right" type="MeshInstance3D" parent="ExpansionPlot/ExpansionSign"]
+position = Vector3(0.39, 0.24, 0)
+mesh = SubResource("Box_frame_0p0620_0p4800_0p0600")
+
+[node name="Board" type="MeshInstance3D" parent="ExpansionPlot/ExpansionSign"]
+position = Vector3(0, 0.53, 0)
+mesh = SubResource("Box_shadow_1p2300_0p2900_0p0850")
+
+[node name="ExpansionText" type="Label3D" parent="ExpansionPlot/ExpansionSign"]
+position = Vector3(0, 0.53, 0.052)
+rotation = Vector3(0, 0, 0)
+text = "FUTUR APPENTIS"
+font_size = 32
+outline_size = 7
+pixel_size = 0.0043
+modulate = Color(0.95294, 0.85098, 0.69804, 1)
+outline_modulate = Color(0.20392, 0.14902, 0.21961, 1)
+
+[node name="Paths" type="Node3D" parent="."]
+
+[node name="MainChalk00" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-3.99, 0.003, 1.395)
+mesh = SubResource("Cyl_road_0p5700_0p6100_0p0350_7p0000")
+rotation = Vector3(0, 0.38486, 0)
+
+[node name="MainPebble000" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-3.7326, 0.031, 1.5728)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_stone2_0p0700_0p0250_0p0430")
+
+[node name="MainPebble001" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-4.1902, 0.031, 1.1479)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_stone2_0p0700_0p0250_0p0430")
+
+[node name="MainPebble002" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-4.0696, 0.031, 1.5145)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_gravel_0p0700_0p0250_0p0430")
+
+[node name="MainChalk01" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-3.515, 0.0043, 2.06)
+mesh = SubResource("Cyl_road2_0p5700_0p6100_0p0350_7p0000")
+rotation = Vector3(0, 0.86217, 0)
+
+[node name="MainPebble010" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-3.8861, 0.031, 2.2752)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_road2_0p0700_0p0250_0p0430")
+
+[node name="MainPebble011" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-3.5814, 0.031, 1.9182)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_stone2_0p0700_0p0250_0p0430")
+
+[node name="MainPebble012" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-3.3423, 0.031, 2.1999)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_road2_0p0700_0p0250_0p0430")
+
+[node name="MainChalk02" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-2.795, 0.0056, 2.455)
+mesh = SubResource("Cyl_road_0p5700_0p6100_0p0350_7p0000")
+rotation = Vector3(0, 1.2714, 0)
+
+[node name="MainPebble020" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-2.8979, 0.031, 2.6776)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_stone2_0p0700_0p0250_0p0430")
+
+[node name="MainPebble021" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-2.9528, 0.031, 2.4601)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_road2_0p0700_0p0250_0p0430")
+
+[node name="MainPebble022" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-3.0543, 0.031, 2.3332)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_gravel_0p0700_0p0250_0p0430")
+
+[node name="MainChalk03" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-1.96, 0.0069, 2.64)
+mesh = SubResource("Cyl_road_0p5700_0p6100_0p0350_7p0000")
+rotation = Vector3(0, 1.4322, 0)
+
+[node name="MainPebble030" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-1.5966, 0.031, 2.4904)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_gravel_0p0700_0p0250_0p0430")
+
+[node name="MainPebble031" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-2.0241, 0.031, 2.7426)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_gravel_0p0700_0p0250_0p0430")
+
+[node name="MainPebble032" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-2.3361, 0.031, 2.5992)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_stone2_0p0700_0p0250_0p0430")
+
+[node name="MainChalk04" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-1.115, 0.0082, 2.82)
+mesh = SubResource("Cyl_road2_0p5700_0p6100_0p0350_7p0000")
+rotation = Vector3(0, 1.2893, 0)
+
+[node name="MainPebble040" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-0.90929, 0.031, 2.7232)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_gravel_0p0700_0p0250_0p0430")
+
+[node name="MainPebble041" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-0.98892, 0.031, 2.5563)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_road2_0p0700_0p0250_0p0430")
+
+[node name="MainPebble042" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-1.4661, 0.031, 2.6003)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_stone2_0p0700_0p0250_0p0430")
+
+[node name="MainChalk05" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-0.26, 0.0095, 3.065)
+mesh = SubResource("Cyl_road_0p5700_0p6100_0p0350_7p0000")
+rotation = Vector3(0, 1.294, 0)
+
+[node name="MainPebble050" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-0.51765, 0.031, 3.3269)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_stone2_0p0700_0p0250_0p0430")
+
+[node name="MainPebble051" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-0.55277, 0.031, 3.1927)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_gravel_0p0700_0p0250_0p0430")
+
+[node name="MainPebble052" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-0.43803, 0.031, 3.0558)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_road2_0p0700_0p0250_0p0430")
+
+[node name="MainChalk06" type="MeshInstance3D" parent="Paths"]
+position = Vector3(0.565, 0.0108, 3.39)
+mesh = SubResource("Cyl_road_0p5700_0p6100_0p0350_7p0000")
+rotation = Vector3(0, 1.0917, 0)
+
+[node name="MainPebble060" type="MeshInstance3D" parent="Paths"]
+position = Vector3(0.69348, 0.031, 3.5281)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_stone2_0p0700_0p0250_0p0430")
+
+[node name="MainPebble061" type="MeshInstance3D" parent="Paths"]
+position = Vector3(0.9139, 0.031, 3.4912)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_gravel_0p0700_0p0250_0p0430")
+
+[node name="MainPebble062" type="MeshInstance3D" parent="Paths"]
+position = Vector3(0.41293, 0.031, 3.3362)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_stone2_0p0700_0p0250_0p0430")
+
+[node name="MainChalk07" type="MeshInstance3D" parent="Paths"]
+position = Vector3(1.25, 0.0121, 3.82)
+mesh = SubResource("Cyl_road2_0p5700_0p6100_0p0350_7p0000")
+rotation = Vector3(0, 0.91671, 0)
+
+[node name="MainPebble070" type="MeshInstance3D" parent="Paths"]
+position = Vector3(1.107, 0.031, 3.5558)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_road2_0p0700_0p0250_0p0430")
+
+[node name="MainPebble071" type="MeshInstance3D" parent="Paths"]
+position = Vector3(1.5277, 0.031, 3.8949)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_gravel_0p0700_0p0250_0p0430")
+
+[node name="MainPebble072" type="MeshInstance3D" parent="Paths"]
+position = Vector3(1.1521, 0.031, 3.6658)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_gravel_0p0700_0p0250_0p0430")
+
+[node name="MainChalk08" type="MeshInstance3D" parent="Paths"]
+position = Vector3(1.685, 0.0134, 4.435)
+mesh = SubResource("Cyl_road_0p5700_0p6100_0p0350_7p0000")
+rotation = Vector3(0, 0.33725, 0)
+
+[node name="MainPebble080" type="MeshInstance3D" parent="Paths"]
+position = Vector3(1.2722, 0.031, 4.2031)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_gravel_0p0700_0p0250_0p0430")
+
+[node name="MainPebble081" type="MeshInstance3D" parent="Paths"]
+position = Vector3(2.0559, 0.031, 4.6529)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_stone2_0p0700_0p0250_0p0430")
+
+[node name="MainPebble082" type="MeshInstance3D" parent="Paths"]
+position = Vector3(1.6352, 0.031, 4.2293)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_gravel_0p0700_0p0250_0p0430")
+
+[node name="MainChalk09" type="MeshInstance3D" parent="Paths"]
+position = Vector3(1.85, 0.0147, 5)
+mesh = SubResource("Cyl_road_0p5700_0p6100_0p0350_7p0000")
+rotation = Vector3(0, 0.16515, 0)
+
+[node name="MainPebble090" type="MeshInstance3D" parent="Paths"]
+position = Vector3(1.9982, 0.031, 4.7444)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_gravel_0p0700_0p0250_0p0430")
+
+[node name="MainPebble091" type="MeshInstance3D" parent="Paths"]
+position = Vector3(1.4515, 0.031, 5.008)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_road2_0p0700_0p0250_0p0430")
+
+[node name="MainPebble092" type="MeshInstance3D" parent="Paths"]
+position = Vector3(1.6556, 0.031, 4.8713)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_gravel_0p0700_0p0250_0p0430")
+
+[node name="WorkshopChalk00" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-0.265, 0.02, 2.645)
+mesh = SubResource("Cyl_road_0p5700_0p6100_0p0350_7p0000")
+rotation = Vector3(0, 2.1667, 0)
+
+[node name="WorkshopPebble000" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-0.46599, 0.031, 2.6839)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_road2_0p0700_0p0250_0p0430")
+
+[node name="WorkshopPebble001" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-0.67601, 0.031, 2.5668)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_stone2_0p0700_0p0250_0p0430")
+
+[node name="WorkshopPebble002" type="MeshInstance3D" parent="Paths"]
+position = Vector3(-0.59549, 0.031, 2.4912)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_road2_0p0700_0p0250_0p0430")
+
+[node name="WorkshopChalk01" type="MeshInstance3D" parent="Paths"]
+position = Vector3(0.56, 0.0213, 1.99)
+mesh = SubResource("Cyl_road2_0p5700_0p6100_0p0350_7p0000")
+rotation = Vector3(0, 2.3162, 0)
+
+[node name="WorkshopPebble010" type="MeshInstance3D" parent="Paths"]
+position = Vector3(0.56215, 0.031, 2.1665)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_stone2_0p0700_0p0250_0p0430")
+
+[node name="WorkshopPebble011" type="MeshInstance3D" parent="Paths"]
+position = Vector3(0.97171, 0.031, 1.7749)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_stone2_0p0700_0p0250_0p0430")
+
+[node name="WorkshopPebble012" type="MeshInstance3D" parent="Paths"]
+position = Vector3(0.38015, 0.031, 2.0987)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_road2_0p0700_0p0250_0p0430")
+
+[node name="WorkshopChalk02" type="MeshInstance3D" parent="Paths"]
+position = Vector3(1.325, 0.0226, 1.305)
+mesh = SubResource("Cyl_road_0p5700_0p6100_0p0350_7p0000")
+rotation = Vector3(0, 2.2849, 0)
+
+[node name="WorkshopPebble020" type="MeshInstance3D" parent="Paths"]
+position = Vector3(1.6041, 0.031, 1.5831)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_gravel_0p0700_0p0250_0p0430")
+
+[node name="WorkshopPebble021" type="MeshInstance3D" parent="Paths"]
+position = Vector3(1.4706, 0.031, 1.1802)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_road2_0p0700_0p0250_0p0430")
+
+[node name="WorkshopPebble022" type="MeshInstance3D" parent="Paths"]
+position = Vector3(1.2235, 0.031, 1.5267)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_stone2_0p0700_0p0250_0p0430")
+
+[node name="WorkshopChalk03" type="MeshInstance3D" parent="Paths"]
+position = Vector3(2.06, 0.0239, 0.745)
+mesh = SubResource("Cyl_road_0p5700_0p6100_0p0350_7p0000")
+rotation = Vector3(0, 2.1491, 0)
+
+[node name="WorkshopPebble030" type="MeshInstance3D" parent="Paths"]
+position = Vector3(1.9529, 0.031, 0.87437)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_gravel_0p0700_0p0250_0p0430")
+
+[node name="WorkshopPebble031" type="MeshInstance3D" parent="Paths"]
+position = Vector3(1.6507, 0.031, 0.55803)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_road2_0p0700_0p0250_0p0430")
+
+[node name="WorkshopPebble032" type="MeshInstance3D" parent="Paths"]
+position = Vector3(1.7101, 0.031, 0.77471)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_road2_0p0700_0p0250_0p0430")
+
+[node name="WorkshopChalk04" type="MeshInstance3D" parent="Paths"]
+position = Vector3(2.77, 0.0252, 0.295)
+mesh = SubResource("Cyl_road2_0p5700_0p6100_0p0350_7p0000")
+rotation = Vector3(0, 2.1217, 0)
+
+[node name="WorkshopPebble040" type="MeshInstance3D" parent="Paths"]
+position = Vector3(2.8862, 0.031, 0.52555)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_stone2_0p0700_0p0250_0p0430")
+
+[node name="WorkshopPebble041" type="MeshInstance3D" parent="Paths"]
+position = Vector3(2.9873, 0.031, 0.27557)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_gravel_0p0700_0p0250_0p0430")
+
+[node name="WorkshopPebble042" type="MeshInstance3D" parent="Paths"]
+position = Vector3(2.5361, 0.031, 0.23173)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_road2_0p0700_0p0250_0p0430")
+
+[node name="WorkshopChalk05" type="MeshInstance3D" parent="Paths"]
+position = Vector3(3.2, 0.0265, -0.185)
+mesh = SubResource("Cyl_road_0p5700_0p6100_0p0350_7p0000")
+rotation = Vector3(0, 2.8484, 0)
+
+[node name="WorkshopPebble050" type="MeshInstance3D" parent="Paths"]
+position = Vector3(3.6127, 0.031, -0.42404)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_gravel_0p0700_0p0250_0p0430")
+
+[node name="WorkshopPebble051" type="MeshInstance3D" parent="Paths"]
+position = Vector3(2.8628, 0.031, -0.3571)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_road2_0p0700_0p0250_0p0430")
+
+[node name="WorkshopPebble052" type="MeshInstance3D" parent="Paths"]
+position = Vector3(3.2566, 0.031, 0.080891)
+scale = Vector3(0.07, 0.025, 0.043)
+mesh = SubResource("Sphere_gravel_0p0700_0p0250_0p0430")
+
+[node name="VillageSign" type="Node3D" parent="."]
+position = Vector3(2.71, 0, 4.38)
+
+[node name="Post" type="MeshInstance3D" parent="VillageSign"]
+position = Vector3(0, 0.38, 0)
+mesh = SubResource("Box_frame_0p0850_0p7600_0p0810")
+
+[node name="ArrowBoard" type="MeshInstance3D" parent="VillageSign"]
+position = Vector3(-0.12, 0.75, 0)
+mesh = SubResource("Box_trim_0p8800_0p2490_0p0870")
+rotation = Vector3(0, 0, -0.075)
+
+[node name="Destination" type="Label3D" parent="VillageSign"]
+position = Vector3(-0.118, 0.752, 0.055)
+rotation = Vector3(0, 0, -0.075)
+text = "VILLAGE"
+font_size = 32
+outline_size = 7
+pixel_size = 0.0043
+modulate = Color(0.95294, 0.85098, 0.69804, 1)
+outline_modulate = Color(0.20392, 0.14902, 0.21961, 1)
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="ArrivalFromVillage" type="Marker3D" parent="Markers"]
+position = Vector3(1.83, 0.04, 4.54)
+
+[node name="ExitToVillage" type="Marker3D" parent="Markers"]
+position = Vector3(1.89, 0.04, 5.2)
+
+[node name="WorkshopInteraction" type="Marker3D" parent="Markers"]
+position = Vector3(3.35, 0.05, -0.36)
+
+[node name="ExpansionAnchor" type="Marker3D" parent="Markers"]
+position = Vector3(3.46, 0.04, -2.97)
+
+[node name="Grove" type="Node3D" parent="."]
+
+[node name="PaperTree00" type="Node3D" parent="Grove"]
+position = Vector3(-6.35, 0, -3.93)
+rotation = Vector3(0, 5.4556, 0)
+
+[node name="Trunk" type="MeshInstance3D" parent="Grove/PaperTree00"]
+position = Vector3(0, 0.52658, 0)
+mesh = SubResource("Cyl_trunk_0p0967_0p1776_1p0532_7p0000")
+
+[node name="Crown0" type="MeshInstance3D" parent="Grove/PaperTree00"]
+position = Vector3(0, 1.1634, 0)
+scale = Vector3(0.6368, 0.43939, 0.55401)
+mesh = SubResource("Sphere_leaf4_0p6368_0p4394_0p5540")
+
+[node name="Crown1" type="MeshInstance3D" parent="Grove/PaperTree00"]
+position = Vector3(-0.24492, 1.5308, 0)
+scale = Vector3(0.68578, 0.47319, 0.59663)
+mesh = SubResource("Sphere_leaf_0p6858_0p4732_0p5966")
+
+[node name="Crown2" type="MeshInstance3D" parent="Grove/PaperTree00"]
+position = Vector3(0.26941, 1.5675, 0.036738)
+scale = Vector3(0.58781, 0.40559, 0.5114)
+mesh = SubResource("Sphere_leaf2_0p5878_0p4056_0p5114")
+
+[node name="Crown3" type="MeshInstance3D" parent="Grove/PaperTree00"]
+position = Vector3(-0.048984, 2.0084, 0.085723)
+scale = Vector3(0.57557, 0.39714, 0.50074)
+mesh = SubResource("Sphere_leaf3_0p5756_0p3971_0p5007")
+
+[node name="Crown4" type="MeshInstance3D" parent="Grove/PaperTree00"]
+position = Vector3(0.17145, 1.8124, -0.26941)
+scale = Vector3(0.48984, 0.33799, 0.42616)
+mesh = SubResource("Sphere_leaf_0p4898_0p3380_0p4262")
+
+[node name="PaperTree01" type="Node3D" parent="Grove"]
+position = Vector3(-4.84, 0, -4.38)
+rotation = Vector3(0, 1.6125, 0)
+
+[node name="Trunk" type="MeshInstance3D" parent="Grove/PaperTree01"]
+position = Vector3(0, 0.49293, 0)
+mesh = SubResource("Cyl_trunk_0p0906_0p1662_0p9859_7p0000")
+
+[node name="Crown0" type="MeshInstance3D" parent="Grove/PaperTree01"]
+position = Vector3(0, 1.089, 0)
+scale = Vector3(0.5961, 0.41131, 0.51861)
+mesh = SubResource("Sphere_leaf4_0p5961_0p4113_0p5186")
+
+[node name="Crown1" type="MeshInstance3D" parent="Grove/PaperTree01"]
+position = Vector3(-0.22927, 1.4329, 0)
+scale = Vector3(0.64196, 0.44295, 0.5585)
+mesh = SubResource("Sphere_leaf_0p6420_0p4429_0p5585")
+
+[node name="Crown2" type="MeshInstance3D" parent="Grove/PaperTree01"]
+position = Vector3(0.2522, 1.4673, 0.03439)
+scale = Vector3(0.55025, 0.37967, 0.47872)
+mesh = SubResource("Sphere_leaf2_0p5502_0p3797_0p4787")
+
+[node name="Crown3" type="MeshInstance3D" parent="Grove/PaperTree01"]
+position = Vector3(-0.045854, 1.88, 0.080244)
+scale = Vector3(0.53878, 0.37176, 0.46874)
+mesh = SubResource("Sphere_leaf3_0p5388_0p3718_0p4687")
+
+[node name="Crown4" type="MeshInstance3D" parent="Grove/PaperTree01"]
+position = Vector3(0.16049, 1.6966, -0.2522)
+scale = Vector3(0.45854, 0.31639, 0.39893)
+mesh = SubResource("Sphere_leaf_0p4585_0p3164_0p3989")
+
+[node name="PaperTree02" type="Node3D" parent="Grove"]
+position = Vector3(-2.91, 0, -4.55)
+rotation = Vector3(0, 5.2256, 0)
+
+[node name="Trunk" type="MeshInstance3D" parent="Grove/PaperTree02"]
+position = Vector3(0, 0.4489, 0)
+mesh = SubResource("Cyl_trunk_0p0825_0p1514_0p8978_7p0000")
+
+[node name="Crown0" type="MeshInstance3D" parent="Grove/PaperTree02"]
+position = Vector3(0, 0.99177, 0)
+scale = Vector3(0.54286, 0.37457, 0.47229)
+mesh = SubResource("Sphere_leaf4_0p5429_0p3746_0p4723")
+
+[node name="Crown1" type="MeshInstance3D" parent="Grove/PaperTree02"]
+position = Vector3(-0.20879, 1.305, 0)
+scale = Vector3(0.58462, 0.40339, 0.50862)
+mesh = SubResource("Sphere_leaf_0p5846_0p4034_0p5086")
+
+[node name="Crown2" type="MeshInstance3D" parent="Grove/PaperTree02"]
+position = Vector3(0.22967, 1.3363, 0.031319)
+scale = Vector3(0.5011, 0.34576, 0.43596)
+mesh = SubResource("Sphere_leaf2_0p5011_0p3458_0p4360")
+
+[node name="Crown3" type="MeshInstance3D" parent="Grove/PaperTree02"]
+position = Vector3(-0.041759, 1.7121, 0.073077)
+scale = Vector3(0.49066, 0.33856, 0.42688)
+mesh = SubResource("Sphere_leaf3_0p4907_0p3386_0p4269")
+
+[node name="Crown4" type="MeshInstance3D" parent="Grove/PaperTree02"]
+position = Vector3(0.14615, 1.5451, -0.22967)
+scale = Vector3(0.41759, 0.28813, 0.3633)
+mesh = SubResource("Sphere_leaf_0p4176_0p2881_0p3633")
+
+[node name="PaperTree03" type="Node3D" parent="Grove"]
+position = Vector3(-0.95, 0, -4.37)
+rotation = Vector3(0, 4.1139, 0)
+
+[node name="Trunk" type="MeshInstance3D" parent="Grove/PaperTree03"]
+position = Vector3(0, 0.43067, 0)
+mesh = SubResource("Cyl_trunk_0p0791_0p1452_0p8613_7p0000")
+
+[node name="Crown0" type="MeshInstance3D" parent="Grove/PaperTree03"]
+position = Vector3(0, 0.95147, 0)
+scale = Vector3(0.52081, 0.35936, 0.4531)
+mesh = SubResource("Sphere_leaf4_0p5208_0p3594_0p4531")
+
+[node name="Crown1" type="MeshInstance3D" parent="Grove/PaperTree03"]
+position = Vector3(-0.20031, 1.2519, 0)
+scale = Vector3(0.56087, 0.387, 0.48796)
+mesh = SubResource("Sphere_leaf_0p5609_0p3870_0p4880")
+
+[node name="Crown2" type="MeshInstance3D" parent="Grove/PaperTree03"]
+position = Vector3(0.22034, 1.282, 0.030047)
+scale = Vector3(0.48075, 0.33171, 0.41825)
+mesh = SubResource("Sphere_leaf2_0p4807_0p3317_0p4182")
+
+[node name="Crown3" type="MeshInstance3D" parent="Grove/PaperTree03"]
+position = Vector3(-0.040062, 1.6425, 0.070109)
+scale = Vector3(0.47073, 0.3248, 0.40953)
+mesh = SubResource("Sphere_leaf3_0p4707_0p3248_0p4095")
+
+[node name="Crown4" type="MeshInstance3D" parent="Grove/PaperTree03"]
+position = Vector3(0.14022, 1.4823, -0.22034)
+scale = Vector3(0.40062, 0.27643, 0.34854)
+mesh = SubResource("Sphere_leaf_0p4006_0p2764_0p3485")
+
+[node name="PaperTree04" type="Node3D" parent="Grove"]
+position = Vector3(0.84, 0, -4.22)
+rotation = Vector3(0, 3.2815, 0)
+
+[node name="Trunk" type="MeshInstance3D" parent="Grove/PaperTree04"]
+position = Vector3(0, 0.52836, 0)
+mesh = SubResource("Cyl_trunk_0p0971_0p1782_1p0567_7p0000")
+
+[node name="Crown0" type="MeshInstance3D" parent="Grove/PaperTree04"]
+position = Vector3(0, 1.1673, 0)
+scale = Vector3(0.63894, 0.44087, 0.55588)
+mesh = SubResource("Sphere_leaf4_0p6389_0p4409_0p5559")
+
+[node name="Crown1" type="MeshInstance3D" parent="Grove/PaperTree04"]
+position = Vector3(-0.24575, 1.5359, 0)
+scale = Vector3(0.68809, 0.47478, 0.59864)
+mesh = SubResource("Sphere_leaf_0p6881_0p4748_0p5986")
+
+[node name="Crown2" type="MeshInstance3D" parent="Grove/PaperTree04"]
+position = Vector3(0.27032, 1.5728, 0.036862)
+scale = Vector3(0.58979, 0.40696, 0.51312)
+mesh = SubResource("Sphere_leaf2_0p5898_0p4070_0p5131")
+
+[node name="Crown3" type="MeshInstance3D" parent="Grove/PaperTree04"]
+position = Vector3(-0.049149, 2.0151, 0.086012)
+scale = Vector3(0.57751, 0.39848, 0.50243)
+mesh = SubResource("Sphere_leaf3_0p5775_0p3985_0p5024")
+
+[node name="Crown4" type="MeshInstance3D" parent="Grove/PaperTree04"]
+position = Vector3(0.17202, 1.8185, -0.27032)
+scale = Vector3(0.49149, 0.33913, 0.4276)
+mesh = SubResource("Sphere_leaf_0p4915_0p3391_0p4276")
+
+[node name="PaperTree05" type="Node3D" parent="Grove"]
+position = Vector3(5.53, 0, -3.91)
+rotation = Vector3(0, 4.9969, 0)
+
+[node name="Trunk" type="MeshInstance3D" parent="Grove/PaperTree05"]
+position = Vector3(0, 0.35941, 0)
+mesh = SubResource("Cyl_trunk_0p0660_0p1212_0p7188_7p0000")
+
+[node name="Crown0" type="MeshInstance3D" parent="Grove/PaperTree05"]
+position = Vector3(0, 0.79405, 0)
+scale = Vector3(0.43464, 0.2999, 0.37813)
+mesh = SubResource("Sphere_leaf4_0p4346_0p2999_0p3781")
+
+[node name="Crown1" type="MeshInstance3D" parent="Grove/PaperTree05"]
+position = Vector3(-0.16717, 1.0448, 0)
+scale = Vector3(0.46807, 0.32297, 0.40722)
+mesh = SubResource("Sphere_leaf_0p4681_0p3230_0p4072")
+
+[node name="Crown2" type="MeshInstance3D" parent="Grove/PaperTree05"]
+position = Vector3(0.18388, 1.0699, 0.025075)
+scale = Vector3(0.4012, 0.27683, 0.34905)
+mesh = SubResource("Sphere_leaf2_0p4012_0p2768_0p3490")
+
+[node name="Crown3" type="MeshInstance3D" parent="Grove/PaperTree05"]
+position = Vector3(-0.033433, 1.3708, 0.058509)
+scale = Vector3(0.39284, 0.27106, 0.34177)
+mesh = SubResource("Sphere_leaf3_0p3928_0p2711_0p3418")
+
+[node name="Crown4" type="MeshInstance3D" parent="Grove/PaperTree05"]
+position = Vector3(0.11702, 1.237, -0.18388)
+scale = Vector3(0.33433, 0.23069, 0.29087)
+mesh = SubResource("Sphere_leaf_0p3343_0p2307_0p2909")
+
+[node name="PaperTree06" type="Node3D" parent="Grove"]
+position = Vector3(6.16, 0, -2.58)
+rotation = Vector3(0, 1.5663, 0)
+
+[node name="Trunk" type="MeshInstance3D" parent="Grove/PaperTree06"]
+position = Vector3(0, 0.47584, 0)
+mesh = SubResource("Cyl_trunk_0p0874_0p1605_0p9517_7p0000")
+
+[node name="Crown0" type="MeshInstance3D" parent="Grove/PaperTree06"]
+position = Vector3(0, 1.0513, 0)
+scale = Vector3(0.57544, 0.39705, 0.50063)
+mesh = SubResource("Sphere_leaf4_0p5754_0p3971_0p5006")
+
+[node name="Crown1" type="MeshInstance3D" parent="Grove/PaperTree06"]
+position = Vector3(-0.22132, 1.3833, 0)
+scale = Vector3(0.6197, 0.42759, 0.53914)
+mesh = SubResource("Sphere_leaf_0p6197_0p4276_0p5391")
+
+[node name="Crown2" type="MeshInstance3D" parent="Grove/PaperTree06"]
+position = Vector3(0.24345, 1.4165, 0.033198)
+scale = Vector3(0.53117, 0.36651, 0.46212)
+mesh = SubResource("Sphere_leaf2_0p5312_0p3665_0p4621")
+
+[node name="Crown3" type="MeshInstance3D" parent="Grove/PaperTree06"]
+position = Vector3(-0.044264, 1.8148, 0.077463)
+scale = Vector3(0.52011, 0.35887, 0.45249)
+mesh = SubResource("Sphere_leaf3_0p5201_0p3589_0p4525")
+
+[node name="Crown4" type="MeshInstance3D" parent="Grove/PaperTree06"]
+position = Vector3(0.15493, 1.6378, -0.24345)
+scale = Vector3(0.44264, 0.30542, 0.3851)
+mesh = SubResource("Sphere_leaf_0p4426_0p3054_0p3851")
+
+[node name="PaperTree07" type="Node3D" parent="Grove"]
+position = Vector3(-6.35, 0, -0.73)
+rotation = Vector3(0, 4.0468, 0)
+
+[node name="Trunk" type="MeshInstance3D" parent="Grove/PaperTree07"]
+position = Vector3(0, 0.51818, 0)
+mesh = SubResource("Cyl_trunk_0p0952_0p1747_1p0364_7p0000")
+
+[node name="Crown0" type="MeshInstance3D" parent="Grove/PaperTree07"]
+position = Vector3(0, 1.1448, 0)
+scale = Vector3(0.62664, 0.43238, 0.54518)
+mesh = SubResource("Sphere_leaf4_0p6266_0p4324_0p5452")
+
+[node name="Crown1" type="MeshInstance3D" parent="Grove/PaperTree07"]
+position = Vector3(-0.24101, 1.5063, 0)
+scale = Vector3(0.67484, 0.46564, 0.58711)
+mesh = SubResource("Sphere_leaf_0p6748_0p4656_0p5871")
+
+[node name="Crown2" type="MeshInstance3D" parent="Grove/PaperTree07"]
+position = Vector3(0.26512, 1.5425, 0.036152)
+scale = Vector3(0.57844, 0.39912, 0.50324)
+mesh = SubResource("Sphere_leaf2_0p5784_0p3991_0p5032")
+
+[node name="Crown3" type="MeshInstance3D" parent="Grove/PaperTree07"]
+position = Vector3(-0.048203, 1.9763, 0.084355)
+scale = Vector3(0.56638, 0.39081, 0.49275)
+mesh = SubResource("Sphere_leaf3_0p5664_0p3908_0p4928")
+
+[node name="Crown4" type="MeshInstance3D" parent="Grove/PaperTree07"]
+position = Vector3(0.16871, 1.7835, -0.26512)
+scale = Vector3(0.48203, 0.3326, 0.41937)
+mesh = SubResource("Sphere_leaf_0p4820_0p3326_0p4194")
+
+[node name="PaperTree08" type="Node3D" parent="Grove"]
+position = Vector3(-6.04, 0, 1.85)
+rotation = Vector3(0, 4.028, 0)
+
+[node name="Trunk" type="MeshInstance3D" parent="Grove/PaperTree08"]
+position = Vector3(0, 0.53011, 0)
+mesh = SubResource("Cyl_trunk_0p0974_0p1788_1p0602_7p0000")
+
+[node name="Crown0" type="MeshInstance3D" parent="Grove/PaperTree08"]
+position = Vector3(0, 1.1712, 0)
+scale = Vector3(0.64106, 0.44233, 0.55773)
+mesh = SubResource("Sphere_leaf4_0p6411_0p4423_0p5577")
+
+[node name="Crown1" type="MeshInstance3D" parent="Grove/PaperTree08"]
+position = Vector3(-0.24656, 1.541, 0)
+scale = Vector3(0.69038, 0.47636, 0.60063)
+mesh = SubResource("Sphere_leaf_0p6904_0p4764_0p6006")
+
+[node name="Crown2" type="MeshInstance3D" parent="Grove/PaperTree08"]
+position = Vector3(0.27122, 1.578, 0.036984)
+scale = Vector3(0.59175, 0.40831, 0.51482)
+mesh = SubResource("Sphere_leaf2_0p5918_0p4083_0p5148")
+
+[node name="Crown3" type="MeshInstance3D" parent="Grove/PaperTree08"]
+position = Vector3(-0.049313, 2.0218, 0.086297)
+scale = Vector3(0.57942, 0.3998, 0.5041)
+mesh = SubResource("Sphere_leaf3_0p5794_0p3998_0p5041")
+
+[node name="Crown4" type="MeshInstance3D" parent="Grove/PaperTree08"]
+position = Vector3(0.17259, 1.8246, -0.27122)
+scale = Vector3(0.49313, 0.34026, 0.42902)
+mesh = SubResource("Sphere_leaf_0p4931_0p3403_0p4290")
+
+[node name="PaperTree09" type="Node3D" parent="Grove"]
+position = Vector3(5.95, 0, 2.29)
+rotation = Vector3(0, 2.5711, 0)
+
+[node name="Trunk" type="MeshInstance3D" parent="Grove/PaperTree09"]
+position = Vector3(0, 0.37483, 0)
+mesh = SubResource("Cyl_trunk_0p0689_0p1264_0p7497_7p0000")
+
+[node name="Crown0" type="MeshInstance3D" parent="Grove/PaperTree09"]
+position = Vector3(0, 0.82811, 0)
+scale = Vector3(0.45328, 0.31277, 0.39436)
+mesh = SubResource("Sphere_leaf4_0p4533_0p3128_0p3944")
+
+[node name="Crown1" type="MeshInstance3D" parent="Grove/PaperTree09"]
+position = Vector3(-0.17434, 1.0896, 0)
+scale = Vector3(0.48815, 0.33682, 0.42469)
+mesh = SubResource("Sphere_leaf_0p4882_0p3368_0p4247")
+
+[node name="Crown2" type="MeshInstance3D" parent="Grove/PaperTree09"]
+position = Vector3(0.19177, 1.1158, 0.026151)
+scale = Vector3(0.41842, 0.28871, 0.36402)
+mesh = SubResource("Sphere_leaf2_0p4184_0p2887_0p3640")
+
+[node name="Crown3" type="MeshInstance3D" parent="Grove/PaperTree09"]
+position = Vector3(-0.034868, 1.4296, 0.061019)
+scale = Vector3(0.4097, 0.28269, 0.35644)
+mesh = SubResource("Sphere_leaf3_0p4097_0p2827_0p3564")
+
+[node name="Crown4" type="MeshInstance3D" parent="Grove/PaperTree09"]
+position = Vector3(0.12204, 1.2901, -0.19177)
+scale = Vector3(0.34868, 0.24059, 0.30335)
+mesh = SubResource("Sphere_leaf_0p3487_0p2406_0p3034")
+
+[node name="PaperTree10" type="Node3D" parent="Grove"]
+position = Vector3(5.62, 0, 3.82)
+rotation = Vector3(0, 4.7959, 0)
+
+[node name="Trunk" type="MeshInstance3D" parent="Grove/PaperTree10"]
+position = Vector3(0, 0.4679, 0)
+mesh = SubResource("Cyl_trunk_0p0860_0p1578_0p9358_7p0000")
+
+[node name="Crown0" type="MeshInstance3D" parent="Grove/PaperTree10"]
+position = Vector3(0, 1.0337, 0)
+scale = Vector3(0.56584, 0.39043, 0.49228)
+mesh = SubResource("Sphere_leaf4_0p5658_0p3904_0p4923")
+
+[node name="Crown1" type="MeshInstance3D" parent="Grove/PaperTree10"]
+position = Vector3(-0.21763, 1.3602, 0)
+scale = Vector3(0.60936, 0.42046, 0.53015)
+mesh = SubResource("Sphere_leaf_0p6094_0p4205_0p5301")
+
+[node name="Crown2" type="MeshInstance3D" parent="Grove/PaperTree10"]
+position = Vector3(0.23939, 1.3928, 0.032644)
+scale = Vector3(0.52231, 0.3604, 0.45441)
+mesh = SubResource("Sphere_leaf2_0p5223_0p3604_0p4544")
+
+[node name="Crown3" type="MeshInstance3D" parent="Grove/PaperTree10"]
+position = Vector3(-0.043526, 1.7846, 0.07617)
+scale = Vector3(0.51143, 0.35289, 0.44494)
+mesh = SubResource("Sphere_leaf3_0p5114_0p3529_0p4449")
+
+[node name="Crown4" type="MeshInstance3D" parent="Grove/PaperTree10"]
+position = Vector3(0.15234, 1.6105, -0.23939)
+scale = Vector3(0.43526, 0.30033, 0.37868)
+mesh = SubResource("Sphere_leaf_0p4353_0p3003_0p3787")
+
+[node name="Brush04" type="Node3D" parent="Grove"]
+position = Vector3(-6.5179, 0, 4.6918)
+
+[node name="Base" type="MeshInstance3D" parent="Grove/Brush04"]
+position = Vector3(0, 0.105, 0)
+scale = Vector3(0.22, 0.13, 0.16)
+mesh = SubResource("Sphere_leaf_0p2200_0p1300_0p1600")
+
+[node name="Brush08" type="Node3D" parent="Grove"]
+position = Vector3(6.1025, 0, 3.1717)
+
+[node name="Base" type="MeshInstance3D" parent="Grove/Brush08"]
+position = Vector3(0, 0.105, 0)
+scale = Vector3(0.22, 0.13, 0.16)
+mesh = SubResource("Sphere_moss_0p2200_0p1300_0p1600")
+
+[node name="Brush10" type="Node3D" parent="Grove"]
+position = Vector3(6.1609, 0, 2.1333)
+
+[node name="Base" type="MeshInstance3D" parent="Grove/Brush10"]
+position = Vector3(0, 0.105, 0)
+scale = Vector3(0.22, 0.13, 0.16)
+mesh = SubResource("Sphere_leaf2_0p2200_0p1300_0p1600")
+
+[node name="Brush12" type="Node3D" parent="Grove"]
+position = Vector3(5.5399, 0, -2.5683)
+
+[node name="Base" type="MeshInstance3D" parent="Grove/Brush12"]
+position = Vector3(0, 0.105, 0)
+scale = Vector3(0.22, 0.13, 0.16)
+mesh = SubResource("Sphere_leaf2_0p2200_0p1300_0p1600")
+
+[node name="Bud0" type="MeshInstance3D" parent="Grove/Brush12"]
+position = Vector3(-0.13, 0.2, 0.04)
+scale = Vector3(0.05, 0.048, 0.04)
+mesh = SubResource("Sphere_ecru_0p0500_0p0480_0p0400")
+
+[node name="Bud1" type="MeshInstance3D" parent="Grove/Brush12"]
+position = Vector3(-0.02, 0.245, 0.04)
+scale = Vector3(0.05, 0.048, 0.04)
+mesh = SubResource("Sphere_ecru_0p0500_0p0480_0p0400")
+
+[node name="Bud2" type="MeshInstance3D" parent="Grove/Brush12"]
+position = Vector3(0.09, 0.2, 0.04)
+scale = Vector3(0.05, 0.048, 0.04)
+mesh = SubResource("Sphere_bush_0p0500_0p0480_0p0400")
+
+[node name="Brush13" type="Node3D" parent="Grove"]
+position = Vector3(6.3993, 0, 4.8337)
+
+[node name="Base" type="MeshInstance3D" parent="Grove/Brush13"]
+position = Vector3(0, 0.105, 0)
+scale = Vector3(0.22, 0.13, 0.16)
+mesh = SubResource("Sphere_leaf2_0p2200_0p1300_0p1600")
+
+[node name="Brush16" type="Node3D" parent="Grove"]
+position = Vector3(-5.4212, 0, 3.6702)
+
+[node name="Base" type="MeshInstance3D" parent="Grove/Brush16"]
+position = Vector3(0, 0.105, 0)
+scale = Vector3(0.22, 0.13, 0.16)
+mesh = SubResource("Sphere_leaf_0p2200_0p1300_0p1600")
+
+[node name="Brush24" type="Node3D" parent="Grove"]
+position = Vector3(-1.8933, 0, -4.4232)
+
+[node name="Base" type="MeshInstance3D" parent="Grove/Brush24"]
+position = Vector3(0, 0.105, 0)
+scale = Vector3(0.22, 0.13, 0.16)
+mesh = SubResource("Sphere_moss_0p2200_0p1300_0p1600")
+
+[node name="Bud0" type="MeshInstance3D" parent="Grove/Brush24"]
+position = Vector3(-0.13, 0.2, 0.04)
+scale = Vector3(0.05, 0.048, 0.04)
+mesh = SubResource("Sphere_flower_0p0500_0p0480_0p0400")
+
+[node name="Bud1" type="MeshInstance3D" parent="Grove/Brush24"]
+position = Vector3(-0.02, 0.245, 0.04)
+scale = Vector3(0.05, 0.048, 0.04)
+mesh = SubResource("Sphere_bush_0p0500_0p0480_0p0400")
+
+[node name="Bud2" type="MeshInstance3D" parent="Grove/Brush24"]
+position = Vector3(0.09, 0.2, 0.04)
+scale = Vector3(0.05, 0.048, 0.04)
+mesh = SubResource("Sphere_flower_0p0500_0p0480_0p0400")
+
+[node name="Brush26" type="Node3D" parent="Grove"]
+position = Vector3(6.0263, 0, 1.0748)
+
+[node name="Base" type="MeshInstance3D" parent="Grove/Brush26"]
+position = Vector3(0, 0.105, 0)
+scale = Vector3(0.22, 0.13, 0.16)
+mesh = SubResource("Sphere_moss_0p2200_0p1300_0p1600")
+
+[node name="Brush27" type="Node3D" parent="Grove"]
+position = Vector3(6.2918, 0, 1.0552)
+
+[node name="Base" type="MeshInstance3D" parent="Grove/Brush27"]
+position = Vector3(0, 0.105, 0)
+scale = Vector3(0.22, 0.13, 0.16)
+mesh = SubResource("Sphere_moss_0p2200_0p1300_0p1600")
+
+[node name="Bud0" type="MeshInstance3D" parent="Grove/Brush27"]
+position = Vector3(-0.13, 0.2, 0.04)
+scale = Vector3(0.05, 0.048, 0.04)
+mesh = SubResource("Sphere_flower_0p0500_0p0480_0p0400")
+
+[node name="Bud1" type="MeshInstance3D" parent="Grove/Brush27"]
+position = Vector3(-0.02, 0.245, 0.04)
+scale = Vector3(0.05, 0.048, 0.04)
+mesh = SubResource("Sphere_bush_0p0500_0p0480_0p0400")
+
+[node name="Bud2" type="MeshInstance3D" parent="Grove/Brush27"]
+position = Vector3(0.09, 0.2, 0.04)
+scale = Vector3(0.05, 0.048, 0.04)
+mesh = SubResource("Sphere_bush_0p0500_0p0480_0p0400")
+
+[node name="Brush29" type="Node3D" parent="Grove"]
+position = Vector3(6.4926, 0, 4.2342)
+
+[node name="Base" type="MeshInstance3D" parent="Grove/Brush29"]
+position = Vector3(0, 0.105, 0)
+scale = Vector3(0.22, 0.13, 0.16)
+mesh = SubResource("Sphere_leaf_0p2200_0p1300_0p1600")
+
+[node name="Brush39" type="Node3D" parent="Grove"]
+position = Vector3(6.6457, 0, -3.3848)
+
+[node name="Base" type="MeshInstance3D" parent="Grove/Brush39"]
+position = Vector3(0, 0.105, 0)
+scale = Vector3(0.22, 0.13, 0.16)
+mesh = SubResource("Sphere_leaf_0p2200_0p1300_0p1600")
+
+[node name="Bud0" type="MeshInstance3D" parent="Grove/Brush39"]
+position = Vector3(-0.13, 0.2, 0.04)
+scale = Vector3(0.05, 0.048, 0.04)
+mesh = SubResource("Sphere_flower_0p0500_0p0480_0p0400")
+
+[node name="Bud1" type="MeshInstance3D" parent="Grove/Brush39"]
+position = Vector3(-0.02, 0.245, 0.04)
+scale = Vector3(0.05, 0.048, 0.04)
+mesh = SubResource("Sphere_bush_0p0500_0p0480_0p0400")
+
+[node name="Bud2" type="MeshInstance3D" parent="Grove/Brush39"]
+position = Vector3(0.09, 0.2, 0.04)
+scale = Vector3(0.05, 0.048, 0.04)
+mesh = SubResource("Sphere_flower_0p0500_0p0480_0p0400")
+
+[node name="PreviewLighting" type="Node3D" parent="."]
+
+[node name="PaperSky" type="WorldEnvironment" parent="PreviewLighting"]
+environment = SubResource("Evening")
+
+[node name="Moon" type="DirectionalLight3D" parent="PreviewLighting"]
+rotation_degrees = Vector3(-54, -36, 0)
+light_color = Color(0.71373, 0.80392, 0.95294, 1)
+light_energy = 0.73
+shadow_enabled = true
+
+[node name="PreviewCamera" type="Camera3D" parent="."]
+position = Vector3(10.5, 10.1, 14.4)
+rotation = Vector3(-0.49, 0.63, 0)
+projection = 1
+current = true
+size = 16.8
