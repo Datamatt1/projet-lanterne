@@ -1,0 +1,275 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="PackedScene" path="res://levels/b1/home_plot.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://actors/player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://camera/orbit_camera.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://props/east_trail_sign.tscn" id="4"]
+[ext_resource type="Script" path="res://levels/home/first_evening.gd" id="5"]
+
+[ext_resource type="PackedScene" path="res://levels/home/meadow_edges.tscn" id="6"]
+
+[sub_resource type="StandardMaterial3D" id="Path"]
+albedo_color = Color(0.59, 0.49, 0.37, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Pebble"]
+albedo_color = Color(0.67, 0.58, 0.45, 1)
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="PathMesh"]
+material = SubResource("Path")
+height = 0.028
+radial_segments = 12
+
+[sub_resource type="SphereMesh" id="PebbleMesh"]
+material = SubResource("Pebble")
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxShape3D" id="SideBounds"]
+size = Vector3(0.25, 2.4, 10.35)
+
+[sub_resource type="BoxShape3D" id="EndBounds"]
+size = Vector3(14.1, 2.4, 0.25)
+
+[sub_resource type="CylinderShape3D" id="Trunk"]
+height = 1.4
+radius = 0.17
+
+[sub_resource type="StyleBoxFlat" id="Controls"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.12, 0.17, 0.91)
+border_width_left = 2
+border_color = Color(0.92, 0.7, 0.44, 1)
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+
+[node name="FirstEvening" type="Node3D"]
+script = ExtResource("5")
+
+[node name="Plot" parent="." instance=ExtResource("1")]
+
+[node name="MeadowEdges" parent="." instance=ExtResource("6")]
+
+[node name="EastTrailSign" parent="." instance=ExtResource("4")]
+position = Vector3(5.1, 0, 0.46)
+
+[node name="EastTrail" type="Node3D" parent="."]
+
+[node name="TrailEnd" type="Marker3D" parent="EastTrail"]
+position = Vector3(6.56, 0, 1.35)
+
+[node name="Chalk0" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(2.65, 0.008, 0.64)
+scale = Vector3(0.64, 1, 0.78)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("PathMesh")
+
+[node name="Stone0_0" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(2.49, 0.02, 0.92)
+scale = Vector3(0.126, 0.052, 0.073)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("PebbleMesh")
+
+[node name="Stone0_1" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(2.69, 0.02, 0.41)
+scale = Vector3(0.094, 0.052, 0.105)
+rotation_degrees = Vector3(0, 22, 0)
+mesh = SubResource("PebbleMesh")
+
+[node name="Chalk1" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(3.20, 0.008, 0.82)
+scale = Vector3(0.64, 1, 0.78)
+rotation_degrees = Vector3(0, 13, 0)
+mesh = SubResource("PathMesh")
+
+[node name="Stone1_0" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(3.04, 0.02, 1.10)
+scale = Vector3(0.126, 0.052, 0.073)
+rotation_degrees = Vector3(0, 37, 0)
+mesh = SubResource("PebbleMesh")
+
+[node name="Stone1_1" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(3.24, 0.02, 0.59)
+scale = Vector3(0.094, 0.052, 0.105)
+rotation_degrees = Vector3(0, 59, 0)
+mesh = SubResource("PebbleMesh")
+
+[node name="Chalk2" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(3.75, 0.008, 0.93)
+scale = Vector3(0.64, 1, 0.78)
+rotation_degrees = Vector3(0, 26, 0)
+mesh = SubResource("PathMesh")
+
+[node name="Stone2_0" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(3.59, 0.02, 1.21)
+scale = Vector3(0.126, 0.052, 0.073)
+rotation_degrees = Vector3(0, 74, 0)
+mesh = SubResource("PebbleMesh")
+
+[node name="Stone2_1" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(3.79, 0.02, 0.70)
+scale = Vector3(0.094, 0.052, 0.105)
+rotation_degrees = Vector3(0, 96, 0)
+mesh = SubResource("PebbleMesh")
+
+[node name="Chalk3" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(4.30, 0.008, 0.95)
+scale = Vector3(0.64, 1, 0.78)
+rotation_degrees = Vector3(0, 39, 0)
+mesh = SubResource("PathMesh")
+
+[node name="Stone3_0" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(4.14, 0.02, 1.23)
+scale = Vector3(0.126, 0.052, 0.073)
+rotation_degrees = Vector3(0, 111, 0)
+mesh = SubResource("PebbleMesh")
+
+[node name="Stone3_1" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(4.34, 0.02, 0.72)
+scale = Vector3(0.094, 0.052, 0.105)
+rotation_degrees = Vector3(0, 133, 0)
+mesh = SubResource("PebbleMesh")
+
+[node name="Chalk4" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(4.85, 0.008, 0.96)
+scale = Vector3(0.64, 1, 0.78)
+rotation_degrees = Vector3(0, 52, 0)
+mesh = SubResource("PathMesh")
+
+[node name="Stone4_0" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(4.69, 0.02, 1.24)
+scale = Vector3(0.126, 0.052, 0.073)
+rotation_degrees = Vector3(0, 148, 0)
+mesh = SubResource("PebbleMesh")
+
+[node name="Stone4_1" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(4.89, 0.02, 0.73)
+scale = Vector3(0.094, 0.052, 0.105)
+rotation_degrees = Vector3(0, 170, 0)
+mesh = SubResource("PebbleMesh")
+
+[node name="Chalk5" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(5.40, 0.008, 1.04)
+scale = Vector3(0.64, 1, 0.78)
+rotation_degrees = Vector3(0, 65, 0)
+mesh = SubResource("PathMesh")
+
+[node name="Stone5_0" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(5.24, 0.02, 1.32)
+scale = Vector3(0.126, 0.052, 0.073)
+rotation_degrees = Vector3(0, 185, 0)
+mesh = SubResource("PebbleMesh")
+
+[node name="Stone5_1" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(5.44, 0.02, 0.81)
+scale = Vector3(0.094, 0.052, 0.105)
+rotation_degrees = Vector3(0, 207, 0)
+mesh = SubResource("PebbleMesh")
+
+[node name="Chalk6" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(5.95, 0.008, 1.21)
+scale = Vector3(0.64, 1, 0.78)
+rotation_degrees = Vector3(0, 78, 0)
+mesh = SubResource("PathMesh")
+
+[node name="Stone6_0" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(5.79, 0.02, 1.49)
+scale = Vector3(0.126, 0.052, 0.073)
+rotation_degrees = Vector3(0, 222, 0)
+mesh = SubResource("PebbleMesh")
+
+[node name="Stone6_1" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(5.99, 0.02, 0.98)
+scale = Vector3(0.094, 0.052, 0.105)
+rotation_degrees = Vector3(0, 244, 0)
+mesh = SubResource("PebbleMesh")
+
+[node name="Chalk7" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(6.50, 0.008, 1.41)
+scale = Vector3(0.44, 1, 0.67)
+rotation_degrees = Vector3(0, 91, 0)
+mesh = SubResource("PathMesh")
+
+[node name="Stone7_0" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(6.34, 0.02, 1.69)
+scale = Vector3(0.126, 0.052, 0.073)
+rotation_degrees = Vector3(0, 259, 0)
+mesh = SubResource("PebbleMesh")
+
+[node name="Stone7_1" type="MeshInstance3D" parent="EastTrail"]
+position = Vector3(6.54, 0.02, 1.18)
+scale = Vector3(0.094, 0.052, 0.105)
+rotation_degrees = Vector3(0, 281, 0)
+mesh = SubResource("PebbleMesh")
+
+[node name="ParcelLimits" type="StaticBody3D" parent="."]
+
+[node name="East" type="CollisionShape3D" parent="ParcelLimits"]
+position = Vector3(7.01, 1.05, 0)
+shape = SubResource("SideBounds")
+
+[node name="West" type="CollisionShape3D" parent="ParcelLimits"]
+position = Vector3(-7.01, 1.05, 0)
+shape = SubResource("SideBounds")
+
+[node name="South" type="CollisionShape3D" parent="ParcelLimits"]
+position = Vector3(0, 1.05, 5.13)
+shape = SubResource("EndBounds")
+
+[node name="North" type="CollisionShape3D" parent="ParcelLimits"]
+position = Vector3(0, 1.05, -5.13)
+shape = SubResource("EndBounds")
+
+[node name="PlotTrees" type="StaticBody3D" parent="."]
+
+[node name="Trunk4" type="CollisionShape3D" parent="PlotTrees"]
+position = Vector3(0.84, 0.7, -4.22)
+shape = SubResource("Trunk")
+
+[node name="Trunk9" type="CollisionShape3D" parent="PlotTrees"]
+position = Vector3(5.25, 0.7, 2.62)
+shape = SubResource("Trunk")
+
+[node name="Trunk10" type="CollisionShape3D" parent="PlotTrees"]
+position = Vector3(5.62, 0.7, 3.82)
+shape = SubResource("Trunk")
+
+[node name="Player" parent="." node_paths=PackedStringArray("steering_camera") instance=ExtResource("2")]
+steering_camera = NodePath("../OrbitCamera/Camera3D")
+
+[node name="OrbitCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("3")]
+target = NodePath("../Player")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Tip" type="PanelContainer" parent="UI"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = -76.0
+offset_right = 230.0
+offset_bottom = -22.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Controls")
+
+[node name="Text" type="VBoxContainer" parent="UI/Tip"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Title" type="Label" parent="UI/Tip/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.85, 0.62, 1.0)
+theme_override_font_sizes/font_size = 16
+text = "La parcelle des Saules"
+
+[node name="Controls" type="Label" parent="UI/Tip/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.86, 0.89, 1.0)
+theme_override_font_sizes/font_size = 12
+text = "ZQSD / WASD / flèches  ·  E / R : pivoter  ·  Molette : zoom"
