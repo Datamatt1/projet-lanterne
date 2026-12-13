@@ -19,7 +19,7 @@ function Invoke-Godot {
     # même si Godot renvoie exit 0 à cause de --quit-after.
     & $engine --headless --path $project @Arguments *> $log
     $code=$LASTEXITCODE
-    $bad=Select-String -Quiet -LiteralPath $log -Pattern '^\s*(SCRIPT ERROR|ERROR|USER ERROR):|^\s*(SAULES_PAPIER|LANTERNE_A1)\s+ECHEC\b'
+    $bad=Select-String -Quiet -LiteralPath $log -Pattern '^\s*(SCRIPT ERROR|ERROR|USER ERROR):|^\s*(SAULES_PAPIER|LANTERNE_A1)\s+ECHEC\b|^\s*FAIL\s'
     if ($code -ne 0 -or $bad) {
         Get-Content -LiteralPath $log -Tail 36 | ForEach-Object { Write-Host $_ }
         throw "Échec de $Name (Godot exit $code)"
@@ -47,4 +47,11 @@ if (Test-Path -LiteralPath (Join-Path $project $a1) -PathType Leaf) {
 }
 else {
     Write-Host 'A1 : non présente sur ce SHA (recette non applicable).'
+}
+$b1='levels/b1/check_plot.gd'
+if (Test-Path -LiteralPath (Join-Path $project $b1) -PathType Leaf) {
+    Invoke-Godot -Name 'b1' -Arguments @('--quit-after','950','--script',('res://'+$b1)) -Marker '^\s*PASS\b' -Minimum 10
+}
+else {
+    Write-Host 'B1 : non présente sur ce SHA (recette non applicable).'
 }
