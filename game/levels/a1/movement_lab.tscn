@@ -7,9 +7,11 @@
 [node name="BancEssaiA1" type="Node3D"]
 script = ExtResource("1")
 
-[node name="Player" parent="." instance=ExtResource("2")]
+[node name="Player" parent="." node_paths=PackedStringArray("steering_camera") instance=ExtResource("2")]
 position = Vector3(0, 0.03, 1.25)
+steering_camera = NodePath("../OrbitCamera/Camera3D")
 
-[node name="OrbitCamera" parent="." instance=ExtResource("3")]
+[node name="OrbitCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("3")]
+target = NodePath("../Player")
 
 [node name="Interface" type="CanvasLayer" parent="."]

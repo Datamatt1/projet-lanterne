@@ -19,6 +19,6 @@ Essaie le chemin en diagonale, pousse contre le muret, contourne-le, puis pivote
 
 ## Réutiliser dans une zone
 
-Instancier `actors/player.tscn` et, séparément, `camera/orbit_camera.tscn`. Assigner le joueur comme cible du rig, puis la Camera3D du rig comme référence du joueur. Sans référence caméra, le joueur se déplace selon les axes X et Z. Le signal `interact_requested` expose l’intention du joueur ; la zone décide du comportement. Les actions `lanterne_*` sont dans l’Input Map, sans changer les actions du prototype historique. Il n’y a pas de contrôle réseau ni de sauvegarde dans ce lot.
+Instancier `actors/player.tscn` et, séparément, `camera/orbit_camera.tscn`. Dans l’inspecteur, assigner le joueur comme cible du rig et la Camera3D du rig comme référence du joueur. Le banc d’essai donne un exemple sérialisé directement dans la scène ; aucun script de la zone hôte n’est nécessaire pour relier ces deux nœuds. Sans référence caméra, le joueur se déplace selon les axes X et Z. Le signal `interact_requested` expose l’intention du joueur ; la zone décide du comportement. Les actions `lanterne_*` sont dans l’Input Map, sans changer les actions du prototype historique. Il n’y a pas de contrôle réseau ni de sauvegarde dans ce lot.
 
 La recette embarquée se lance avec `-- --recette-a1` après le chemin de la scène. En mode graphique, fournir `LANTERNE_A1_CAPTURE` (chemin PNG hors du dépôt) ; `LANTERNE_A1_LOG` facultatif récupère le résultat. Cette recette injecte des événements dans Godot et ne remplace pas un essai à la main.

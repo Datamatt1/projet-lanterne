@@ -10,9 +10,6 @@ var checks: Array[String] = []
 func _ready() -> void:
 	stage()
 	lighting()
-	rig.target = player
-	rig.snap_to_target(rig.initial_yaw)
-	player.steering_camera = rig.camera
 	make_hud()
 	player.interact_requested.connect(_on_interact)
 	if "--recette-a1" in OS.get_cmdline_user_args():
@@ -154,6 +151,7 @@ func reset_at(p: Vector3,angle: float = 0.0) -> void:
 		await get_tree().physics_frame
 
 func recipe() -> void:
+	check("liaisons caméra / joueur restaurées depuis la scène",rig.target == player and player.steering_camera == rig.camera)
 	var start := Vector3(0,0.03,1.46)
 	await reset_at(start)
 	check("sol et caméra orthographique",player.is_on_floor() and rig.camera.projection==Camera3D.PROJECTION_ORTHOGONAL)
