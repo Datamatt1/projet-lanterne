@@ -71,3 +71,13 @@ $forage='levels/home/check_forage.gd'
 if (Test-Path -LiteralPath (Join-Path $project $forage) -PathType Leaf) {
     Invoke-Godot -Name 'ramassage' -Arguments @('--quit-after','600','--script',('res://'+$forage)) -Marker '^\s*PASS\b' -Minimum 13
 }
+
+$craftTests = @(
+    @{ Name = 'recette-hache'; Path = 'levels/home/craft/check_axe_recipe.gd'; Minimum = 8 }
+    @{ Name = 'etabli'; Path = 'levels/home/craft/check_workbench.gd'; Minimum = 14 }
+)
+foreach ($test in $craftTests) {
+    if (Test-Path -LiteralPath (Join-Path $project $test.Path) -PathType Leaf) {
+        Invoke-Godot -Name $test.Name -Arguments @('--quit-after','900','--script',('res://'+$test.Path)) -Marker '^\s*PASS\b' -Minimum $test.Minimum
+    }
+}
