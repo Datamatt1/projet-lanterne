@@ -66,7 +66,8 @@ func strike(actor_position: Vector3, axe_equipped: bool, now_ms: int = -1) -> bo
 	last_hit_ms = now_ms
 	hits += 1
 	sound.pitch_scale = 0.88 if hits == CUTS else 1.0 + 0.07 * hits
-	sound.play()
+	if DisplayServer.get_name() != "headless":
+		sound.play()
 	if hits < CUTS:
 		var rest := crown.rotation
 		var sway := create_tween().set_trans(Tween.TRANS_SINE)

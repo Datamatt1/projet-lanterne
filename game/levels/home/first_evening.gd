@@ -23,3 +23,11 @@ func _ready() -> void:
 	craft.forage = $Forage
 	craft.bench = $Plot/Accessories/Workbench
 	add_child(craft)
+
+	var woodcut = preload("res://levels/home/woodcut/woodcut_session.gd").new()
+	woodcut.name = "WoodcutSession"
+	woodcut.player = player
+	woodcut.forage = $Forage
+	woodcut.craft = craft
+	woodcut.parcel = self
+	add_child(woodcut)
