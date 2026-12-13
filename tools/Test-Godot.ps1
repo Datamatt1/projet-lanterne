@@ -81,3 +81,13 @@ foreach ($test in $craftTests) {
         Invoke-Godot -Name $test.Name -Arguments @('--quit-after','900','--script',('res://'+$test.Path)) -Marker '^\s*PASS\b' -Minimum $test.Minimum
     }
 }
+
+$woodcutTests = @(
+    @{ Name = 'arbre'; Path = 'levels/home/woodcut/check_tree_prop.gd'; Minimum = 12 }
+    @{ Name = 'recolte'; Path = 'levels/home/woodcut/check_woodcut.gd'; Minimum = 13 }
+)
+foreach ($test in $woodcutTests) {
+    if (Test-Path -LiteralPath (Join-Path $project $test.Path) -PathType Leaf) {
+        Invoke-Godot -Name $test.Name -Arguments @('--quit-after','900','--script',('res://'+$test.Path)) -Marker '^\s*PASS\b' -Minimum $test.Minimum
+    }
+}
