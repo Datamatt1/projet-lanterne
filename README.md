@@ -16,6 +16,8 @@ Importez `game/project.godot` avec **Godot 4.8 standard** (GDScript, rendu Compa
 
 Le dépôt démarre avec la promenade 3D nocturne « La Veillée de Papier » du comparatif réalisé par Dot. Les systèmes du jeu complet sont planifiés dans les jalons ci-dessous.
 
+Pour un premier lancement sous Windows, voir le [guide de lancement et de recette](docs/LANCEMENT_WINDOWS.md).
+
 ## Démarrer à deux
 
 Le dépôt commun est [Datamatt1/projet-lanterne](https://github.com/Datamatt1/projet-lanterne) (privé). Connectez-vous avec un compte qui y a accès. Après acceptation de l'invitation GitHub, chaque frère clone le projet sur son PC :
