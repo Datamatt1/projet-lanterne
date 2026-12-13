@@ -91,3 +91,12 @@ foreach ($test in $woodcutTests) {
         Invoke-Godot -Name $test.Name -Arguments @('--quit-after','900','--script',('res://'+$test.Path)) -Marker '^\s*PASS\b' -Minimum $test.Minimum
     }
 }
+
+
+$cottageTests = @(
+    @{ Name = 'foyer-decor'; Path = 'levels/home/interior/check_cottage_room.gd'; Minimum = 9 }
+    @{ Name = 'foyer-trajet'; Path = 'levels/home/interior/check_cottage_transit.gd'; Minimum = 41 }
+)
+foreach ($test in $cottageTests) {
+    Invoke-Godot -Name $test.Name -Arguments @('--quit-after','1800','--script',('res://'+$test.Path)) -Marker '^\s*PASS\b' -Minimum $test.Minimum
+}

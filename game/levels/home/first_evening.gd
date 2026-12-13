@@ -31,3 +31,15 @@ func _ready() -> void:
 	woodcut.craft = craft
 	woodcut.parcel = self
 	add_child(woodcut)
+
+	var door: Node3D = $Plot/House/Door
+	var transit = preload("res://levels/home/interior/cottage_transit.gd").new()
+	transit.name = "CottageTransit"
+	transit.player = player
+	transit.rig = rig
+	transit.forage = $Forage
+	transit.craft = craft
+	transit.exterior_title = $UI/Tip/Text/Title
+	transit.entrance = door.global_position + Vector3(0, -0.61, 0.50)
+	transit.return_point = door.global_position + Vector3(0, -0.62, 1.57)
+	add_child(transit)
