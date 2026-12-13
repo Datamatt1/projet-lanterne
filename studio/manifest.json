@@ -1,7 +1,16 @@
 {
   "summary": "Projet Lanterne — suivi du développement. Les nouveautés validées seront publiées ici.",
   "gallery": [],
-  "devlog": [],
+  "devlog": [
+    {
+      "title": "Parcelle B1 relue sur le second PC",
+      "summary": "Issue #5, PR #13, SHA 4d9d0a9 : 11/11 en graphique, caisse déplacée et relue. Fusion en attente du contrôle Godot automatique. Capture privée : studio/PREUVES_VISUELLES.md."
+    },
+    {
+      "title": "Le hameau nocturne et le foyer sauvegardé",
+      "summary": "Issues #7 et #11, PR #12, SHA a9f212b : terrain continu à deux ponts ; reprise du stock, de la lanterne et de l’appentis. 9/9 + 11/11 sur l’EXE d’aperçu. Capture privée : studio/PREUVES_VISUELLES.md."
+    }
+  ],
   "codex": [],
   "webGame": ""
 }
