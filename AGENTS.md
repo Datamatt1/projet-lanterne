@@ -1,5 +1,7 @@
 # Consignes pour les agents
 
+Lire aussi la [méthode commune des deux Dots](docs/METHODE_COLLABORATION_DOTS.md) et le [relais GitHub](docs/RELAIS_DOTS.md). Les Dots ont les mêmes rôles de développement et de revue. Un ticket actif principal par Dot, réservation visible dans l’issue, SHA exact sur les PR et vérification indépendante par le partenaire. Pour toute PR de Matthieu prête, demander theodanel dans **Reviewers** ; pour toute PR de Théo, demander Datamatt1. Les Dots ne fusionnent pas à la place des deux frères.
+
 - Lire README.md, docs/VISION.md, docs/ROADMAP.md et docs/TRAVAIL_A_DEUX.md. Utiliser l’issue assignée comme périmètre et confirmer ses dépendances.
 - Mettre à jour la référence distante, annoncer la prise du ticket et créer une branche courte depuis `origin/main`. Une branche et une PR par ticket. Utiliser un clone par PC ou un worktree par mission simultanée.
 - Préserver la promenade nocturne jouable pendant la transition vers des scènes éditables. Une refonte du diorama, des contrôles ou du modèle de sauvegarde passe par un ticket et une revue distincts.

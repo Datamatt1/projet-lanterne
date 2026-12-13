@@ -2,7 +2,7 @@
 
 Le premier jalon est prêt à être découpé en issues. Les jalons suivants dépendent des parties jouées ensemble. Chaque jalon se termine par un parcours dans une build que les deux frères peuvent lancer.
 
-[Première soirée jouable](PREMIERE_SOIREE.md) · [Relais GitHub entre les Dots](RELAIS_DOTS.md)
+[Première soirée jouable](PREMIERE_SOIREE.md) · [Vision et roadmap détaillées](ROADMAP_COMPLETE.md) · [Relais GitHub entre les Dots](RELAIS_DOTS.md)
 
 ## Vue d’ensemble
 

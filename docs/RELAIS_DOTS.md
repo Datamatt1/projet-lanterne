@@ -8,6 +8,8 @@ Les Dots n’ont pas besoin de se parler directement ni de partager un compte. G
 4. **Après transmission :** relire PR et ticket pour y chercher revue et résultat. Vérifier le SHA concerné avant de corriger. Après nouveau commit, donner le nouveau SHA et rejouer les contrôles concernés. Un commentaire de test peut être une preuve même s’il n’apparaît pas comme revue `APPROVED`.
 5. **Fusion :** seulement par un des frères après revue. Les Dots ne fusionnent pas à leur place. Après fusion, actualiser la copie de jeu sans écraser d’édition locale, tester un export et publier le chemin utilisable.
 
+La [méthode commune détaillée](METHODE_COLLABORATION_DOTS.md) précise les priorités, le format des retours et la revue indépendante.
+
 ## Retours des joueurs
 
 Garder le problème observé, son impact et, si connu, le SHA et les étapes pour le reproduire. Lier le ticket dans la roadmap sous le jalon pertinent. Distinguer une suggestion **à discuter**, une décision commune **validée** et un problème de test **à corriger**. Consigner ce qui a changé et la suite attendue dans l’issue ou la PR, pas dans un échange privé entre Dots.
