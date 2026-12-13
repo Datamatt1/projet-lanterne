@@ -21,9 +21,9 @@ concurrency:
 jobs:
   godot-smoke:
     name: Godot 4.8 smoke
-    # Activer explicitement seulement après vérification de la limite de dépenses.
+    # Activer explicitement sur ce dépôt public, avec un runner standard.
     # Une exécution ignorée n’est jamais une preuve de recette.
-    if: vars.LANTERNE_CI_ENABLED == 'true'
+    if: vars.LANTERNE_CI_ENABLED == 'true' && github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:

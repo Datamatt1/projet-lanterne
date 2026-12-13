@@ -9,8 +9,11 @@ $engine=(Get-Item -LiteralPath $GodotPath -ErrorAction Stop).FullName
 $project=(Get-Item -LiteralPath $ProjectDirectory -ErrorAction Stop).FullName
 if (-not (Test-Path -LiteralPath (Join-Path $project 'project.godot') -PathType Leaf)) {throw 'Projet Godot absent'}
 $logs=[IO.Directory]::CreateDirectory($LogDirectory).FullName
-$version=(& $engine --version | Select-Object -First 1)
-if ($LASTEXITCODE -ne 0 -or $version -ne '4.8.stable.official.6b1d9928d') {throw "Version Godot attendue : 4.8 stable 6b1d9928d ; reçu : $version"}
+# Attendre la fin du processus natif avant de sélectionner la première ligne.
+$versionOutput=@(& $engine --version)
+$versionExitCode=$LASTEXITCODE
+$version=([string]($versionOutput | Select-Object -First 1)).Trim()
+if ($versionExitCode -ne 0 -or $version -ne '4.8.stable.official.6b1d9928d') {throw "Version Godot attendue : 4.8 stable 6b1d9928d ; reçu : $version"}
 Write-Host "Version : $version"
 function Invoke-Godot {
     param([string]$Name,[string[]]$Arguments,[string]$Marker,[int]$Minimum = 0)
