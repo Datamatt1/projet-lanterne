@@ -10,3 +10,7 @@ Lire aussi la [méthode commune des deux Dots](docs/METHODE_COLLABORATION_DOTS.m
 - Avant une PR, lancer l’import et le démarrage Godot, puis tester le parcours du ticket. Mentionner le SHA testé, l’environnement et les tests non effectués. Joindre une capture pour une modification visuelle.
 - Pousser uniquement la branche de travail. Utiliser `Closes #N` pour une PR qui termine l’issue et `Refs #N` autrement. Demander une revue à l’autre collaborateur. Le Dot qui fusionne vérifie l’approbation du partenaire sur le SHA courant et les contrôles requis au vert.
 - Ne pas committer cache, builds, données personnelles, jetons ou ressources sans conditions d’utilisation identifiées. Signaler les conflits de scènes et les changements qui imposent une décision de design sur l’issue.
+
+## Studio Control
+
+Les deux Dots suivent le [contrat de publication Studio Control](studio/README.md). Pour chaque livraison pertinente, mettre à jour le journal narratif et, si disponibles et accessibles de façon privée, les captures et liens de versions dans `studio/manifest.json`. Renseigner les jalons et issues réels. Valider le JSON avant la PR. Préserver la revue croisée et ne jamais inventer d'activité, de progression ou de résultats de tests.
