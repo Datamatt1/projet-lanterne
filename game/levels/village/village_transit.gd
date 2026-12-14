@@ -66,7 +66,7 @@ func cross() -> void:
 		previous_yaw=bank.rig.yaw_goal
 		previous_size=bank.rig.size_goal
 		var point: Marker3D=village.markers.get_node("Arrival")
-		bank.place(point.global_position,-0.38,15.2)
+		bank.place(point.global_position,-0.38,11.6)
 		bank.river.hide()
 	active=not active
 	heading.visible=active

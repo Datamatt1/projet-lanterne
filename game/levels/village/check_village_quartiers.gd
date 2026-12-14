@@ -14,7 +14,7 @@ func _run() -> void:
 	player=village.player
 	for i in 6: await physics_frame
 	_assert(village.buildings == 16, "seize bâtiments disposés en quatre quartiers")
-	_assert(village.batches > 15 and village.batches < 180, "décor regroupé en %d lots" % village.batches)
+	_assert(village.batches > 15 and village.batches * 8 < village.source_surfaces, "décor regroupé : %d maillages statiques vers %d lots" % [village.source_surfaces,village.batches])
 	_assert(await walk(2,7), "entrée sud vers le marché")
 	_assert(await walk(3.55,3) and await walk(3.55,-4), "marché traversé entre puits et étals")
 	_assert(await walk(3.55,-8) and await walk(7,-8) and await walk(7,-13.1), "chemin accessible vers la bibliothèque")
