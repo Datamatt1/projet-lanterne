@@ -1,5 +1,9 @@
 extends Node3D
 ## Separate playable scene; deterministic paper-cut bank, no inventory of its own.
+const PAPER := preload("res://levels/home/river/art/papier_rive.gdshader")
+const CURRENT := preload("res://levels/home/river/art/berge_eau.gdshader")
+const GRAIN := preload("res://props/atelier/wood_fibre.gdshader")
+const Leaves := preload("res://levels/home/river/art/saule_papier.gd")
 const WIDTH := 2.2
 const WATER_Y := -0.09
 const WATER_EDGE := WIDTH + 0.05
@@ -16,19 +20,21 @@ const BRIDGE_HALF := 1.0
 @onready var willow_detour: Marker3D = $WillowDetour
 
 var rng := RandomNumberGenerator.new()
-var foam_lines: Array[MeshInstance3D] = []
-var foam_origins: Array[Vector2] = []
-var river_time := 0.0
+var willow_inks: Array[Color] = [Color("#739360"), Color("#47684d"), Color("#94a26b"), Color("#527b54"), Color("#355e4e")]
+var foliage_mat: StandardMaterial3D
 
 func _ready() -> void:
 	rng.seed = 91067
-	var field := matte("#327066")
-	var bluff := matte("#26564e")
-	var silt := matte("#769477")
-	var dark_silt := matte("#466f69")
-	var path := matte("#a49972")
-	var timber := matte("#493832")
-	var wood_light := matte("#98734e")
+	foliage_mat = matte("#ffffff")
+	foliage_mat.vertex_color_use_as_albedo = true
+	foliage_mat.vertex_color_is_srgb = true
+	var field := pigment("#587b4b", true)
+	var bluff := pigment("#526d45", true)
+	var silt := pigment("#ac9c73")
+	var dark_silt := pigment("#757f63")
+	var path := pigment("#a48a60")
+	var timber := timber_ink("#62483d",true)
+	var wood_light := timber_ink("#b68a62",false)
 	var under := matte("#2b3333")
 	var metal := matte("#596c70")
 	var chalk := matte("#e5c193")
@@ -37,20 +43,16 @@ func _ready() -> void:
 	var deep_leaves := matte("#234d49")
 	var reed := matte("#9b9e57")
 	var glow := matte("#ffbf63", 1.55)
-	var water := matte("#194953")
-	water.roughness = 0.28
-	water.emission_enabled = true
-	water.emission = Color("#164e60")
-	water.emission_energy_multiplier = 0.34
+	var water := ShaderMaterial.new()
+	water.shader = CURRENT
 	surfaces(field, bluff, silt, dark_silt, water)
-	var foam := matte("#4b8c89", 0.25)
+	# Préserver la séquence de l’ancien décor pour conserver exactement les gabarits des saules.
 	for i in range(152):
-		var z := rng.randf_range(-24.4, 24.4)
-		var lateral := rng.randf_range(-2.01, 2.01)
-		var x := spine(z) + lateral
-		var streak := block(Vector3(x, -0.083 + rng.randf_range(0, 0.003), z), Vector3(rng.randf_range(0.014, 0.057), 0.005, rng.randf_range(0.12, 0.77)), foam)
-		foam_lines.append(streak)
-		foam_origins.append(Vector2(lateral, z))
+		rng.randf_range(-24.4, 24.4)
+		rng.randf_range(-2.01, 2.01)
+		rng.randf_range(0, .003)
+		rng.randf_range(.014, .057)
+		rng.randf_range(.12, .77)
 	for chain: Array in [
 		[Vector2(-9.0, 3.05), Vector2(-6.6, 3.03), Vector2(-4.3, 2.42), Vector2(-2.9, 1.65)],
 		[Vector2(3.2, 1.65), Vector2(4.9, 1.47), Vector2(5.4, 0.20), Vector2(4.5, -2.35)],
@@ -60,7 +62,8 @@ func _ready() -> void:
 	build_bridge(timber, wood_light, under, metal, glow)
 	for point: Vector3 in [Vector3(8.15, 0, 5.85), Vector3(-6.5, 0, -3.4), Vector3(7.5, 0, -5.35), Vector3(-7.5, 0, 6.7), Vector3(9.6, 0, 1.6)]:
 		willow(point, rng.randf_range(0.69, 0.98) if point.x != 8.15 else 1.20, timber, deep_leaves, leaves, tips)
-	for i in range(60):
+	var reed_bed := Leaves.new()
+	for i in range(92):
 		var z := rng.randf_range(-9.6, 9.6)
 		var side := -1.0 if i % 2 == 0 else 1.0
 		if absf(z - BRIDGE_Z) < 1.4:
@@ -70,7 +73,13 @@ func _ready() -> void:
 		for j in range(4):
 			var q := tuft + Vector3(rng.randf_range(-0.15, 0.15), 0.0, rng.randf_range(-0.14, 0.14))
 			var h := rng.randf_range(0.20, 0.52)
-			bough(q, q + Vector3(rng.randf_range(-0.10, 0.10), h, rng.randf_range(-0.10, 0.10)), 0.017, reed if j == 0 else leaves)
+			var point := q + Vector3(rng.randf_range(-.19,.19), h, rng.randf_range(-.22,.22))
+			reed_bed.leaf(q, point, .021 if j else .038, reed.albedo_color if j % 3 == 0 else tips.albedo_color, float(j))
+			if i % 4 == 0 and j == 0:
+				bough(q + Vector3.UP*h*.71, point + Vector3.UP*.1, .014, timber)
+				bough(point + Vector3.UP*.10, point + Vector3.UP*.19, .035, matte("#8d5139"))
+	var reeds_mesh := draw(reed_bed.mesh(),foliage_mat,Vector3.ZERO)
+	reeds_mesh.name = "RoselierePlis"
 	for i in range(46):
 		var z := rng.randf_range(-8.9, 8.9)
 		var side := -1.0 if i % 2 == 0 else 1.0
@@ -82,28 +91,70 @@ func _ready() -> void:
 	for z in [-5.6, -3.8]:
 		canopy(Vector3(4.7, 0.32, z), Vector3(0.77, 0.61, 0.62), dark_silt)
 		collider(Vector3(4.7, 0.48, z), Vector3(0.92, 0.95, 0.76))
-	# Future fishing spot: a short ledge and a warm lantern, not an interactive system.
-	for z in [-2.75, -2.45, -2.15]:
-		block(Vector3(3.97, 0.015, z), Vector3(1.40, 0.03, 0.285), wood_light)
+	# Appontement de pêche : les surfaces et le cadre restent purement décoratifs.
+	var pegs := matte("#796c56")
+	for i in range(6):
+		var z := -2.825 + float(i)*.143
+		var board := block(Vector3(3.90 + .014*sin(i*1.8),.017,z),Vector3(1.48,.038,.129),wood_light if i%3 else timber)
+		board.rotation.y = .008*cos(i*1.2)
+		for x: float in [3.28,4.52]:
+			draw(knob(.018,.012),pegs,Vector3(x,.043,z))
+	for z: float in [-2.84,-2.05]:
+		var foot := Vector3(3.22,-.17,z)
+		bough(foot,foot+Vector3.UP*.43,.080,timber)
+		bough(foot+Vector3.UP*.30,foot+Vector3.UP*.34,.090,matte("#a6845a"))
+	var marker := Vector3(5.14,0.0,-2.93)
+	canopy(marker+Vector3.UP*.08,Vector3(.32,.23,.26),dark_silt)
+	canopy(marker+Vector3(.20,.045,.02),Vector3(.20,.17,.16),silt)
 	signpost(Vector3(-7.80, 0.0, 2.32), "Parcelle", timber, wood_light, chalk)
 	signpost(Vector3(4.97, 0.0, -1.88), "Pointe des Roseaux", timber, wood_light, chalk)
 	lamp(Vector3(4.10, 0.0, -1.74), timber, metal, glow)
 	lamp(Vector3(-6.1, 0.0, 2.43), timber, metal, glow)
 	dress_margins(deep_leaves, leaves, tips, dark_silt, silt)
-
-func _process(delta: float) -> void:
-	if not visible:
-		return
-	river_time = fposmod(river_time + delta, 1600.0)
-	for i in range(foam_lines.size()):
-		var origin := foam_origins[i]
-		var z := fposmod(origin.y + river_time * (0.25 + 0.08 * absf(origin.x)) + 25.0, 50.0) - 25.0
-		foam_lines[i].position.x = spine(z) + origin.x
-		foam_lines[i].position.z = z
-		foam_lines[i].rotation.y = atan2(spine(z + 0.10) - spine(z - 0.10), 0.20)
+	botanical_details()
+	
+func botanical_details() -> void:
+	var local := RandomNumberGenerator.new()
+	local.seed = 16877
+	var meadow := Leaves.new()
+	for seed_point: Vector2 in [
+		Vector2(-5.4,1.77),Vector2(-6.5,4.52),Vector2(-4.4,3.54),Vector2(-7.3,-1.7),
+		Vector2(-7.0,6.07),Vector2(7.7,5.61),Vector2(8.7,5.25),Vector2(7.1,2.50),
+		Vector2(6.65,0.53),Vector2(5.2,-3.39),Vector2(5.55,-4.75),Vector2(6.02,-2.16),
+		Vector2(3.43,-3.45),Vector2(-3.92,-.64),Vector2(-4.54,-3.45),Vector2(6.11,-.94)]:
+		for i in range(22):
+			var t := local.randf_range(0,TAU)
+			var radial := Vector3(cos(t),0,sin(t))
+			var origin := Vector3(seed_point.x,.018,seed_point.y)+radial*local.randf_range(.04,.57)
+			var tip := origin + Vector3.UP*local.randf_range(.07,.31)+radial*local.randf_range(.1,.32)
+			var ink := willow_inks[i%willow_inks.size()]
+			meadow.leaf(origin,tip,local.randf_range(.013,.036),ink,t)
+			if i % 6 == 0:
+				for k in range(5):
+					var phase := float(k)*TAU/5.0
+					meadow.leaf(tip,tip+Vector3(cos(phase)*.063,.008,sin(phase)*.063),.022,Color("#d4ac8e"))
+	draw(meadow.mesh(),foliage_mat,Vector3.ZERO).name = "MassifsDeRive"
+	var pads := Leaves.new()
+	for i in range(19):
+		var z := local.randf_range(-8.9,8.9)
+		if absf(z-BRIDGE_Z)<1.9 or absf(z-fishing_view.position.z)<1.05:
+			continue
+		var point := water_point(z, .10 if i%2==0 else .90) + Vector3.UP*.008
+		for j in range(3):
+			var center := point + Vector3(local.randf_range(-.19,.19), .001*j, local.randf_range(-.28,.28))
+			var radius := local.randf_range(.055,.185)
+			var spin := local.randf_range(0,TAU)
+			var ink := Color("#6a8960").lightened(j*.068)
+			for k in range(10):
+				var t := spin+k*.54
+				var a := center+Vector3(cos(t),0,sin(t))*radius
+				var b := center+Vector3(cos(t+.54),0,sin(t+.54))*radius
+				pads.face(center+Vector3.UP*.009,a,b,ink if k%2 else ink.darkened(.16))
+	draw(pads.mesh(),foliage_mat,Vector3.ZERO).name = "NenupharsDuCourant"
 
 func dress_margins(low: Material, grass: Material, tips: Material, slate: Material, moss: Material) -> void:
-	var marsh_blossom := matte_u8(Color(0.64, 0.51, 0.61, 1.0))
+	var marsh_blossom := matte_u8(Color(0.70, 0.49, 0.60, 1.0))
+	var ground_cover := Leaves.new()
 	for i in range(84):
 		var z := rng.randf_range(-18.2, 18.2)
 		var side := -1.0 if i % 2 == 0 else 1.0
@@ -112,12 +163,18 @@ func dress_margins(low: Material, grass: Material, tips: Material, slate: Materi
 			continue
 		var h := rng.randf_range(0.12, 0.23)
 		var p := Vector3(x, h * 0.30, z)
-		canopy(p, Vector3(h * 2.1, h, h * 1.55), low)
-		canopy(p + Vector3(0.11, h * 0.24, -0.02), Vector3(h * 1.5, h, h * 1.25), grass)
-		if i % 4 == 0:
-			canopy(p + Vector3(-0.02, h * 0.80, 0.03), Vector3(h * 0.41, h * 0.34, h * 0.39), marsh_blossom)
-		if i % 6 == 0 and absf(x) >= 8.5:
-			canopy(p + Vector3(0.13, h * 0.35, -0.04), Vector3(h * 2.0, h * 1.06, h * 1.75), moss)
+		for j in range(13):
+			var theta := float(j)*2.399 + rng.randf_range(-.37,.37)
+			var radial := Vector3(cos(theta),0,sin(theta))
+			var root := p + radial*rng.randf_range(.04,.31)
+			var tall := rng.randf_range(.07,.31)
+			ground_cover.leaf(root, root + radial * .19 + Vector3.UP*tall,.038, grass.albedo_color.lightened(.14 + j*.017),theta)
+			if i % 4 == 0 and j % 3 == 0:
+				var peduncle := root + Vector3.UP * (tall+.035)
+				for k in range(5):
+					var ph := float(k)*TAU/5.0
+					ground_cover.leaf(peduncle, peduncle + Vector3(cos(ph)*.08,.014,sin(ph)*.08),.025,marsh_blossom.albedo_color)
+	draw(ground_cover.mesh(),foliage_mat,Vector3.ZERO).name = "PrairieMarges"
 	for side: float in [-1.0, 1.0]:
 		for i in range(21):
 			var z := lerpf(-20.0, 20.0, float(i) / 20) + rng.randf_range(-0.22, 0.22)
@@ -150,6 +207,21 @@ func matte(hex: String, emitted: float = 0.0) -> StandardMaterial3D:
 		m.emission_enabled = true
 		m.emission = Color(hex)
 		m.emission_energy_multiplier = emitted
+	return m
+
+func pigment(color: String, prairie: bool = false) -> ShaderMaterial:
+	var p := ShaderMaterial.new()
+	p.shader = PAPER
+	p.set_shader_parameter("pigment",Color(color))
+	p.set_shader_parameter("prairie",prairie)
+	return p
+
+func timber_ink(color: String, vertical: bool) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = GRAIN
+	m.set_shader_parameter("timber",Color(color))
+	m.set_shader_parameter("vertical",vertical)
+	m.set_shader_parameter("cut_marks",.76)
 	return m
 
 func surfaces(land: Material, fringe: Material, sand: Material, damp: Material, water: Material) -> void:
@@ -196,9 +268,10 @@ func sheet(x0: float, x1: float, y0: float, y1: float, mat: Material, curve_l: b
 				tool.set_color(Color(grain, minf(grain * 1.03, 1.0), minf(grain * 1.06, 1.0)))
 				tool.set_normal(Vector3.UP)
 				tool.add_vertex(p)
-	var surface := mat.duplicate() as StandardMaterial3D
-	surface.vertex_color_use_as_albedo = true
-	draw(tool.commit(), surface, Vector3.ZERO)
+	var art := draw(tool.commit(), mat, Vector3.ZERO)
+	if mat is ShaderMaterial and mat.shader == CURRENT:
+		art.name = "EauCourante"
+		art.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 func bank_point(x0: float, x1: float, y0: float, y1: float, curve_l: bool, curve_r: bool, u: float, z: float) -> Vector3:
 	var curve := spine(z)
@@ -208,11 +281,14 @@ func bank_point(x0: float, x1: float, y0: float, y1: float, curve_l: bool, curve
 	return Vector3(lerpf(a,b,u), lerpf(y0,y1,u),z)
 
 func build_bridge(dark: Material, oak: Material, shade: Material, metal: Material, glow: Material) -> void:
+	var ferrure := knob(.026,.012)
 	for i in range(19):
 		var x := -2.92 + i * 0.327
 		var z := BRIDGE_Z + rng.randf_range(-0.018, 0.018)
 		var deck := block(Vector3(x, 0.007, z), Vector3(0.306, 0.058, 1.48), oak if i % 5 != 0 else dark)
 		deck.rotation.y = rng.randf_range(-0.017, 0.017)
+		for side: float in [-1.0, 1.0]:
+			draw(ferrure,metal,Vector3(x,.042,z+side*.61))
 	for side: float in [-1.0, 1.0]:
 		var z := BRIDGE_Z + side * 0.89
 		block(Vector3(0, -0.07, z), Vector3(6.06, 0.19, 0.20), shade)
@@ -221,46 +297,103 @@ func build_bridge(dark: Material, oak: Material, shade: Material, metal: Materia
 		collider(Vector3(0, 0.45, z), Vector3(6.0, 1.1, 0.12))
 		for x: float in [-2.84, -1.42, 0, 1.42, 2.84]:
 			block(Vector3(x, 0.32, z), Vector3(0.13, 0.73, 0.13), dark)
-			block(Vector3(x, 0.71, z), Vector3(0.17, 0.08, 0.17), metal)
+			draw(knob(.109,.063),metal,Vector3(x,.72,z))
+			if not is_zero_approx(x):
+				var root:= Vector3(x-signf(x)*.24,-.12,z)
+				bough(root,Vector3(x,.36,z),.045,dark)
 	lamp(Vector3(-3.17, 0, BRIDGE_Z - 0.94), dark, metal, glow)
 	lamp(Vector3(3.17, 0, BRIDGE_Z + 0.94), dark, metal, glow)
 
 func trail(points: Array, mat: Material, fleck: Material) -> void:
-	for i in range(points.size() - 1):
+	var samples: Array[Vector3] = []
+	for i in range(points.size()-1):
 		var a: Vector2 = points[i]
-		var b: Vector2 = points[i + 1]
-		var n := maxi(2, ceili(a.distance_to(b) / 0.27))
-		for j in range(n + 1):
-			var p := a.lerp(b, float(j) / n)
-			var disk := CylinderMesh.new()
-			disk.radial_segments = 10
-			disk.top_radius = rng.randf_range(0.46, 0.58)
-			disk.bottom_radius = disk.top_radius
-			disk.height = 0.008
-			draw(disk, mat, Vector3(p.x, 0.006 + float(i) * 0.001, p.y))
+		var b: Vector2 = points[i+1]
+		var before: Vector2 = points[maxi(i-1,0)]
+		var after: Vector2 = points[mini(i+2,points.size()-1)]
+		var n := maxi(2,ceili(a.distance_to(b)/.27))
+		for j in range(n+1):
+			var q := a.cubic_interpolate(b,before,after,float(j)/n)
+			if j > 0 or i == 0:
+				samples.append(Vector3(q.x,.012 + .001*i,q.y))
+			# Continuité de la graine des éléments qui ont une collision.
+			rng.randf_range(.46,.58)
 			if j % 3 == 0:
-				canopy(Vector3(p.x + rng.randf_range(-0.41, 0.41), 0.020, p.y + rng.randf_range(-0.41, 0.41)), Vector3(0.052, 0.018, 0.031), fleck)
+				var p := Vector3(q.x+rng.randf_range(-.41,.41),.018,q.y+rng.randf_range(-.41,.41))
+				canopy(p,Vector3(.080,.019,.058),fleck)
+	var ribbon := Leaves.new()
+	for i in range(samples.size()-1):
+		var a := samples[i]
+		var b := samples[i+1]
+		var l := (samples[i+1]-samples[maxi(i-1,0)]).cross(Vector3.UP).normalized() * (.48+.055*sin(i*.88))
+		var r := (samples[mini(i+2,samples.size()-1)]-a).cross(Vector3.UP).normalized() * (.48+.055*sin((i+1)*.88))
+		ribbon.face(a+l,a-l,b+r,Color.WHITE)
+		ribbon.face(a-l,b-r,b+r,Color.WHITE)
+	draw(ribbon.mesh(),mat,Vector3.ZERO).name = "SentierContinu"
 
-func willow(p: Vector3, size: float, bark: Material, deep: Material, mid: Material, light: Material) -> void:
-	bough(p, p + size * Vector3(0.14, 2.70, 0.21), 0.18 * size, bark)
+func willow(p: Vector3, size: float, bark: Material, _deep: Material, _mid: Material, _light: Material) -> void:
+	var old_value := rng.state
+	var root := p - Vector3.UP * .03
+	var fork := p + size * Vector3(.11,1.58,.08)
+	var knot := p + size * Vector3(.22,2.38,-.16)
+	bough(root,fork,.245*size,bark)
+	bough(fork,knot,.158*size,bark)
+	for j in range(5):
+		var t := float(j)*TAU/5.0
+		var root_tip := p + Vector3(cos(t)*.43,.011,sin(t)*.44)*size
+		bough(p + Vector3.UP*.44*size,root_tip,.088*size,bark)
 	collider(p + Vector3(0.0, 0.65, 0.0), Vector3(0.44, 1.30, 0.44) * size)
+	var crown := Leaves.new()
+	var local := RandomNumberGenerator.new()
+	local.seed = int(absf(p.x*3941.0)+absf(p.z*1259.0))
+	for i in range(11):
+		var t := i*2.39996
+		var dir := Vector3(cos(t),0,sin(t))
+		var across := Vector3(-dir.z,0,dir.x)
+		var lower := fork if i % 4 == 0 else knot
+		var tip := knot + (dir*local.randf_range(.73,1.3)+Vector3.UP*local.randf_range(-.12,.66))*size
+		bough(lower,lower.lerp(tip,.5)+Vector3.UP*.21*size,.081*size,bark)
+		bough(lower.lerp(tip,.5)+Vector3.UP*.21*size,tip,.046*size,bark)
+		for j in range(11):
+			var start := tip + ((dir*local.randf_range(-.45,.31)) + across*local.randf_range(-.43,.43) + Vector3.UP*local.randf_range(-.20,.20))*size
+			var droop := local.randf_range(.49,1.19)*size
+			var out := dir*local.randf_range(.21,.62)*size
+			for k in range(9):
+				var u := float(k)/9.0
+				var core := start + out*u - Vector3.UP*droop*pow(u,1.28)
+				var ink := willow_inks[(i+j+floori(k/3.0))%willow_inks.size()]
+				for side: float in [-1.0,1.0]:
+					var end := core + (across*.13*side + dir*.065 - Vector3.UP*.22)*(1.12-.55*u)*size
+					crown.leaf(core,end,(.049-.015*u)*size,ink,local.randf_range(-1.0,1.0))
+	var folio := draw(crown.mesh(),foliage_mat,Vector3.ZERO)
+	folio.name = "SauleEnFeuilles"
+	# Rétablir exactement la suite utilisée par les anciens gabarits.
+	rng.state = old_value
 	for i in range(9):
-		var theta := TAU * float(i) / 9.0
-		var dir := Vector3(cos(theta), 0, sin(theta))
-		var core := p + size * Vector3(0.12, 1.96 + 0.10 * float(i % 4), 0.10)
-		var tip := core + dir * size * rng.randf_range(0.70, 1.12) + Vector3.UP * 0.56 * size
-		bough(core, tip, 0.063 * size, bark)
-		canopy(tip, Vector3(0.91, 0.49, 0.83) * size, mid if i % 3 else light)
-		canopy(tip + Vector3(0.07, -0.23, 0.0) * size, Vector3(0.57, 0.66, 0.66) * size, deep)
+		rng.randf_range(.70,1.12)
+		rng.randf_range(0,TAU)
+		rng.randf_range(0,TAU)
 		for k in range(3):
-			var drape := tip + ((dir * rng.randf_range(0.37, 0.65)) + Vector3(rng.randf_range(-0.24, 0.24), -0.37, rng.randf_range(-0.22, 0.22))) * size
-			canopy(drape, Vector3(0.18, rng.randf_range(0.43, 0.77), 0.22) * size, mid if k % 2 else deep)
+			rng.randf_range(.37,.65)
+			rng.randf_range(-.24,.24)
+			rng.randf_range(-.22,.22)
+			rng.randf_range(.43,.77)
+			rng.randf_range(0,TAU)
 
 func lamp(p: Vector3, wood: Material, iron: Material, glow: Material) -> void:
-	block(p + Vector3(0, 0.44, 0), Vector3(0.10, 0.88, 0.10), wood)
-	block(p + Vector3(0, 0.88, 0), Vector3(0.20, 0.055, 0.20), iron)
-	block(p + Vector3(0, 1.01, 0), Vector3(0.12, 0.22, 0.12), glow)
-	block(p + Vector3(0, 1.15, 0), Vector3(0.20, 0.070, 0.20), iron)
+	var copper := matte("#976848")
+	var peak := p + Vector3.UP*1.12
+	bough(p, p+Vector3.UP*.89, .072, wood)
+	bough(p+Vector3.UP*.045,p+Vector3.UP*.126,.105,iron)
+	bough(p+Vector3.UP*.81,p+Vector3.UP*.89,.109,copper)
+	bough(p+Vector3.UP*.88,p+Vector3.UP*1.085,.087,glow)
+	bough(p+Vector3.UP*1.07,peak+Vector3.UP*.143,.138,copper)
+	for i in range(6):
+		var t := TAU*float(i)/6.0
+		var d := Vector3(cos(t),0,sin(t))
+		var a := p + Vector3.UP*.88+d*.093
+		var b := peak - Vector3.UP*.052+d*.078
+		bough(a,b,.012,iron)
 	var l := OmniLight3D.new()
 	l.position = p + Vector3(0, 1.02, 0)
 	l.light_color = Color("#ffc276")
@@ -300,18 +433,39 @@ func draw(mesh: Mesh, m: Material, p: Vector3) -> MeshInstance3D:
 	add_child(inst)
 	return inst
 
+func knob(radius: float, height: float) -> CylinderMesh:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius*.88
+	mesh.height = height
+	mesh.radial_segments = 8
+	return mesh
+
 func block(p: Vector3, s: Vector3, m: Material) -> MeshInstance3D:
 	var box := BoxMesh.new()
 	box.size = s
 	return draw(box, m, p)
 
 func canopy(p: Vector3, s: Vector3, m: Material) -> void:
-	var dome := SphereMesh.new()
-	dome.radial_segments = 7
-	dome.rings = 4
-	var inst := draw(dome, m, p)
-	inst.scale = s
-	inst.rotation.y = rng.randf_range(0, TAU)
+	var mesh := Leaves.new()
+	var rings: Array[PackedVector3Array] = []
+	for y in [-.29,.17,.48]:
+		var radius := 0.47 if y > .3 else (.92 if y > 0 else .69)
+		var ring := PackedVector3Array()
+		for i in range(7):
+			var a := float(i)*TAU/7.0
+			ring.append(Vector3(cos(a)*radius*(.86+.19*sin(i*1.36)),y+sin(i*1.6)*.08,sin(a)*radius))
+		rings.append(ring)
+	for row in range(2):
+		for i in range(7):
+			var j := (i+1)%7
+			mesh.face(rings[row][i],rings[row][j],rings[row+1][i],Color.WHITE)
+			mesh.face(rings[row][j],rings[row+1][j],rings[row+1][i],Color.WHITE)
+	for i in range(7):
+		mesh.face(rings[2][i],rings[2][(i+1)%7],Vector3(-.12,.56,.11),Color.WHITE)
+	var inst := draw(mesh.mesh(),m,p)
+	inst.scale=s
+	inst.rotation.y=rng.randf_range(0,TAU)
 
 func bough(a: Vector3, b: Vector3, r: float, m: Material) -> void:
 	var stem := CylinderMesh.new()

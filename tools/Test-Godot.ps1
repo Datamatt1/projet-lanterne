@@ -113,6 +113,11 @@ if (Test-Path -LiteralPath (Join-Path $project $grip) -PathType Leaf) {
     Invoke-Godot -Name 'prise-canne-eclaireur' -Arguments @('--fixed-fps','60','--quit-after','1800','--script',('res://'+$grip)) -Marker '^LANTERNE_PRISE 5/5' -Minimum 1
 }
 
+$riverArt = 'levels/home/river/art/check_berge_art.gd'
+if (Test-Path -LiteralPath (Join-Path $project $riverArt) -PathType Leaf) {
+    Invoke-Godot -Name 'berge-graphismes' -Arguments @('--quit-after','1800','--script',('res://'+$riverArt)) -Marker '^LANTERNE_BERGE_ART 11/11$' -Minimum 1
+}
+
 # Toutes les recettes de sauvegarde écrivent dans un dossier temporaire unique.
 $profileRoot = Join-Path $logs ('lanterne-profile-test-' + [guid]::NewGuid().ToString('N'))
 $null = [IO.Directory]::CreateDirectory($profileRoot)
