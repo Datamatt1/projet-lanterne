@@ -108,6 +108,13 @@ if (Test-Path -LiteralPath (Join-Path $project $river) -PathType Leaf) {
 
 }
 
+$village = 'levels/village/check_village_quartiers.gd'
+if (Test-Path -LiteralPath (Join-Path $project $village) -PathType Leaf) {
+    Invoke-Godot -Name 'village-quatre-quartiers' -Arguments @('--fixed-fps','60','--quit-after','14000','--script',('res://'+$village)) -Marker '^LANTERNE_VILLAGE_QUARTIERS 17/17$' -Minimum 1
+    Invoke-Godot -Name 'village-aller-retour' -Arguments @('--fixed-fps','60','--quit-after','14000','--script','res://levels/village/check_village_transit.gd') -Marker '^LANTERNE_VILLAGE_TRANSIT 19/19$' -Minimum 1
+    Invoke-Godot -Name 'village-dix-allers-retours' -Arguments @('--fixed-fps','60','--quit-after','50000','--script','res://levels/village/check_village_serie.gd','--','--lanterne-no-profile') -Marker '^LANTERNE_VILLAGE_SERIE_OK 10/10$' -Minimum 1
+}
+
 $grip = 'actors/art/check_scout_fishing_grip.gd'
 if (Test-Path -LiteralPath (Join-Path $project $grip) -PathType Leaf) {
     Invoke-Godot -Name 'prise-canne-eclaireur' -Arguments @('--fixed-fps','60','--quit-after','1800','--script',('res://'+$grip)) -Marker '^LANTERNE_PRISE 5/5' -Minimum 1
@@ -126,6 +133,7 @@ $oldMode = $env:LANTERNE_TEST_MODE
 try {
     $env:LANTERNE_TEST_PROFILE_DIR = $profileRoot
     Invoke-Godot -Name 'format-profil' -Arguments @('--quit-after','900','--script','res://save/check_profile_format.gd') -Marker '^LANTERNE_FORMAT_PROFIL 18/18$' -Minimum 1
+    Invoke-Godot -Name 'format-lanterne-v3' -Arguments @('--quit-after','900','--script','res://save/check_profile_v3.gd') -Marker '^LANTERNE_FORMAT_V3 17/17$' -Minimum 1
     Invoke-Godot -Name 'stockage-profil' -Arguments @('--quit-after','900','--script','res://save/check_profile_store.gd') -Marker '^LANTERNE_STOCKAGE_PROFIL 17/17$' -Minimum 1
     Invoke-Godot -Name 'deux-sessions' -Arguments @('--quit-after','900','--script','res://save/check_profile_race.gd') -Marker '^LANTERNE_CONCURRENCE 11/11$' -Minimum 1
     # Séparer le test de la partie de celui du stockage, même dans un dossier jetable.
@@ -138,6 +146,24 @@ try {
     Invoke-Godot -Name 'inventaire-sac-plein-peche' -Arguments @('--fixed-fps','60','--quit-after','12000','--script','res://levels/home/inventory/check_inventory_play.gd') -Marker '^LANTERNE_INVENTAIRE_JEU 39/39$' -Minimum 1
 
     Invoke-Godot -Name 'secours-dans-le-jeu' -Arguments @('--quit-after','1800','--script','res://save/check_home_recovery.gd') -Marker '^LANTERNE_SECOURS_JEU 19/19$' -Minimum 1
+
+    Invoke-Godot -Name 'lanterne-transaction' -Arguments @('--quit-after','900','--script','res://levels/home/decoration/check_transaction.gd') -Marker '^LANTERNE_TRANSACTION 16/16$' -Minimum 1
+    Invoke-Godot -Name 'lanterne-emplacement' -Arguments @('--quit-after','900','--script','res://levels/home/decoration/check_parcel_siting.gd') -Marker '^Parcelle / pose : 22/22$' -Minimum 1
+    foreach ($mode in @('write','read','blocked')) {
+        $expected = @{'write'='21/21';'read'='8/8';'blocked'='4/4'}[$mode]
+        Invoke-Godot -Name ('lanterne-jeu-' + $mode) -Arguments @('--quit-after','900','--script','res://levels/home/decoration/check_live_lantern.gd','--',('--'+$mode)) -Marker ('^LANTERNE_POSE_JEU ' + $expected + '$') -Minimum 1
+    }
+    foreach ($mode in @('write','read')) {
+        $expected = if ($mode -eq 'write') {'6/6'} else {'5/5'}
+        Invoke-Godot -Name ('lanterne-stockage-' + $mode) -Arguments @('--quit-after','900','--script','res://save/check_lantern_restart.gd','--',('--'+$mode)) -Marker ('^LANTERNE_V3_RELANCE ' + $expected + '$') -Minimum 1
+    }
+
+    $env:LANTERNE_TEST_PROFILE_DIR = Join-Path $logs ('lanterne-profile-test-appentis-' + [guid]::NewGuid().ToString('N'))
+    $null = [IO.Directory]::CreateDirectory($env:LANTERNE_TEST_PROFILE_DIR)
+    foreach ($mode in @('write','read')) {
+        $expected = if ($mode -eq 'write') {'12/12'} else {'6/6'}
+        Invoke-Godot -Name ('appentis-' + $mode) -Arguments @('--quit-after','900','--script','res://levels/home/appentis/check_appentis.gd','--',('--'+$mode)) -Marker ('^LANTERNE_APPENTIS ' + $expected + '$') -Minimum 1
+    }
 
     $env:LANTERNE_TEST_PROFILE_DIR = Join-Path $logs ('lanterne-profile-test-peche-' + [guid]::NewGuid().ToString('N'))
     $null = [IO.Directory]::CreateDirectory($env:LANTERNE_TEST_PROFILE_DIR)

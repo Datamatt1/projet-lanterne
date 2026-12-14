@@ -83,6 +83,11 @@ func _ready() -> void:
 		tree_index += 1
 
 	leaves = surface()
+	var outside := leaves
+	var shelter_leaves := surface()
+	var origin: Vector3 = plot.get_node("Markers/ExpansionAnchor").position
+	# Split only the herbs on the floor, without changing seeding elsewhere.
+	var shelter_rect := Rect2(Vector2(origin.x-1.30,origin.z-0.60),Vector2(2.6,1.20))
 	# Clusters, not a uniform carpet: leave the porch, bench and travel lanes clear.
 	for patch: Vector3 in [
 		Vector3(-6.07, 0, 0.32), Vector3(-5.76, 0, 1.1), Vector3(-3.06, 0, 0.39),
@@ -98,8 +103,10 @@ func _ready() -> void:
 			var radius := sqrt(rng.randf()) * 0.69
 			var p := patch + Vector3(cos(angle) * radius, -0.015, sin(angle) * radius)
 			if not near_trail(p, 0.68):
+				leaves = shelter_leaves if shelter_rect.has_point(Vector2(p.x,p.z)) else outside
 				tuft(p, rng.randf_range(0.12, 0.31), i % 7 == 0)
-	drop_mesh(self, leaves, vertex_material(), "Herbiers")
+	drop_mesh(self, outside, vertex_material(), "Herbiers")
+	drop_mesh(self, shelter_leaves, vertex_material(), "HerbesEmpriseAppentis")
 
 
 func paper(low: String, high: String, edge: bool) -> ShaderMaterial:
