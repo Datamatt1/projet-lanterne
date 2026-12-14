@@ -1,7 +1,20 @@
 {
   "summary": "Projet Lanterne — suivi du développement. Les nouveautés validées seront publiées ici.",
   "gallery": [],
-  "devlog": [],
+  "devlog": [
+    {
+      "title": "Une berge plus lisible : pont, ponton et saules",
+      "summary": "PR #51 (61b8722). Le chemin, la rive et le point de pêche se distinguent mieux. Le pont a été traversé dans les deux sens en jeu ; ses collisions et la liaison avec la parcelle sont inchangées. Ce lot n’ajoute pas de nouveau lieu."
+    },
+    {
+      "title": "Un atelier plus détaillé et une prise stable sur la canne",
+      "summary": "Ticket #48, PR #49 (d08c975). Le personnage, l’établi et les lampes du décor ont été retravaillés. La poignée reste dans la paume pendant le lancer. Les lampes décoratives ne sont ni fabriquables ni déplaçables dans ce lot."
+    },
+    {
+      "title": "Une pêche qui va du roseau à la prise",
+      "summary": "Tickets #40, #42 et #44, PR #41, #43 et #45 (2992391). Fabriquer une canne, gérer la tension, puis remonter un gardon avec un geste et un jingle de réussite. Réussite, échec, sac plein et reprise ont été vérifiés. Un seul poisson est disponible à ce stade."
+    }
+  ],
   "codex": [],
   "webGame": ""
 }
