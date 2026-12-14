@@ -42,7 +42,7 @@ function Invoke-Godot {
 # La CI ne doit ni charger ni écrire de sauvegarde de joueur. Ces deux scènes
 # ne persistent rien dans leurs recettes ; on n’exécute pas de script tiers.
 Invoke-Godot -Name 'import' -Arguments @('--editor','--import')
-Invoke-Godot -Name 'lancement' -Arguments @('--quit-after','180')
+Invoke-Godot -Name 'lancement' -Arguments @('--quit-after','180','--','--lanterne-no-profile')
 Invoke-Godot -Name 'diorama' -Arguments @('--quit-after','950','res://Maquette.tscn','--','--recette-papier') -Marker '^\s*SAULES_PAPIER\s+OK\b' -Minimum 11
 $a1='levels/a1/movement_lab.tscn'
 if (Test-Path -LiteralPath (Join-Path $project $a1) -PathType Leaf) {
@@ -104,4 +104,28 @@ foreach ($test in $cottageTests) {
 $river='levels/home/river/check_river_bank.gd'
 if (Test-Path -LiteralPath (Join-Path $project $river) -PathType Leaf) {
     Invoke-Godot -Name 'berge-trajet' -Arguments @('--fixed-fps','60','--quit-after','5000','--script',('res://'+$river)) -Marker '^\s*PASS\b' -Minimum 75
+}
+
+# Toutes les recettes de sauvegarde écrivent dans un dossier temporaire unique.
+$profileRoot = Join-Path $logs ('lanterne-profile-test-' + [guid]::NewGuid().ToString('N'))
+$null = [IO.Directory]::CreateDirectory($profileRoot)
+$oldRoot = $env:LANTERNE_TEST_PROFILE_DIR
+$oldMode = $env:LANTERNE_TEST_MODE
+try {
+    $env:LANTERNE_TEST_PROFILE_DIR = $profileRoot
+    Invoke-Godot -Name 'format-profil' -Arguments @('--quit-after','900','--script','res://save/check_profile_format.gd') -Marker '^LANTERNE_FORMAT_PROFIL 18/18$' -Minimum 1
+    Invoke-Godot -Name 'stockage-profil' -Arguments @('--quit-after','900','--script','res://save/check_profile_store.gd') -Marker '^LANTERNE_STOCKAGE_PROFIL 17/17$' -Minimum 1
+    Invoke-Godot -Name 'deux-sessions' -Arguments @('--quit-after','900','--script','res://save/check_profile_race.gd') -Marker '^LANTERNE_CONCURRENCE 11/11$' -Minimum 1
+    # Séparer le test de la partie de celui du stockage, même dans un dossier jetable.
+    $env:LANTERNE_TEST_PROFILE_DIR = Join-Path $logs ('lanterne-profile-test-' + [guid]::NewGuid().ToString('N'))
+    $null = [IO.Directory]::CreateDirectory($env:LANTERNE_TEST_PROFILE_DIR)
+    foreach ($mode in @('write','read')) {
+        $env:LANTERNE_TEST_MODE = $mode
+        Invoke-Godot -Name ('reprise-' + $mode) -Arguments @('--quit-after','1800','--script','res://save/check_home_restart.gd') -Marker ('^LANTERNE_SAUVEGARDE_' + $mode.ToUpperInvariant() + ' 10/10$') -Minimum 1
+    }
+    Invoke-Godot -Name 'secours-dans-le-jeu' -Arguments @('--quit-after','1800','--script','res://save/check_home_recovery.gd') -Marker '^LANTERNE_SECOURS_JEU 19/19$' -Minimum 1
+}
+finally {
+    $env:LANTERNE_TEST_PROFILE_DIR = $oldRoot
+    $env:LANTERNE_TEST_MODE = $oldMode
 }

@@ -1,4 +1,6 @@
 extends Node3D
+
+signal action_completed
 ## Session-only interaction at the existing Pointe des Roseaux marker.
 const Cast := preload("res://levels/home/river/fishing/first_cast.gd")
 const REACH := 0.94
@@ -104,6 +106,7 @@ func interact() -> void:
 		if forage.inventory.exchange({}, CATCH):
 			pending_catch = false
 			full_notice = 0.0
+			action_completed.emit()
 		else:
 			full_notice = 1.5
 		return
@@ -118,6 +121,7 @@ func interact() -> void:
 
 func _catch(_session_catches: int) -> void:
 	pending_catch = not forage.inventory.exchange({}, CATCH)
+	action_completed.emit()
 
 func choose_rod() -> bool:
 	if not in_range():

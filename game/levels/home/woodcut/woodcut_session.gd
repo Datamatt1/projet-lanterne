@@ -1,4 +1,6 @@
 extends Node3D
+
+signal action_completed
 ## Deux arbres de la parcelle, avec une seule voie d'accès au stock de session.
 const TreeProp = preload("res://levels/home/woodcut/tree_prop.gd")
 var player: LanternePlayer
@@ -100,14 +102,18 @@ func _credit_drop(id: StringName, count: int) -> void:
 	if credited.has(id):
 		return
 	if not forage.inventory.exchange({}, {&"wood": count}):
+		var new_drop := not pending.has(id)
 		pending[id] = count
 		cue = "Sac plein · Le bois reste à la souche"
 		cue_time = 1.55
+		if new_drop:
+			action_completed.emit()
 		return
 	pending.erase(id)
 	credited[id] = true
 	cue = "+%d bois · Arbre abattu" % count
 	cue_time = 1.55
+	action_completed.emit()
 
 func _pending_near() -> StringName:
 	for tree in trees:
@@ -124,3 +130,32 @@ func _animate_swing() -> void:
 	swing.tween_property(axe, "rotation_degrees", Vector3(-80, -16, -24), 0.08)
 	swing.tween_property(axe, "rotation_degrees", Vector3(23, -16, -10), 0.10)
 	swing.tween_property(axe, "rotation_degrees", neutral, 0.17)
+func allowed_tree_ids() -> Dictionary:
+	var ids := {}
+	for tree in trees:
+		ids[String(tree.tree_id)] = TreeProp.WOOD
+	return ids
+
+func felled_ids() -> Array:
+	var ids := []
+	for tree in trees:
+		if tree.chopped:
+			ids.append(String(tree.tree_id))
+	return ids
+
+func pending_wood() -> Dictionary:
+	var result := {}
+	for id in pending:
+		result[String(id)] = pending[id]
+	return result
+
+func restore_felled(ids: Array, drops: Dictionary) -> void:
+	for tree in trees:
+		var id := String(tree.tree_id)
+		if not id in ids:
+			continue
+		tree.restore_stump()
+		if drops.has(id):
+			pending[tree.tree_id] = drops[id]
+		else:
+			credited[tree.tree_id] = true

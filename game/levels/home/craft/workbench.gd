@@ -1,4 +1,6 @@
 extends Node
+
+signal action_completed
 ## Etabli de la première soirée et retour visuel d'équipement.
 const Recipe = preload("res://levels/home/craft/axe_recipe.gd")
 const Prop = preload("res://levels/home/craft/axe_prop.gd")
@@ -58,12 +60,16 @@ func _craft() -> void:
 		return
 	_refresh()
 	equip_button.grab_focus()
+	action_completed.emit()
 
 func _equip() -> void:
 	if not panel.visible:
 		return
 	var picked := &"" if recipe.equipped else &"axe"
+	var before := forage.inventory.selected_tool()
 	forage.inventory.select_tool(picked)
+	if forage.inventory.selected_tool() != before:
+		action_completed.emit()
 
 func _sync_tools() -> void:
 	var bag := forage.inventory.count(forage.Ledger.Storage.BAG, &"axe")

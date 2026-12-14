@@ -1,4 +1,6 @@
 extends CanvasLayer
+
+signal action_completed
 ## Session bag, equipment shortcuts, and the existing chest inside the cottage.
 const Ledger := preload("res://levels/home/inventory/inventory_ledger.gd")
 const BAG := Ledger.Storage.BAG
@@ -124,8 +126,11 @@ func select_axe() -> void:
 		return
 	var current := forage.inventory.selected_tool() if not fishing.rod_selected else &""
 	fishing.stow_rod()
+	var before := forage.inventory.selected_tool()
 	forage.inventory.select_tool(&"" if current == &"axe" else &"axe")
 	_hotbar()
+	if before != forage.inventory.selected_tool():
+		action_completed.emit()
 
 func select_rod() -> void:
 	if fishing.rod_selected:
@@ -154,6 +159,8 @@ func move_from(from_box: int, from_slot: int, to_box: int, to_slot: int) -> void
 	var amount := forage.inventory.transfer(from_box, from_slot, to_box, to_slot)
 	hints.text = ("%d déplacé(s)." % amount) if amount > 0 else "Déplacement impossible. Aucun objet perdu."
 	refresh()
+	if amount > 0:
+		action_completed.emit()
 
 func _clicked(slot: Slot) -> void:
 	if source_box == slot.box and source_index == slot.index:

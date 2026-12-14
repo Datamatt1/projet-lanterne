@@ -130,3 +130,16 @@ func transfer(from_box: int, from_slot: int, to_box: int, to_slot: int, amount: 
 		source[from_slot] = null
 	_changed()
 	return moved
+
+## The profile coordinator has validated the entire snapshot before this call.
+func restore_validated_profile(bag: Array, chest: Array, equipped: StringName) -> void:
+	_bag = _native_slots(bag)
+	_chest = _native_slots(chest)
+	_selected = equipped
+	changed.emit()
+
+func _native_slots(rows: Array) -> Array:
+	var slots := []
+	for row in rows:
+		slots.append(null if row == null else {"item": StringName(row.item), "count": int(row.count)})
+	return slots
