@@ -144,3 +144,8 @@ func _thunk() -> AudioStreamWAV:
 	wave.mix_rate = RATE
 	wave.data = data
 	return wave
+## Called only on startup, never emits a reward.
+func restore_stump() -> void:
+	hits = CUTS
+	chopped = true
+	_settle()

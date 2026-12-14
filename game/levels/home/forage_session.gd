@@ -3,6 +3,7 @@ extends Node3D
 ## Stock léger propre à la partie. Pas de sauvegarde ou de recette de craft.
 
 signal empty_interact_requested
+signal action_completed
 
 const REACH := 1.10
 @export var player: LanternePlayer
@@ -79,6 +80,7 @@ func _collect(actor: LanternePlayer) -> void:
 	_taken[spot.pickup_id] = true
 	spot.hide()
 	_feedback("+1 %s" % spot.material_label().to_lower())
+	action_completed.emit()
 
 func _feedback(message: String) -> void:
 	feedback_label.text = message
@@ -103,3 +105,24 @@ func set_stock(remaining: Vector2i) -> void:
 
 func _update_stock() -> void:
 	stock_label.text = "Bois  %d     Pierre  %d" % [wood, stone]
+
+func pickup_ids() -> Array:
+	var result := []
+	for spot in _spots:
+		result.append(String(spot.pickup_id))
+	return result
+
+func collected_ids() -> Array:
+	var result := []
+	for spot in _spots:
+		if _taken.has(spot.pickup_id):
+			result.append(String(spot.pickup_id))
+	return result
+
+func restore_collected(ids: Array) -> void:
+	_taken.clear()
+	for spot in _spots:
+		var collected := String(spot.pickup_id) in ids
+		if collected:
+			_taken[spot.pickup_id] = true
+		spot.visible = not collected

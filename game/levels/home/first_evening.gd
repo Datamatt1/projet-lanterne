@@ -70,3 +70,18 @@ func _ready() -> void:
 	inventory.craft = craft
 	inventory.fishing = fishing
 	add_child(inventory)
+
+	# Godot acceptance scripts use a separate SceneTree. No real profile is loaded in those tests.
+	if get_tree().get_script() == null and "--lanterne-no-profile" not in OS.get_cmdline_user_args():
+		enable_profile(preload("res://save/home_profile.gd").DEFAULT_DIR)
+
+func enable_profile(path: String) -> Node:
+	var persistence = preload("res://save/home_profile.gd").new()
+	persistence.name = "HomeProfile"
+	add_child(persistence)
+	var resumed: bool = persistence.begin(path, $Forage, $WoodcutSession, $FishingSpot, $CraftWorkbench, $InventoryUI)
+	if resumed:
+		player.global_position = $CottageTransit.return_point
+		player.reset_physics_interpolation()
+		rig.snap_to_target(rig.initial_yaw)
+	return persistence
