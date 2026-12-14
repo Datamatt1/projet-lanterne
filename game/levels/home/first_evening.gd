@@ -61,3 +61,12 @@ func _ready() -> void:
 	fishing.transit = exit
 	fishing.forage = $Forage
 	add_child(fishing)
+
+	var inventory = preload("res://levels/home/inventory/inventory_ui.gd").new()
+	inventory.name = "InventoryUI"
+	inventory.player = player
+	inventory.forage = $Forage
+	inventory.cabin = transit
+	inventory.craft = craft
+	inventory.fishing = fishing
+	add_child(inventory)

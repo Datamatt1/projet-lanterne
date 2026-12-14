@@ -3,6 +3,8 @@ extends Node
 const Recipe = preload("res://levels/home/craft/axe_recipe.gd")
 const Prop = preload("res://levels/home/craft/axe_prop.gd")
 const REACH := 1.28
+const AXE_COST := {&"wood": Recipe.WOOD_COST, &"stone": Recipe.STONE_COST}
+const AXE_GAIN := {&"axe": 1}
 var recipe := Recipe.new()
 var player: LanternePlayer
 var forage: LanterneForageSession
@@ -25,6 +27,8 @@ func _ready() -> void:
 	player.silhouette.add_child(axe)
 	axe.hide()
 	_build_ui()
+	forage.inventory.changed.connect(_sync_tools)
+	_sync_tools()
 
 func _is_near() -> bool:
 	return player.global_position.distance_squared_to(bench.global_position) <= REACH * REACH
@@ -38,7 +42,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _open_if_near() -> void:
-	if _is_near() and not panel.visible:
+	if _is_near() and not panel.visible and not player.controls_suspended:
 		player.controls_suspended = true
 		prompt.hide()
 		panel.show()
@@ -50,26 +54,34 @@ func _close() -> void:
 	player.controls_suspended = false
 
 func _craft() -> void:
-	if not panel.visible or not recipe.can_craft(forage.wood, forage.stone):
+	if not panel.visible or not forage.inventory.exchange(AXE_COST, AXE_GAIN):
 		return
-	var remaining: Vector2i = recipe.craft(forage.wood, forage.stone)
-	forage.set_stock(remaining)
 	_refresh()
 	equip_button.grab_focus()
 
 func _equip() -> void:
 	if not panel.visible:
 		return
-	recipe.set_axe_equipped(not recipe.equipped)
+	var picked := &"" if recipe.equipped else &"axe"
+	forage.inventory.select_tool(picked)
+
+func _sync_tools() -> void:
+	var bag := forage.inventory.count(forage.Ledger.Storage.BAG, &"axe")
+	var stored := forage.inventory.count(forage.Ledger.Storage.CHEST, &"axe")
+	recipe.crafted = bag + stored > 0
+	recipe.equipped = forage.inventory.selected_tool() == &"axe"
 	axe.visible = recipe.equipped
-	_refresh()
+	if panel.visible:
+		_refresh()
 
 func _refresh() -> void:
 	stock.text = "En réserve    Bois %d / %d     Pierre %d / %d" % [forage.wood, Recipe.WOOD_COST, forage.stone, Recipe.STONE_COST]
-	craft_button.disabled = not recipe.can_craft(forage.wood, forage.stone)
-	equip_button.disabled = not recipe.crafted
+	craft_button.disabled = not forage.inventory.can_exchange(AXE_COST, AXE_GAIN)
+	equip_button.disabled = forage.inventory.count(forage.Ledger.Storage.BAG, &"axe") == 0
 	equip_button.text = "Ranger" if recipe.equipped else "Équiper"
-	if recipe.crafted:
+	if recipe.crafted and equip_button.disabled:
+		guidance.text = "La hache est dans le coffre du foyer."
+	elif recipe.crafted:
 		guidance.text = "Hache équipée." if recipe.equipped else "Hache fabriquée. Tu peux l’équiper."
 	else:
 		var missing: PackedStringArray = []
@@ -77,7 +89,7 @@ func _refresh() -> void:
 			missing.append("%d bois" % (Recipe.WOOD_COST - forage.wood))
 		if forage.stone < Recipe.STONE_COST:
 			missing.append("%d pierre" % (Recipe.STONE_COST - forage.stone))
-		guidance.text = "Il manque : " + " et ".join(missing) + "." if not missing.is_empty() else "Les ingrédients sont prêts."
+		guidance.text = "Il manque : " + " et ".join(missing) + "." if not missing.is_empty() else ("Pas de place dans le sac." if craft_button.disabled else "Les ingrédients sont prêts.")
 
 func _build_ui() -> void:
 	var layer := CanvasLayer.new()
