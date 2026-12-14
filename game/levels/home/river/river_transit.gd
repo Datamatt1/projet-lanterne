@@ -1,0 +1,103 @@
+extends Node3D
+## The two maps share the player/camera/session. No scene reload or copied inventory.
+const River := preload("res://levels/home/river/river_bank.tscn")
+const FAR_SIDE := Vector3(161, 0, 0)
+const REACH := 0.91
+const RIVER_ZOOM := 12.7
+
+var player: LanternePlayer
+var rig: LanterneOrbitCamera
+var forage: LanterneForageSession
+var craft: Node
+var cabin: Node
+var outside_title: Label
+var entrance: Node3D
+var return_to_plot: Marker3D
+var river: Node3D
+var on_bank := false
+var prompt: Label
+var heading: Label
+var back_yaw := 0.0
+var back_zoom := 10.3
+
+func _ready() -> void:
+	river = River.instantiate()
+	river.position = FAR_SIDE
+	add_child(river)
+	river.hide()
+	return_to_plot = Marker3D.new()
+	return_to_plot.name = "RetourParcelle"
+	add_child(return_to_plot)
+	return_to_plot.global_position = entrance.global_position + Vector3(-1.15, 0.02, -0.42)
+	forage.empty_interact_requested.connect(cross)
+	var layer := CanvasLayer.new()
+	layer.layer = 3
+	add_child(layer)
+	var screen := Control.new()
+	layer.add_child(screen)
+	screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	prompt = make_label(screen, "", false)
+	heading = make_label(screen, "Berge des Saules", true)
+	prompt.hide()
+	heading.hide()
+
+func make_label(screen: Control, title: String, top: bool) -> Label:
+	var label := Label.new()
+	screen.add_child(label)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_font_size_override("font_size", 20)
+	label.add_theme_color_override("font_color", Color("#ffe4b2"))
+	label.add_theme_color_override("font_outline_color", Color("#19262e"))
+	label.add_theme_constant_override("outline_size", 6)
+	label.text = title
+	if top:
+		label.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+		label.offset_left = -282
+		label.offset_right = -20
+		label.offset_top = 18
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	else:
+		label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+		label.offset_left = -215
+		label.offset_right = 215
+		label.offset_top = -76
+		label.offset_bottom = -42
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	return label
+
+func _physics_process(_dt: float) -> void:
+	prompt.visible = can_cross() and forage.target_at(player.global_position) == null
+	if prompt.visible:
+		prompt.text = "F · Revenir sur la parcelle" if on_bank else "F · Suivre le chemin de la berge"
+
+func can_cross() -> bool:
+	if cabin.inside or craft.panel.visible or craft._is_near():
+		return false
+	var marker: Marker3D = river.return_marker if on_bank else entrance
+	var relative := player.global_position - marker.global_position
+	return Vector2(relative.x, relative.z).length_squared() <= REACH * REACH and absf(relative.y) < 0.7
+
+func cross() -> void:
+	if not can_cross():
+		return
+	if on_bank:
+		place(return_to_plot.global_position, back_yaw, back_zoom)
+	else:
+		back_yaw = rig.yaw_goal
+		back_zoom = rig.size_goal
+		place(river.arrival.global_position, -0.38, RIVER_ZOOM)
+	on_bank = not on_bank
+	river.visible = on_bank
+	heading.visible = on_bank
+	outside_title.visible = not on_bank
+	prompt.hide()
+
+func place(where: Vector3, yaw: float, zoom: float) -> void:
+	player.global_position = where
+	player.velocity = Vector3.ZERO
+	player.reset_physics_interpolation()
+	rig.snap_to_target(yaw)
+	rig.size_goal = zoom
+	rig.camera.size = zoom
+	rig.camera.reset_physics_interpolation()

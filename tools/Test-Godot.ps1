@@ -100,3 +100,8 @@ $cottageTests = @(
 foreach ($test in $cottageTests) {
     Invoke-Godot -Name $test.Name -Arguments @('--quit-after','1800','--script',('res://'+$test.Path)) -Marker '^\s*PASS\b' -Minimum $test.Minimum
 }
+
+$river='levels/home/river/check_river_bank.gd'
+if (Test-Path -LiteralPath (Join-Path $project $river) -PathType Leaf) {
+    Invoke-Godot -Name 'berge-trajet' -Arguments @('--fixed-fps','60','--quit-after','5000','--script',('res://'+$river)) -Marker '^\s*PASS\b' -Minimum 75
+}
