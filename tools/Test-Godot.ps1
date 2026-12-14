@@ -108,6 +108,11 @@ if (Test-Path -LiteralPath (Join-Path $project $river) -PathType Leaf) {
 
 }
 
+$grip = 'actors/art/check_scout_fishing_grip.gd'
+if (Test-Path -LiteralPath (Join-Path $project $grip) -PathType Leaf) {
+    Invoke-Godot -Name 'prise-canne-eclaireur' -Arguments @('--fixed-fps','60','--quit-after','1800','--script',('res://'+$grip)) -Marker '^LANTERNE_PRISE 5/5' -Minimum 1
+}
+
 # Toutes les recettes de sauvegarde écrivent dans un dossier temporaire unique.
 $profileRoot = Join-Path $logs ('lanterne-profile-test-' + [guid]::NewGuid().ToString('N'))
 $null = [IO.Directory]::CreateDirectory($profileRoot)

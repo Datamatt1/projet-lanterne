@@ -1,4 +1,6 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://props/atelier/atelier_details.gd" id="1_atelier"]
 
 [sub_resource type="StandardMaterial3D" id="Wood"]
 albedo_color = Color(0.35, 0.19, 0.13, 1)
@@ -46,6 +48,8 @@ radial_segments = 8
 size = Vector3(0.16, 1.53, 0.16)
 
 [node name="EastTrailSign" type="StaticBody3D"]
+script = ExtResource("1_atelier")
+sign_lantern = true
 
 [node name="PostCollision" type="CollisionShape3D" parent="."]
 position = Vector3(0, 0.765, 0)

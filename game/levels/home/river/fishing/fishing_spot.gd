@@ -49,6 +49,8 @@ var timer := 0.0
 var rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
+	# Positionner l’accessoire après l’animation du personnage, avant le rendu.
+	process_priority = 10
 	marker = transit.river.fishing_view
 	global_position = marker.global_position
 	var bank: Node3D = transit.river
@@ -270,7 +272,10 @@ func _physics_process(delta: float) -> void:
 		_pose(delta, .29 * motion.wind + .15, -.17 * motion.wind + .22 * motion.flick, true)
 	else:
 		_pose(delta, .08 + .18 * float(fighting), -.08 * float(fighting) + tug, true)
-	active_rod.position = to_local(right_hand.global_position)
+	# Au sommet, décale la hampe vers l’extérieur du visage sans modifier le lancer.
+	if player.silhouette.has_method(&"right_tool_grip_world"):
+		var side := global_basis.inverse() * player.silhouette.global_basis.x
+		direction = (direction + side * (.48 * smoothstep(.68, .99, direction.y))).normalized()
 	active_rod.quaternion = Quaternion(Vector3.UP, direction)
 	var upper := active_rod.get_child(1) as Node3D
 	upper.rotation.z = flex
@@ -278,8 +283,23 @@ func _physics_process(delta: float) -> void:
 	if phase == Cast.Phase.WAITING and timer >= Gesture.CAST_LENGTH and timer < Gesture.CAST_LENGTH + .38:
 		var splash := clampf((timer - Gesture.CAST_LENGTH) / .38, 0.0, 1.0)
 		halo.scale *= lerpf(1.75, 1.0, splash)
+	_sync_rod_line()
+
+func _process(_delta: float) -> void:
+	if active_rod.visible:
+		_sync_rod_line()
+
+func _sync_rod_line() -> void:
+	var direction := active_rod.basis.y
+	var grip := to_local(right_hand.global_position)
+	if player.silhouette.has_method(&"right_tool_grip_world"):
+		grip = to_local(player.silhouette.call(&"right_tool_grip_world") as Vector3)
+		# La poignée va de 0 à 0,29 m : sa partie centrale traverse la paume.
+		grip -= direction * .14
+	active_rod.position = grip
 	var tip := active_rod.position + direction * 1.35
-	tip += (active_rod.basis.x * -flex) * .45
+	var upper := active_rod.get_child(1) as Node3D
+	tip += (active_rod.basis.x * -upper.rotation.z) * .45
 	var line_vector := float_body.position - tip
 	line.position = (tip + float_body.position) / 2.0
 	if line_vector.length_squared() > .00001:

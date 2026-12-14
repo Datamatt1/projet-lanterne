@@ -1,134 +1,12 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://actors/player.gd" id="1"]
+[ext_resource type="Script" path="res://actors/art/scout_model.gd" id="2"]
+[ext_resource type="PackedScene" path="res://actors/art/Eclaireur.glb" id="3"]
 
 [sub_resource type="CapsuleShape3D" id="Shape_body"]
 radius = 0.25
 height = 0.98
-
-[sub_resource type="StandardMaterial3D" id="M_Coat"]
-albedo_color = Color(0.7961, 0.5059, 0.3647, 1)
-roughness = 0.88
-
-[sub_resource type="CylinderMesh" id="G_Coat"]
-material = SubResource("M_Coat")
-top_radius = 0.23
-height = 0.44
-bottom_radius = 0.21
-radial_segments = 12
-rings = 2
-
-[sub_resource type="StandardMaterial3D" id="M_Head"]
-albedo_color = Color(0.9137, 0.7020, 0.5569, 1)
-roughness = 0.88
-
-[sub_resource type="SphereMesh" id="G_Head"]
-material = SubResource("M_Head")
-radius = 0.20
-height = 0.36
-radial_segments = 12
-rings = 6
-
-[sub_resource type="StandardMaterial3D" id="M_Hair"]
-albedo_color = Color(0.4392, 0.3137, 0.4039, 1)
-roughness = 0.88
-
-[sub_resource type="SphereMesh" id="G_Hair"]
-material = SubResource("M_Hair")
-radius = 0.20
-height = 0.25
-radial_segments = 12
-rings = 6
-
-[sub_resource type="StandardMaterial3D" id="M_Brim"]
-albedo_color = Color(0.8510, 0.7137, 0.4667, 1)
-roughness = 0.88
-
-[sub_resource type="CylinderMesh" id="G_Brim"]
-material = SubResource("M_Brim")
-top_radius = 0.30
-height = 0.039
-bottom_radius = 0.30
-radial_segments = 12
-rings = 2
-
-[sub_resource type="StandardMaterial3D" id="M_Hat"]
-albedo_color = Color(0.7843, 0.5961, 0.3804, 1)
-roughness = 0.88
-
-[sub_resource type="CylinderMesh" id="G_Hat"]
-material = SubResource("M_Hat")
-top_radius = 0.18
-height = 0.17
-bottom_radius = 0.21
-radial_segments = 12
-rings = 2
-
-[sub_resource type="StandardMaterial3D" id="M_Scarf"]
-albedo_color = Color(0.8902, 0.7216, 0.3412, 1)
-roughness = 0.88
-
-[sub_resource type="CylinderMesh" id="G_Scarf"]
-material = SubResource("M_Scarf")
-top_radius = 0.19
-height = 0.083
-bottom_radius = 0.19
-radial_segments = 12
-rings = 2
-
-[sub_resource type="StandardMaterial3D" id="M_Satchel"]
-albedo_color = Color(0.5137, 0.3882, 0.5412, 1)
-roughness = 0.88
-
-[sub_resource type="BoxMesh" id="G_Satchel"]
-material = SubResource("M_Satchel")
-size = Vector3(0.28,0.27,0.092)
-
-[sub_resource type="StandardMaterial3D" id="M_Buckle"]
-albedo_color = Color(0.8941, 0.7412, 0.4392, 1)
-roughness = 0.88
-
-[sub_resource type="BoxMesh" id="G_Buckle"]
-material = SubResource("M_Buckle")
-size = Vector3(0.071,0.054,0.018)
-
-[sub_resource type="StandardMaterial3D" id="M_LeftFoot"]
-albedo_color = Color(0.5176, 0.4392, 0.5176, 1)
-roughness = 0.88
-
-[sub_resource type="BoxMesh" id="G_LeftFoot"]
-material = SubResource("M_LeftFoot")
-size = Vector3(0.135,0.20,0.25)
-
-[sub_resource type="StandardMaterial3D" id="M_RightFoot"]
-albedo_color = Color(0.5176, 0.4392, 0.5176, 1)
-roughness = 0.88
-
-[sub_resource type="BoxMesh" id="G_RightFoot"]
-material = SubResource("M_RightFoot")
-size = Vector3(0.135,0.20,0.25)
-
-[sub_resource type="StandardMaterial3D" id="M_LHand"]
-albedo_color = Color(0.8784, 0.6745, 0.5294, 1)
-roughness = 0.88
-
-[sub_resource type="SphereMesh" id="G_LHand"]
-material = SubResource("M_LHand")
-radius = 0.066
-height = 0.14
-radial_segments = 12
-rings = 6
-
-[sub_resource type="StandardMaterial3D" id="M_RHand"]
-albedo_color = Color(0.8784, 0.6745, 0.5294, 1)
-roughness = 0.88
-
-[sub_resource type="SphereMesh" id="G_RHand"]
-material = SubResource("M_RHand")
-radius = 0.066
-height = 0.14
-radial_segments = 12
-rings = 6
 
 [node name="Joueur" type="CharacterBody3D"]
 script = ExtResource("1")
@@ -139,51 +17,20 @@ position = Vector3(0, 0.49, 0)
 shape = SubResource("Shape_body")
 
 [node name="Silhouette" type="Node3D" parent="."]
+script = ExtResource("2")
 
-[node name="Coat" type="MeshInstance3D" parent="Silhouette"]
-position = Vector3(0, 0.57, 0)
-mesh = SubResource("G_Coat")
+[node name="LeftFoot" type="Node3D" parent="Silhouette"]
+position = Vector3(-0.115, 0.22, -0.024)
 
-[node name="Head" type="MeshInstance3D" parent="Silhouette"]
-position = Vector3(0, 0.93, 0)
-mesh = SubResource("G_Head")
+[node name="RightFoot" type="Node3D" parent="Silhouette"]
+position = Vector3(0.115, 0.22, -0.024)
 
-[node name="Hair" type="MeshInstance3D" parent="Silhouette"]
-position = Vector3(0, 1.04, 0.014)
-mesh = SubResource("G_Hair")
 
-[node name="Brim" type="MeshInstance3D" parent="Silhouette"]
-position = Vector3(0, 1.09, 0)
-mesh = SubResource("G_Brim")
+[node name="LHand" type="Node3D" parent="Silhouette"]
+position = Vector3(-0.294, 0.385, -0.040)
 
-[node name="Hat" type="MeshInstance3D" parent="Silhouette"]
-position = Vector3(0, 1.18, 0)
-mesh = SubResource("G_Hat")
+[node name="RHand" type="Node3D" parent="Silhouette"]
+position = Vector3(0.296, 0.385, -0.040)
 
-[node name="Scarf" type="MeshInstance3D" parent="Silhouette"]
-position = Vector3(0, 0.77, -0.014)
-mesh = SubResource("G_Scarf")
-
-[node name="Satchel" type="MeshInstance3D" parent="Silhouette"]
-position = Vector3(0, 0.56, 0.217)
-mesh = SubResource("G_Satchel")
-
-[node name="Buckle" type="MeshInstance3D" parent="Silhouette"]
-position = Vector3(0, 0.58, 0.27)
-mesh = SubResource("G_Buckle")
-
-[node name="LeftFoot" type="MeshInstance3D" parent="Silhouette"]
-position = Vector3(-0.12, 0.12, -0.037)
-mesh = SubResource("G_LeftFoot")
-
-[node name="RightFoot" type="MeshInstance3D" parent="Silhouette"]
-position = Vector3(0.12, 0.12, -0.037)
-mesh = SubResource("G_RightFoot")
-
-[node name="LHand" type="MeshInstance3D" parent="Silhouette"]
-position = Vector3(-0.23, 0.56, -0.012)
-mesh = SubResource("G_LHand")
-
-[node name="RHand" type="MeshInstance3D" parent="Silhouette"]
-position = Vector3(0.23, 0.56, -0.012)
-mesh = SubResource("G_RHand")
+[node name="Scout" parent="Silhouette" instance=ExtResource("3")]
+rotation = Vector3(0, 3.14159265, 0)
