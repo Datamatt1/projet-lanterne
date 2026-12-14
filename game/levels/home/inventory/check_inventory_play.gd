@@ -58,6 +58,7 @@ func run() -> void:
 	await tap(KEY_F)
 	await win_fight(fishing)
 	verify(fishing.cast.fish_count == 1 and ledger.count(BAG, &"gardon") == 1, "le gardon apparaît exactement une fois dans le sac")
+	await wait_reveal(fishing)
 	verify(ledger.exchange({}, {&"stone": 139}), "sac presque plein préparé")
 	var empty_slots: int = ledger.snapshot(BAG).count(null)
 	verify(empty_slots == 1 and ledger.can_exchange({}, {&"gardon": 1}), "reste une case libre")
@@ -69,13 +70,17 @@ func run() -> void:
 	await tap(KEY_F)
 	await win_fight(fishing)
 	verify(fishing.pending_catch and ledger.count(BAG, &"gardon") == 20, "une prise de sac plein reste en attente")
-	verify(fishing.catch_card.visible and not fishing.catch_card.get("_in_bag"), "carte de prise non encore rangee")
+	verify(fishing.gesture.reeling and not fishing.catch_card.visible and fishing.victory_play_count == 2, "remontee avant carte, jingle unique par victoire")
+	verify(ledger.exchange({&"stone": 20}, {}), "une case est liberee AVANT la revelation")
 	await tap(KEY_F)
-	verify(fishing.pending_catch and ledger.count(BAG, &"gardon") == 20, "récupération pleine sans duplication ni perte")
-	verify(ledger.exchange({&"stone": 20}, {}), "une case est libérée")
+	verify(fishing.gesture.reeling and not fishing.catch_card.visible and fishing.pending_catch and ledger.count(BAG, &"gardon") == 20, "F pendant la remontee ne transfere rien malgre la place libre")
+	await wait_reveal(fishing)
+	verify(fishing.catch_card.visible and not fishing.catch_card.get("_in_bag") and fishing.pending_catch, "carte correcte : prise a recuperer sur la berge")
 	await tap(KEY_F)
-	verify(not fishing.pending_catch and ledger.count(BAG, &"gardon") == 21, "la prise en attente est récupérée une seule fois")
-	verify(not fishing.catch_card.get("_in_bag"), "recuperer ne rejoue pas la celebration")
+	verify(not fishing.pending_catch and ledger.count(BAG, &"gardon") == 21, "F apres la revelation transfere exactement un gardon")
+	verify(fishing.catch_card.visible and not fishing.catch_card.get("_in_bag") and fishing.victory_play_count == 2, "rangement sans deuxieme carte ni jingle")
+	await tap(KEY_F)
+	verify(ledger.count(BAG, &"gardon") == 21 and fishing.victory_play_count == 2 and not fishing.pending_catch, "un appui de plus ne duplique pas la prise")
 	verify(ledger.exchange({&"stone": 139, &"gardon": 20}, {}), "retour à un stock réduit pour tester le coffre")
 	await position(river.river.return_marker.global_position)
 	await tap(KEY_F)
@@ -264,3 +269,10 @@ func win_fight(fishing: Node) -> void:
 		else: Input.action_release(&"lanterne_interact")
 		await frames(1)
 	Input.action_release(&"lanterne_interact")
+
+
+func wait_reveal(fishing: Node) -> void:
+	for _frame in 105:
+		if fishing.catch_card.visible and not fishing.gesture.reeling:
+			return
+		await frames(1)

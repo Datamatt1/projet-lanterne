@@ -123,6 +123,8 @@ try {
         $env:LANTERNE_TEST_MODE = $mode
         Invoke-Godot -Name ('reprise-' + $mode) -Arguments @('--quit-after','1800','--script','res://save/check_home_restart.gd') -Marker ('^LANTERNE_SAUVEGARDE_' + $mode.ToUpperInvariant() + ' 10/10$') -Minimum 1
     }
+    Invoke-Godot -Name 'inventaire-sac-plein-peche' -Arguments @('--fixed-fps','60','--quit-after','12000','--script','res://levels/home/inventory/check_inventory_play.gd') -Marker '^LANTERNE_INVENTAIRE_JEU 39/39$' -Minimum 1
+
     Invoke-Godot -Name 'secours-dans-le-jeu' -Arguments @('--quit-after','1800','--script','res://save/check_home_recovery.gd') -Marker '^LANTERNE_SECOURS_JEU 19/19$' -Minimum 1
 
     $env:LANTERNE_TEST_PROFILE_DIR = Join-Path $logs ('lanterne-profile-test-peche-' + [guid]::NewGuid().ToString('N'))

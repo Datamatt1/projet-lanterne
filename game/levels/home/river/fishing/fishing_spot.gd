@@ -21,6 +21,7 @@ var left_hand: Node3D
 var hand_base_r: Vector3
 var hand_base_l: Vector3
 var pending_reveal := false
+var reveal_stowed := false
 var look_active := false
 var tension_meter: Control
 var catch_card: Control
@@ -137,6 +138,9 @@ func in_range() -> bool:
 func interact() -> void:
 	if not in_range() or player.controls_suspended:
 		return
+	# Do not transfer a waiting catch before its outcome card has been presented.
+	if gesture.reeling or pending_reveal:
+		return
 	if pending_catch:
 		if forage.inventory.exchange({}, CATCH):
 			pending_catch = false
@@ -165,6 +169,7 @@ func interact() -> void:
 
 func _catch(_session_catches: int) -> void:
 	pending_catch = not forage.inventory.exchange({}, CATCH)
+	reveal_stowed = not pending_catch
 	if in_range():
 		gesture.start_reel()
 		pending_reveal = true
@@ -172,7 +177,7 @@ func _catch(_session_catches: int) -> void:
 			victory_sound.play()
 		victory_play_count += 1
 	else:
-		catch_card.reveal(FISH_NAME, not pending_catch)
+		catch_card.reveal(FISH_NAME, reveal_stowed)
 	action_completed.emit()
 
 func choose_rod() -> bool:
@@ -210,7 +215,9 @@ func _physics_process(delta: float) -> void:
 	line.visible = working
 	halo.visible = working and not gesture.reeling and gesture.launch >= Gesture.CAST_LENGTH
 	reel_fish.hide()
-	if nearby and pending_catch:
+	if nearby and gesture.reeling:
+		label.text = "Ramène le gardon…"
+	elif nearby and pending_catch:
 		label.text = "Sac plein · Le gardon reste à récupérer" if full_notice > 0.0 else "F · Récupérer le gardon"
 	elif nearby and full_notice > 0.0:
 		label.text = "Sac plein · Fais de la place avant de lancer"
@@ -281,7 +288,7 @@ func _physics_process(delta: float) -> void:
 
 func _show_reveal() -> void:
 	pending_reveal = false
-	catch_card.reveal(FISH_NAME, not pending_catch)
+	catch_card.reveal(FISH_NAME, reveal_stowed)
 
 func _pose(delta: float, lift: float, lean: float, active: bool) -> void:
 	if not active and not look_active:
