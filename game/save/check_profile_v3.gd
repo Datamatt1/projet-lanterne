@@ -37,7 +37,7 @@ func _initialize() -> void:
 	for placement in [{"gx":1.5,"gz":1,"turn":1},{"gx":9999,"gz":1,"turn":0},{"gx":1,"gz":1,"turn":true},{"gx":1,"gz":1,"turn":2},{"gx":1,"gz":1,"turn":1,"preview":true}]:
 		made.lantern = placement
 		check(error(made) == "invalid_lantern_placement", "pose invalide : %s" % str(placement))
-	made.version = 4
+	made.version = 5
 	check(error(made) == "unsupported_version", "version ultérieure toujours refusée")
 	print("LANTERNE_FORMAT_V3 %d/%d" % [passed, passed+failed])
 	quit(0 if failed == 0 else 1)

@@ -18,7 +18,7 @@ func _initialize() -> void:
 		loaded.profile.bag[4].item = "wood"
 		check(doc.bag[4].item == "axe", "validation non mutante")
 	var bad: Dictionary
-	bad = doc.duplicate(true); bad.version = 4
+	bad = doc.duplicate(true); bad.version = 5
 	check(Format.validate(bad, PICKUPS, TREES).error == "unsupported_version", "version future")
 	bad = doc.duplicate(true); bad.bag.pop_back()
 	check(Format.validate(bad, PICKUPS, TREES).error == "bad_container", "taille des cases")

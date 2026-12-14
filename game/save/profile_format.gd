@@ -1,7 +1,7 @@
 extends RefCounted
 ## Pure validation: no scene mutation, no file access, and no use of a player profile.
 const Ledger := preload("res://levels/home/inventory/inventory_ledger.gd")
-const VERSION := 3
+const VERSION := 4
 const PLACEMENT_FIELDS := ["gx", "gz", "turn"]
 const GRID_ENVELOPE := 128 # +-32 m ; validation de zone réelle à faire avec la carte.
 const FIELDS := ["version", "bag", "chest", "equipped", "collected", "felled", "pending_wood", "pending_fish"]
@@ -21,9 +21,13 @@ static func validate(value: Variant, known_pickups: Array, allowed_trees: Dictio
 	if not _integer(value.version, 1, VERSION):
 		return {"ok": false, "error": "unsupported_version"}
 	var version := int(value.version)
-	var required := FIELDS + ["lantern"] if version == 3 else FIELDS
+	var required := FIELDS + ["lantern"] if version >= 3 else FIELDS
+	if version == 4:
+		required = required + ["appentis"]
 	if value.size() != required.size() or not value.has_all(required):
 		return {"ok": false, "error": "bad_envelope"}
+	if version == 4 and (not value.appentis is bool or not value.appentis):
+		return {"ok": false, "error": "invalid_appentis"}
 	var axes := 0
 	var rods := 0
 	var lanterns := 0
@@ -53,12 +57,12 @@ static func validate(value: Variant, known_pickups: Array, allowed_trees: Dictio
 			if item == &"rod":
 				rods += 1
 				rod_in_bag = rod_in_bag or key == "bag"
-	if version == 3:
+	if version >= 3:
 		if value.lantern != null and not _placement(value.lantern):
 			return {"ok": false, "error": "invalid_lantern_placement"}
 		if lanterns + int(value.lantern != null) > 1:
 			return {"ok": false, "error": "duplicate_lantern"}
-		if lanterns == 0 and value.lantern == null:
+		if version == 3 and lanterns == 0 and value.lantern == null:
 			return {"ok": false, "error": "empty_lantern_upgrade"}
 	if rods > 1:
 		return {"ok": false, "error": "duplicate_rod"}
@@ -77,7 +81,7 @@ static func validate(value: Variant, known_pickups: Array, allowed_trees: Dictio
 			return {"ok": false, "error": "invalid_wood"}
 	var checked: Dictionary = value.duplicate(true)
 	checked.version = version
-	if version == 3 and checked.lantern != null:
+	if version >= 3 and checked.lantern != null:
 		for position_key: String in PLACEMENT_FIELDS:
 			checked.lantern[position_key] = int(checked.lantern[position_key])
 	for key: String in ["bag", "chest"]:

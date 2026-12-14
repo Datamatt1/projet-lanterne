@@ -151,6 +151,13 @@ try {
         Invoke-Godot -Name ('lanterne-stockage-' + $mode) -Arguments @('--quit-after','900','--script','res://save/check_lantern_restart.gd','--',('--'+$mode)) -Marker ('^LANTERNE_V3_RELANCE ' + $expected + '$') -Minimum 1
     }
 
+    $env:LANTERNE_TEST_PROFILE_DIR = Join-Path $logs ('lanterne-profile-test-appentis-' + [guid]::NewGuid().ToString('N'))
+    $null = [IO.Directory]::CreateDirectory($env:LANTERNE_TEST_PROFILE_DIR)
+    foreach ($mode in @('write','read')) {
+        $expected = if ($mode -eq 'write') {'12/12'} else {'6/6'}
+        Invoke-Godot -Name ('appentis-' + $mode) -Arguments @('--quit-after','900','--script','res://levels/home/appentis/check_appentis.gd','--',('--'+$mode)) -Marker ('^LANTERNE_APPENTIS ' + $expected + '$') -Minimum 1
+    }
+
     $env:LANTERNE_TEST_PROFILE_DIR = Join-Path $logs ('lanterne-profile-test-peche-' + [guid]::NewGuid().ToString('N'))
     $null = [IO.Directory]::CreateDirectory($env:LANTERNE_TEST_PROFILE_DIR)
     foreach ($mode in @('write','read')) {
