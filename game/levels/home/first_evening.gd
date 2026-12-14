@@ -54,3 +54,10 @@ func _ready() -> void:
 	exit.outside_title = $UI/Tip/Text/Title
 	exit.entrance = $EastTrail/TrailEnd
 	add_child(exit)
+
+	var fishing = preload("res://levels/home/river/fishing/fishing_spot.gd").new()
+	fishing.name = "FishingSpot"
+	fishing.player = player
+	fishing.transit = exit
+	fishing.forage = $Forage
+	add_child(fishing)
