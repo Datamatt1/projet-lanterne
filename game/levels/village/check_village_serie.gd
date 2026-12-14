@@ -79,4 +79,7 @@ func run() -> void:
 		passages += 1
 	clear_move()
 	print("LANTERNE_VILLAGE_SERIE %d/%d (%d contrôles, %d échecs)" % [passages, VOYAGES, passed + failed, failed])
-	quit(0 if passages == VOYAGES and failed == 0 else 1)
+	var ok := passages == VOYAGES and failed == 0
+	if ok:
+		print("LANTERNE_VILLAGE_SERIE_OK 10/10")
+	quit(0 if ok else 1)
