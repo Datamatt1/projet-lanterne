@@ -17,6 +17,7 @@ var river: Node3D
 var on_bank := false
 var prompt: Label
 var heading: Label
+var village_transit: Node
 var back_yaw := 0.0
 var back_zoom := 10.3
 
@@ -41,6 +42,10 @@ func _ready() -> void:
 	heading = make_label(screen, "Berge des Saules", true)
 	prompt.hide()
 	heading.hide()
+	village_transit = preload("res://levels/village/village_transit.gd").new()
+	village_transit.name = "VillageTransit"
+	village_transit.bank = self
+	add_child(village_transit)
 
 func make_label(screen: Control, title: String, top: bool) -> Label:
 	var label := Label.new()
@@ -72,7 +77,7 @@ func _physics_process(_dt: float) -> void:
 		prompt.text = "F · Revenir sur la parcelle" if on_bank else "F · Suivre le chemin de la berge"
 
 func can_cross() -> bool:
-	if cabin.inside or craft.panel.visible or craft._is_near():
+	if cabin.inside or craft.panel.visible or craft._is_near() or (is_instance_valid(village_transit) and village_transit.active):
 		return false
 	var marker: Marker3D = river.return_marker if on_bank else entrance
 	var relative := player.global_position - marker.global_position
