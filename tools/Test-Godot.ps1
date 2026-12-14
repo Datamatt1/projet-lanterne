@@ -115,6 +115,7 @@ try {
     $env:LANTERNE_TEST_PROFILE_DIR = $profileRoot
     Invoke-Godot -Name 'format-profil' -Arguments @('--quit-after','900','--script','res://save/check_profile_format.gd') -Marker '^LANTERNE_FORMAT_PROFIL 18/18$' -Minimum 1
     Invoke-Godot -Name 'stockage-profil' -Arguments @('--quit-after','900','--script','res://save/check_profile_store.gd') -Marker '^LANTERNE_STOCKAGE_PROFIL 17/17$' -Minimum 1
+    Invoke-Godot -Name 'deux-sessions' -Arguments @('--quit-after','900','--script','res://save/check_profile_race.gd') -Marker '^LANTERNE_CONCURRENCE 11/11$' -Minimum 1
     # Séparer le test de la partie de celui du stockage, même dans un dossier jetable.
     $env:LANTERNE_TEST_PROFILE_DIR = Join-Path $logs ('lanterne-profile-test-' + [guid]::NewGuid().ToString('N'))
     $null = [IO.Directory]::CreateDirectory($env:LANTERNE_TEST_PROFILE_DIR)
@@ -122,7 +123,7 @@ try {
         $env:LANTERNE_TEST_MODE = $mode
         Invoke-Godot -Name ('reprise-' + $mode) -Arguments @('--quit-after','1800','--script','res://save/check_home_restart.gd') -Marker ('^LANTERNE_SAUVEGARDE_' + $mode.ToUpperInvariant() + ' 10/10$') -Minimum 1
     }
-    Invoke-Godot -Name 'secours-dans-le-jeu' -Arguments @('--quit-after','1800','--script','res://save/check_home_recovery.gd') -Marker '^LANTERNE_SECOURS_JEU 15/15$' -Minimum 1
+    Invoke-Godot -Name 'secours-dans-le-jeu' -Arguments @('--quit-after','1800','--script','res://save/check_home_recovery.gd') -Marker '^LANTERNE_SECOURS_JEU 19/19$' -Minimum 1
 }
 finally {
     $env:LANTERNE_TEST_PROFILE_DIR = $oldRoot

@@ -58,6 +58,28 @@ func run() -> void:
 			forage._collect(player)
 			verify(forage.was_collected(spot.pickup_id), mode + " : la partie reste jouable")
 			verify(FileAccess.get_file_as_string(folder.path_join(Store.MAIN)) == primary and FileAccess.get_file_as_string(folder.path_join(Store.BACKUP)) == backup, mode + " : aucune copie écrasée après une action")
+	# A second real game session must warn without overwriting the first one.
+	var conflict := dir.path_join("conflit-dans-le-jeu")
+	DirAccess.make_dir_recursive_absolute(conflict)
+	var err := change_scene_to_file("res://levels/home/first_evening.tscn")
+	if err != OK:
+		quit(2)
+		return
+	await scene_changed
+	var game := current_scene
+	var persistence: Node = game.enable_profile(conflict)
+	var forage_other: LanterneForageSession = game.get_node("Forage")
+	var concurrent := Store.new(conflict, forage_other.pickup_ids(), game.get_node("WoodcutSession").allowed_tree_ids())
+	verify(concurrent.load_profile().status == "fresh" and persistence.last_status == "fresh", "jeu et autre instance chargent le même état")
+	var current: Dictionary = persistence.snapshot()
+	current.chest[4] = {"item":"gardon", "count":1}
+	verify(concurrent.save_profile(current).ok, "l’autre instance sauvegarde le gardon au coffre")
+	var target: LanterneForageSpot = forage_other._spots.front()
+	var actor: LanternePlayer = game.get_node("Player")
+	actor.global_position = target.global_position
+	forage_other._collect(actor)
+	verify(persistence.store.writes_locked and persistence.status_label.get_parent().visible and "ne sauvegarde plus" in persistence.status_label.text, "le joueur voit que sa fenêtre ne sauvegarde plus")
+	verify(concurrent.load_profile().profile.chest[4].count == 1 and concurrent.load_profile().profile.collected.is_empty(), "ce ramassage n’écrase pas la partie plus récente")
 	print("LANTERNE_SECOURS_JEU %d/%d" % [checks - failures, checks])
 	quit(0 if failures == 0 else 1)
 

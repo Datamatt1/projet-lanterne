@@ -30,6 +30,9 @@ func begin(path: String, collection: LanterneForageSession, trees: Node3D, fishi
 	elif last_status == "blocked":
 		var reason := "Version de sauvegarde incompatible." if result.reason == "unsupported_version" else "Aucune sauvegarde lisible."
 		_show_notice(reason + " Fichiers conservés. Sauvegarde automatique désactivée.")
+	if last_status != "blocked" and store.has_writer_guard():
+		var prefix := "Copie de secours chargée. " if last_status == "backup" else ""
+		_show_notice(prefix + "Sauvegarde occupée ou interrompue. Ferme l’autre fenêtre ; si l’avertissement persiste, consulte le guide de récupération.")
 	last_snapshot = JSON.stringify(snapshot())
 	for source in [forage, woodcut, fishing, craft, inventory]:
 		source.connect("action_completed", _commit)
@@ -60,7 +63,15 @@ func _commit() -> void:
 		if status_label != null:
 			status_label.get_parent().hide()
 	else:
-		_show_notice("Sauvegarde non enregistrée. La dernière copie lisible est conservée.")
+		match result.error:
+			"stale_session":
+				_show_notice("Une autre fenêtre a sauvegardé. Cette session ne sauvegarde plus. Ferme-la et relance le jeu pour reprendre la dernière partie.")
+			"writer_busy", "guard_failed":
+				_show_notice("Sauvegarde occupée ou interrompue. Ferme l’autre fenêtre ; si l’avertissement persiste, consulte le guide de récupération.")
+			"guard_release_failed":
+				_show_notice("Sauvegarde interrompue. Ferme toutes les fenêtres du jeu et consulte le guide de récupération.")
+			_:
+				_show_notice("Sauvegarde non enregistrée. La dernière copie lisible est conservée.")
 
 func _show_notice(message: String) -> void:
 	if status_label == null:

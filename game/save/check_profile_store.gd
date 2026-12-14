@@ -36,6 +36,7 @@ func _initialize() -> void:
 	check(not locked.save_profile(after).ok, "aucun écrasement implicite")
 	check(FileAccess.get_file_as_string(locked.directory.path_join(Store.MAIN)) == "principal cassé" and FileAccess.get_file_as_string(locked.directory.path_join(Store.BACKUP)) == "secours cassé", "les deux originaux sont préservés")
 	var future := Store.new(root.path_join("future"), [], {})
+	future.load_profile()
 	check(future.save_profile(before).ok and future.save_profile(after).ok, "cas version future avec secours préparé")
 	var newer := after.duplicate(true)
 	newer.version = 2
