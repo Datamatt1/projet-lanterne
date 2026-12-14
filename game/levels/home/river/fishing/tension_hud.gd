@@ -35,8 +35,8 @@ func show_fight(active: bool, fight: RefCounted, pressing: bool, delta: float) -
 	marker = fight.tension if entering else lerpf(marker, fight.tension, 1.0 - exp(-27.0 * delta))
 	progress = fight.progress / fight.TARGET
 	danger = fight.danger / fight.DANGER_LIMIT
-	left = fight.LOW
-	right = fight.HIGH
+	left = fight.low()
+	right = fight.high()
 	held = pressing
 	surge = fight.surge_strength()
 	near_surge = fight.surge_warning()
@@ -88,7 +88,7 @@ func _draw() -> void:
 		_box(Rect2(24, 91, 396 * progress, 4), MOSS, 2)
 	_box(Rect2(24, 105, 25, 22), GOLD if held else TRACK, 4, DIM)
 	_word("F", Vector2(32, 121), 14, INK if held else PAPER)
-	var help := "Maintiens" if marker < .43 else ("Relâche" if marker > .57 else "Dose la pression")
+	var help := "Maintiens" if marker < (left + right) * .5 - .07 else ("Relâche" if marker > (left + right) * .5 + .07 else "Dose la pression")
 	_word(help, Vector2(59, 121), 14, PAPER)
 	if danger > .02:
 		_right("FIL EN DANGER", 420., 121., 13, CLAY)

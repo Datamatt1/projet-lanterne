@@ -84,6 +84,13 @@ func run() -> void:
 			await tap()
 			await win_fight(fish)
 			verify(fish.cast.phase == phase.CAUGHT and fish.cast.fish_count == 1, "une prise créditée exactement une fois")
+			await tap()
+			verify(fish.gesture.reeling and fish.cast.phase == phase.CAUGHT and fish.cast.fish_count == 1, "F pendant la remontee ne relance pas")
+			for _frame in 90:
+				if not fish.gesture.reeling and not fish.pending_reveal:
+					break
+				await frames(1)
+			verify(not fish.gesture.reeling and not fish.pending_reveal and fish.catch_card.visible and fish.catch_card.get("_fish_name") == "Gardon", "le carnet apparait a la fin de la remontee")
 			await shot("01-premier-gardon.png")
 			await tap()
 			verify(fish.cast.phase == phase.WAITING and fish.cast.fish_count == 1, "lancer suivant sans duplication")
