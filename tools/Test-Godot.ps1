@@ -141,9 +141,9 @@ try {
     Invoke-Godot -Name 'secours-dans-le-jeu' -Arguments @('--quit-after','1800','--script','res://save/check_home_recovery.gd') -Marker '^LANTERNE_SECOURS_JEU 19/19$' -Minimum 1
 
     Invoke-Godot -Name 'lanterne-transaction' -Arguments @('--quit-after','900','--script','res://levels/home/decoration/check_transaction.gd') -Marker '^LANTERNE_TRANSACTION 16/16$' -Minimum 1
-    Invoke-Godot -Name 'lanterne-emplacement' -Arguments @('--quit-after','900','--script','res://levels/home/decoration/check_parcel_siting.gd') -Marker '^Parcelle / pose : 20/20$' -Minimum 1
+    Invoke-Godot -Name 'lanterne-emplacement' -Arguments @('--quit-after','900','--script','res://levels/home/decoration/check_parcel_siting.gd') -Marker '^Parcelle / pose : 22/22$' -Minimum 1
     foreach ($mode in @('write','read','blocked')) {
-        $expected = @{'write'='18/18';'read'='7/7';'blocked'='4/4'}[$mode]
+        $expected = @{'write'='21/21';'read'='8/8';'blocked'='4/4'}[$mode]
         Invoke-Godot -Name ('lanterne-jeu-' + $mode) -Arguments @('--quit-after','900','--script','res://levels/home/decoration/check_live_lantern.gd','--',('--'+$mode)) -Marker ('^LANTERNE_POSE_JEU ' + $expected + '$') -Minimum 1
     }
     foreach ($mode in @('write','read')) {

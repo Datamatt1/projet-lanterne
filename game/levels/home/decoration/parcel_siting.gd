@@ -8,6 +8,8 @@ var rules = Preview.new()
 var parcel: Node3D
 var replaced_body: RID
 var shape := BoxShape3D.new()
+var forage: LanterneForageSession
+var pickup_bounds: Dictionary[StringName, Rect2] = {}
 
 func _init(home: Node3D) -> void:
 	parcel = home
@@ -32,6 +34,32 @@ func _init(home: Node3D) -> void:
 	var opposite := _xz(expansion.get_node("Peg11").global_position)
 	rules.protected.append(Rect2(first.min(opposite), first.max(opposite) - first.min(opposite)).grow(0.13))
 	rules.can_keep_routes = _physical_clear
+	rules.has_resource = _overlaps_resource
+	forage = home.get_node("Forage")
+	# Static pick-up meshes can have no collider. Cache their actual, rotated
+	# footprint once, but check the session's collected state on every attempt.
+	for child: Node in forage.get_children():
+		var spot := child as LanterneForageSpot
+		if spot == null:
+			continue
+		var bounds := Rect2()
+		var has_mesh := false
+		for node: Node in spot.find_children("*", "MeshInstance3D", true, false):
+			var part := node as MeshInstance3D
+			if part.mesh == null:
+				continue
+			var world := part.global_transform * part.get_aabb()
+			var surface := Rect2(_xz(world.position), _xz(world.size))
+			bounds = bounds.merge(surface) if has_mesh else surface
+			has_mesh = true
+		if has_mesh:
+			pickup_bounds[spot.pickup_id] = bounds
+
+func _overlaps_resource(base: Rect2) -> bool:
+	for pickup_id: StringName in pickup_bounds:
+		if not forage.was_collected(pickup_id) and base.intersects(pickup_bounds[pickup_id], true):
+			return true
+	return false
 
 func inspect(at: Vector3, rotated: bool) -> int:
 	return rules.inspect_at(_xz(at), rotated)

@@ -1,6 +1,6 @@
 extends RefCounted
 ## Pure preview: no inventory, file IO, lighting or scene side-effects.
-enum Result { OK, OUTSIDE, PROTECTED, OCCUPIED, ROUTE_BLOCKED }
+enum Result { OK, OUTSIDE, PROTECTED, OCCUPIED, ROUTE_BLOCKED, RESOURCE }
 var playable: Rect2
 var protected: Array[Rect2] = []
 var fixed: Array[Rect2] = []
@@ -11,6 +11,7 @@ var feet := Vector2(0.38, 0.30)
 var tolerance := 0.04
 ## Optional actual-world path/terrain predicate. False is a distinct occupied reason.
 var can_keep_routes := Callable()
+var has_resource := Callable()
 
 func start() -> void:
 	preview = current
@@ -34,6 +35,8 @@ func inspect_at(raw: Vector2, rotated: bool) -> int:
 					break
 	if preview.result == Result.OK and can_keep_routes.is_valid() and not bool(can_keep_routes.call(base)):
 		preview.result = Result.ROUTE_BLOCKED
+	if preview.result == Result.OK and has_resource.is_valid() and bool(has_resource.call(base)):
+		preview.result = Result.RESOURCE
 	return preview.result
 
 func cancel() -> void:

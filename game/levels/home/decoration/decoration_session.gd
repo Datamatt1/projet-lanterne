@@ -173,7 +173,7 @@ func _physics_process(_dt: float) -> void:
 		cursor.show()
 		badge.show()
 		badge.text = "Lanterne · %s\nClic / Entrée : poser   Flèches : déplacer   T : pivoter   Échap : annuler" % [
-			["Pose possible","Hors de la parcelle","Laisse le passage libre","Emplacement occupé","Emplacement occupé"][verdict]]
+			["Pose possible","Hors de la parcelle","Laisse le passage libre","Emplacement occupé","Emplacement occupé","Ramasse d’abord la ressource"][verdict]]
 		if requested:
 			requested = false
 			if transaction.confirm():

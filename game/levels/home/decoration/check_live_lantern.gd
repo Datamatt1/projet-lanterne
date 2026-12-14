@@ -54,6 +54,7 @@ func _run() -> void:
 		_check(persistence.snapshot().version == 3 and ledger.count(Ledger.Storage.BAG, &"lantern") == 0, "pas de duplication de la lampe")
 		_check(ledger.count(Ledger.Storage.BAG, &"rod") == 1 and ledger.selected_tool() == &"rod", "canne et outil choisi conservés")
 		_check(ledger.count(Ledger.Storage.CHEST, &"gardon") == 1, "poisson du coffre intact")
+		_check(home.get_node("Forage").was_collected(&"home.wood.house"), "la ressource ramassée reste absente à la relance")
 		_check(not persistence.store.writes_locked, "la sauvegarde reste possible")
 	elif "--write" in inputs:
 		var store := Store.new(profile_path, home.get_node("Forage").pickup_ids(), home.get_node("WoodcutSession").allowed_tree_ids())
@@ -80,6 +81,20 @@ func _run() -> void:
 		_press(KEY_T)
 		await _frames(2)
 		_check(decor.rotated and decor.cursor.visible, "quart de tour montré avant confirmation")
+		_press(KEY_ENTER)
+		await _frames(3)
+		_check(decor.previewing and decor.placed == null and decor.badge.text.contains("Ramasse"), "branches visibles : refus explicite à la case du test Windows")
+		_check(ledger.count(Ledger.Storage.BAG, &"lantern") == 1 and ledger.count(Ledger.Storage.BAG, &"wood") == 1, "refus sans aucun débit")
+		_press(KEY_ESCAPE)
+		var forage: LanterneForageSession = home.get_node("Forage")
+		home.player.global_position = OK_SITE + Vector3(0, 0.04, 0.90)
+		forage._collect(home.player)
+		_check(forage.was_collected(&"home.wood.house") and ledger.count(Ledger.Storage.BAG, &"wood") == 2, "le joueur peut ramasser la branche sans toucher à la lanterne")
+		_press(KEY_G)
+		decor.site = OK_SITE
+		_press(KEY_T)
+		await _frames(2)
+
 		_press(KEY_ENTER)
 		await _frames(3)
 		_check(not decor.previewing and not home.player.controls_suspended and decor.save_position() == SAVED, "pose et contrôles rendus")
