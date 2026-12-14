@@ -29,7 +29,7 @@ func run() -> void:
 		verify(ledger.count(CHEST,&"rod") == 1 and ledger.count(CHEST,&"gardon") == 1 and ledger.count(BAG,&"rod") == 0, "canne et gardon dans les bonnes cases")
 		verify(ledger.snapshot(CHEST)[4].item == &"rod" and ledger.snapshot(CHEST)[7].item == &"gardon", "cases exactes")
 		verify(forage.was_collected(&"home.fibre.1") and not forage.get_node("Fibre1").visible, "roseau reste ramasse")
-		verify(fish.cast.phase == fish.Cast.Phase.IDLE and not fish.fight.state == fish.Fight.State.FIGHT, "defi non restaure")
+		verify(fish.cast.phase == fish.Cast.Phase.IDLE and not fish.fight.state == fish.Fight.State.FIGHT and not fish.catch_card.visible, "defi et carte non restaures")
 	else:
 		var b := forage.get_node("BranchArrival") as Node3D
 		player.global_position = b.global_position
@@ -63,9 +63,18 @@ func run() -> void:
 		fish.cast.advance(3.0,true)
 		fish.interact()
 		verify(fish.cast.phase == fish.Cast.Phase.FIGHT and ledger.count(BAG,&"gardon") == 0,"ferrer ne donne pas de poisson")
+		fish._physics_process(1.0/60)
+		verify(fish.tension_meter.visible and not fish.catch_card.visible and not fish.label.visible, "jauge visuelle pendant le combat")
 		await shot("Peche_Tension.png")
+		var ui := game.get_node("InventoryUI")
+		verify(ui.open_bag(), "sac ouvert durant le defi")
+		var before: float = fish.fight.time
+		for i in range(260): fish._physics_process(1.0/60)
+		verify(fish.fight.time == before and not fish.tension_meter.visible, "combat en pause dans le sac")
+		ui.close_bag()
 		for i in range(260): fish._physics_process(1.0/60)
 		verify(fish.cast.phase == fish.Cast.Phase.ESCAPED and ledger.count(BAG,&"gardon") == 0,"echec sans gain")
+		verify(not fish.catch_card.visible and not fish.tension_meter.visible, "echec sans celebration")
 		fish.interact()
 		fish.cast.advance(3.0,true)
 		fish.interact()
@@ -74,14 +83,17 @@ func run() -> void:
 			if fish.cast.phase != fish.Cast.Phase.FIGHT: break
 			if fish.fight.tension > .57: held = false
 			elif fish.fight.tension < .43: held = true
-			if held: Input.action_press(&"lanterne_interact")
-			else: Input.action_release(&"lanterne_interact")
-			fish._physics_process(1.0/60)
-		Input.action_release(&"lanterne_interact")
+			fish._advance_fight(1.0/60, held)
 		verify(fish.cast.phase == fish.Cast.Phase.CAUGHT and ledger.count(BAG,&"gardon") == 1,"defi reussi, un gardon")
 		fish._physics_process(.1)
 		verify(ledger.count(BAG,&"gardon") == 1,"aucun doublon")
-		var ui := game.get_node("InventoryUI")
+		verify(fish.catch_card.visible and fish.catch_card.get("_fish_name") == "Gardon" and fish.catch_card.get("_in_bag"), "nom et mode range apres prise")
+		verify(fish.catch_card.mouse_filter == Control.MOUSE_FILTER_IGNORE and not player.controls_suspended, "carte non bloquante")
+		if OS.has_environment("LANTERNE_PECHE_CAPTURE"):
+			await create_timer(.76).timeout
+			await shot("Revelation_Gardon.png")
+		fish.interact()
+		verify(not fish.catch_card.visible and fish.cast.phase == fish.Cast.Phase.WAITING, "relance sans attendre la carte")
 		ui.panel.show()
 		ui.chest_group.show()
 		ui.move_from(BAG,0,CHEST,4)

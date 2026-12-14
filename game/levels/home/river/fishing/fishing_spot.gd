@@ -7,7 +7,11 @@ const REACH := 0.94
 const Fight := preload("res://levels/home/river/fishing/line_tension.gd")
 var cast := Cast.new()
 var fight := Fight.new()
-var tension_meter: Label
+const TensionHud := preload("res://levels/home/river/fishing/tension_hud.gd")
+const CatchReveal := preload("res://levels/home/river/fishing/catch_reveal.gd")
+const FISH_NAME := "Gardon"
+var tension_meter: Control
+var catch_card: Control
 var fight_number := 0
 
 func has_rod() -> bool:
@@ -66,13 +70,10 @@ func _ready() -> void:
 	label.offset_left = -310
 	label.offset_right = 310
 	label.hide()
-	tension_meter = transit.make_label(screen, "", false)
-	tension_meter.offset_top = label.offset_top - 65
-	tension_meter.offset_bottom = label.offset_bottom - 65
-	tension_meter.offset_left = -290
-	tension_meter.offset_right = 290
-	tension_meter.add_theme_font_size_override("font_size", 21)
-	tension_meter.hide()
+	tension_meter = TensionHud.new()
+	screen.add_child(tension_meter)
+	catch_card = CatchReveal.new()
+	layer.add_child(catch_card)
 	forage.empty_interact_requested.connect(interact)
 	cast.catch_awarded.connect(_catch)
 	hide()
@@ -131,6 +132,7 @@ func interact() -> void:
 			return
 		full_notice = 0.0
 		rod_selected = true
+		catch_card.dismiss()
 	cancelled_by_player = cast.phase == Cast.Phase.WAITING
 	cast.interact(true, rng.randf_range(1.75, 2.85))
 	if cast.phase == Cast.Phase.FIGHT:
@@ -139,6 +141,7 @@ func interact() -> void:
 
 func _catch(_session_catches: int) -> void:
 	pending_catch = not forage.inventory.exchange({}, CATCH)
+	catch_card.reveal(FISH_NAME, not pending_catch)
 	action_completed.emit()
 
 func choose_rod() -> bool:
@@ -158,23 +161,14 @@ func _physics_process(delta: float) -> void:
 		rod_selected = false
 	full_notice = maxf(0.0, full_notice - delta)
 	cast.advance(delta, nearby and (has_rod() or pending_catch))
-	if cast.phase == Cast.Phase.FIGHT:
-		var result := fight.advance(delta, Input.is_action_pressed(&"lanterne_interact"))
-		if result in [Fight.State.WON, Fight.State.LOST]:
-			cast.resolve_fight(result == Fight.State.WON)
-	else:
-		fight.cancel()
+	_advance_fight(delta, Input.is_action_pressed(&"lanterne_interact"))
 	var phase := cast.phase
 	var working := phase == Cast.Phase.WAITING or phase == Cast.Phase.BITE or phase == Cast.Phase.FIGHT
 	var bite := phase == Cast.Phase.BITE
 	visible = transit.on_bank
-	label.visible = nearby
 	var fighting := phase == Cast.Phase.FIGHT
-	tension_meter.visible = nearby and fighting
-	if fighting:
-		var meter := "-------[------]-------"
-		var point := clampi(roundi(fight.tension * 21), 0, 21)
-		tension_meter.text = meter.substr(0, point) + "●" + meter.substr(point + 1) + "   %d %%" % floori(100.0 * fight.progress / Fight.TARGET)
+	label.visible = nearby and not fighting and not player.controls_suspended
+	tension_meter.show_fight(nearby and fighting and not player.controls_suspended, fight, Input.is_action_pressed(&"lanterne_interact"), delta)
 	active_rod.visible = working
 	float_body.visible = working
 	line.visible = working
@@ -206,7 +200,7 @@ func _physics_process(delta: float) -> void:
 	active_rod.position = to_local(player.global_position) + Vector3(-0.25, 0.78, -0.04)
 	var direction := (water + Vector3.UP * (0.50 if bite else 0.92) - active_rod.position).normalized()
 	active_rod.quaternion = Quaternion(Vector3.UP, direction)
-	float_body.position = water + Vector3.UP * (0.071 + sin(timer * (22.0 if bite else 4.0)) * (0.047 if bite else 0.016))
+	float_body.position = water + Vector3.UP * (0.071 + sin(timer * (22.0 if bite else 4.0)) * (0.047 if bite else 0.016)) - Vector3.UP * 0.55 * (fight.surge_strength() if fighting else 0.0)
 	halo.scale = Vector3.ONE * (1.0 + sin(timer * (18.0 if bite else 3.2)) * (0.52 if bite else 0.22))
 
 	var tip := active_rod.position + direction * 1.35
@@ -214,3 +208,11 @@ func _physics_process(delta: float) -> void:
 	line.position = (tip + float_body.position) / 2.0
 	line.quaternion = Quaternion(Vector3.UP, line_vector.normalized())
 	line.scale = Vector3(1.0, line_vector.length(), 1.0)
+
+func _advance_fight(delta: float, held: bool) -> void:
+	if cast.phase == Cast.Phase.FIGHT and not player.controls_suspended:
+		var result := fight.advance(delta, held)
+		if result in [Fight.State.WON, Fight.State.LOST]:
+			cast.resolve_fight(result == Fight.State.WON)
+	elif cast.phase != Cast.Phase.FIGHT:
+		fight.cancel()
