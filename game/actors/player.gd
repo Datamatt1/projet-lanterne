@@ -34,6 +34,5 @@ func _physics_process(delta: float) -> void:
 	var step := sin(gait) * 0.32 if travelled > 0.002 else 0.0
 	left_foot.rotation.x = lerpf(left_foot.rotation.x, step, minf(delta * 14.0, 1.0))
 	right_foot.rotation.x = -left_foot.rotation.x
-	silhouette.position.y = lerpf(silhouette.position.y, absf(step) * 0.074, minf(delta * 14.0, 1.0))
 	if not controls_suspended and Input.is_action_just_pressed(&"lanterne_interact"):
 		interact_requested.emit(self)
