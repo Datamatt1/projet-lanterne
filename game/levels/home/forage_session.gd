@@ -10,8 +10,13 @@ const REACH := 1.10
 @export var prompt_label: Label
 @export var feedback_label: Label
 
-var wood := 0
-var stone := 0
+const Ledger := preload("res://levels/home/inventory/inventory_ledger.gd")
+var inventory := Ledger.new()
+var interaction_override: Callable
+var wood: int:
+	get: return inventory.count(Ledger.Storage.BAG, &"wood")
+var stone: int:
+	get: return inventory.count(Ledger.Storage.BAG, &"stone")
 var _taken: Dictionary[StringName, bool] = {}
 var _spots: Array[LanterneForageSpot] = []
 var _feedback_time := 0.0
@@ -27,6 +32,7 @@ func _ready() -> void:
 			continue
 		ids[spot.pickup_id] = true
 		_spots.append(spot)
+	inventory.changed.connect(_update_stock)
 	player.interact_requested.connect(_collect)
 	_update_stock()
 	feedback_label.hide()
@@ -58,26 +64,39 @@ func was_collected(pickup_id: StringName) -> bool:
 	return _taken.has(pickup_id)
 
 func _collect(actor: LanternePlayer) -> void:
-	if actor != player:
+	if actor != player or player.controls_suspended:
 		return
 	var spot := target_at(actor.global_position)
 	if spot == null:
+		if interaction_override.is_valid() and interaction_override.call():
+			return
 		empty_interact_requested.emit()
 		return
+	var item := &"wood" if spot.material_kind == LanterneForageSpot.MaterialKind.WOOD else &"stone"
+	if not inventory.exchange({}, {item: 1}):
+		_feedback("Sac plein · La ressource reste ici.")
+		return
 	_taken[spot.pickup_id] = true
-	if spot.material_kind == LanterneForageSpot.MaterialKind.WOOD:
-		wood += 1
-	else:
-		stone += 1
 	spot.hide()
-	_update_stock()
-	feedback_label.text = "+1 %s" % spot.material_label().to_lower()
+	_feedback("+1 %s" % spot.material_label().to_lower())
+
+func _feedback(message: String) -> void:
+	feedback_label.text = message
 	feedback_label.show()
 	_feedback_time = 1.35
 
 func set_stock(remaining: Vector2i) -> void:
-	wood = remaining.x
-	stone = remaining.y
+	# Compatibility for the older acceptance scripts; in-game actions use transactions.
+	var cost := {}
+	var gain := {}
+	var changes := {&"wood": remaining.x - wood, &"stone": remaining.y - stone}
+	for item: StringName in changes:
+		var difference := int(changes[item])
+		if difference < 0:
+			cost[item] = -difference
+		elif difference > 0:
+			gain[item] = difference
+	inventory.exchange(cost, gain)
 	_feedback_time = 0.0
 	feedback_label.hide()
 	_update_stock()

@@ -10,6 +10,7 @@ var prompt: Label
 var cue_time := 0.0
 var cue := ""
 var credited: Dictionary[StringName, bool] = {}
+var pending: Dictionary[StringName, int] = {}
 var swing: Tween
 
 func _ready() -> void:
@@ -66,17 +67,24 @@ func target():
 func _physics_process(delta: float) -> void:
 	cue_time = maxf(0.0, cue_time - delta)
 	var tree = target()
+	var drop := _pending_near()
 	var busy: bool = craft.panel.visible or craft._is_near() or forage.target_at(player.global_position) != null
-	prompt.visible = not busy and (tree != null or cue_time > 0.0)
+	prompt.visible = not busy and (tree != null or drop != &"" or cue_time > 0.0)
 	if busy:
 		return
 	if cue_time > 0.0:
 		prompt.text = cue
+	elif drop != &"":
+		prompt.text = "F · Ramasser le bois au pied de la souche"
 	elif tree != null:
 		prompt.text = "F · Couper %d/%d" % [tree.hits, TreeProp.CUTS] if craft.recipe.equipped else "Équipe la hache à l’établi"
 
 func _handle_interaction() -> void:
-	if craft.panel.visible or craft._is_near():
+	if craft.panel.visible or craft._is_near() or player.controls_suspended:
+		return
+	var drop := _pending_near()
+	if drop != &"":
+		_credit_drop(drop, pending[drop])
 		return
 	var tree = target()
 	if tree == null:
@@ -91,10 +99,21 @@ func _handle_interaction() -> void:
 func _credit_drop(id: StringName, count: int) -> void:
 	if credited.has(id):
 		return
+	if not forage.inventory.exchange({}, {&"wood": count}):
+		pending[id] = count
+		cue = "Sac plein · Le bois reste à la souche"
+		cue_time = 1.55
+		return
+	pending.erase(id)
 	credited[id] = true
-	forage.set_stock(Vector2i(forage.wood + count, forage.stone))
 	cue = "+%d bois · Arbre abattu" % count
 	cue_time = 1.55
+
+func _pending_near() -> StringName:
+	for tree in trees:
+		if pending.has(tree.tree_id) and player.global_position.distance_squared_to(tree.global_position) <= TreeProp.REACH * TreeProp.REACH:
+			return tree.tree_id
+	return &""
 
 func _animate_swing() -> void:
 	if swing != null and swing.is_running():

@@ -14,6 +14,10 @@ var borrowed_rod: Node3D
 var active_rod: Node3D
 var line: MeshInstance3D
 var cancelled_by_player := false
+var pending_catch := false
+var rod_selected := false
+var full_notice := 0.0
+const CATCH := {&"gardon": 1}
 var water: Vector3
 var timer := 0.0
 var rng := RandomNumberGenerator.new()
@@ -55,6 +59,7 @@ func _ready() -> void:
 	label.offset_right = 158
 	label.hide()
 	forage.empty_interact_requested.connect(interact)
+	cast.catch_awarded.connect(_catch)
 	hide()
 
 func material(color: Color, glow: bool = false) -> StandardMaterial3D:
@@ -93,13 +98,42 @@ func in_range() -> bool:
 	return transit.on_bank and not transit.can_cross() and Vector2(relative.x, relative.z).length_squared() <= REACH * REACH and absf(relative.y) < 0.65
 
 func interact() -> void:
-	if not in_range():
+	if not in_range() or player.controls_suspended:
 		return
+	if pending_catch:
+		if forage.inventory.exchange({}, CATCH):
+			pending_catch = false
+			full_notice = 0.0
+		else:
+			full_notice = 1.5
+		return
+	if cast.phase != Cast.Phase.WAITING and cast.phase != Cast.Phase.BITE:
+		if not forage.inventory.can_exchange({}, CATCH):
+			full_notice = 1.5
+			return
+		full_notice = 0.0
+		rod_selected = true
 	cancelled_by_player = cast.phase == Cast.Phase.WAITING
 	cast.interact(true, rng.randf_range(1.75, 2.85))
 
+func _catch(_session_catches: int) -> void:
+	pending_catch = not forage.inventory.exchange({}, CATCH)
+
+func choose_rod() -> bool:
+	if not in_range():
+		return false
+	rod_selected = true
+	return true
+
+func stow_rod() -> void:
+	cast.cancel()
+	rod_selected = false
+
 func _physics_process(delta: float) -> void:
 	var nearby := in_range()
+	if not nearby:
+		rod_selected = false
+	full_notice = maxf(0.0, full_notice - delta)
 	cast.advance(delta, nearby)
 	var phase := cast.phase
 	var working := phase == Cast.Phase.WAITING or phase == Cast.Phase.BITE
@@ -111,7 +145,11 @@ func _physics_process(delta: float) -> void:
 	float_body.visible = working
 	line.visible = working
 	halo.visible = working
-	if nearby:
+	if nearby and pending_catch:
+		label.text = "Sac plein · Le gardon reste à récupérer" if full_notice > 0.0 else "F · Récupérer le gardon"
+	elif nearby and full_notice > 0.0:
+		label.text = "Sac plein · Fais de la place avant de lancer"
+	elif nearby:
 		match phase:
 			Cast.Phase.WAITING:
 				label.text = "À l’affût…  ·  F pour annuler"
