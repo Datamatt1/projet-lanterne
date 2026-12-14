@@ -68,7 +68,10 @@ func run() -> void:
 		verify(fish.gesture.launch < fish.Gesture.CAST_LENGTH and fish.float_body.position.y > fish.water.y + .40, "bouchon vole vers l eau")
 		verify(wind_hand.distance_to(fish.hand_base_r) > .07 and absf(wind_rod.dot(fish.active_rod.quaternion)) < .98, "main et canne changent vraiment de pose")
 		await shot("02_Bouchon_en_vol.png")
-		fish.cast.advance(3.0,true)
+		for _bite_frame in 190:
+			if fish.cast.phase != fish.Cast.Phase.WAITING:
+				break
+			fish._physics_process(1.0/60)
 		fish.interact()
 		verify(fish.cast.phase == fish.Cast.Phase.FIGHT and ledger.count(BAG,&"gardon") == 0,"ferrer ne donne pas de poisson")
 		fish._physics_process(1.0/60)
@@ -85,7 +88,10 @@ func run() -> void:
 		verify(not fish.catch_card.visible and not fish.tension_meter.visible, "echec sans celebration")
 		verify(fish.victory_play_count == 0, "aucun jingle apres echec")
 		fish.interact()
-		fish.cast.advance(3.0,true)
+		for _bite_frame in 190:
+			if fish.cast.phase != fish.Cast.Phase.WAITING:
+				break
+			fish._physics_process(1.0/60)
 		fish.interact()
 		var held := true
 		for i in range(950):
