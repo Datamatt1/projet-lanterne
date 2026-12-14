@@ -21,6 +21,10 @@ var buildings := 0
 var batches := 0
 var source_surfaces := 0
 var route_index := 0
+const Landmarks := preload("res://levels/village/village_landmarks.gd")
+const Sol := preload("res://levels/village/village_sol.gd")
+var roads := Sol.new()
+var ground_pieces: Array[MeshInstance3D] = []
 
 func _ready() -> void:
 	rng.seed = 71149
@@ -55,6 +59,10 @@ func _build() -> void:
 	_south()
 	_gardens_extra()
 	_parcel_edges()
+	_landscape_depth()
+	var pigment := roads.paint()
+	for tile in ground_pieces:
+		tile.material_override=pigment
 	_bake()
 
 	markers = Node3D.new()
@@ -143,11 +151,10 @@ func ward(position_on_map: Vector3) -> String:
 
 func _ground() -> void:
 	box(Vector3(3,-.92,0), Vector3(61,1.45,42), "#283748")
-	var meadow := paper(Color("#3b5449"),Color("#647557"))
 	var river := ShaderMaterial.new()
 	river.shader = preload("res://levels/village/village_quartiers_eau.gdshader")
-	box(Vector3(-6.5,-.17,0),Vector3(42,.34,42),"#536b5f",true).material_override=meadow
-	box(Vector3(26,-.17,0),Vector3(15,.34,42),"#62765b",true).material_override=meadow
+	ground_pieces.append(box(Vector3(-6.5,-.17,0),Vector3(42,.34,42),"#536b5f",true))
+	ground_pieces.append(box(Vector3(26,-.17,0),Vector3(15,.34,42),"#62765b",true))
 	for i in 12:
 		var rz := i * 3.5 - 19.25
 		box(Vector3(16.50,-.143,rz),Vector3(4.0,.025,3.55),"#416e79").material_override=river
@@ -179,41 +186,27 @@ func _ground() -> void:
 		_path(route[0],route[1],route[2])
 
 func _path(a: Vector3,b: Vector3,w: float) -> void:
-	# La même tranche de papier et les mêmes pigments que le sentier de la parcelle.
 	route_index += 1
-	var tier:=route_index*.0017
 	var length:=a.distance_to(b)
-	var direction: Vector3=(b-a).normalized()
-	var side:=Vector3(-direction.z,0,direction.x)
-	var count:=maxi(17,ceili(length/.16))
-	var edges:=PackedVector3Array()
-	for i in range(count+1):
+	var delta: Vector3=(b-a).normalized()
+	var side:=Vector3(-delta.z,0,delta.x)
+	var count:=maxi(3,ceili(length/1.35))
+	var last:=a
+	for i in range(1,count+1):
 		var t:=float(i)/count
-		var point:=a.lerp(b,t)+side*sin(t*TAU+route_index)*sin(t*PI)*.44
-		point.y=.011+tier
-		var width: float=w*.49*(1.0+.075*sin(i*.36)+.047*cos(i*1.71))
-		edges.append(point+side*width)
-		edges.append(point-side*width)
-	var ribbon:=SurfaceTool.new()
-	ribbon.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in count:
-		var j:=i*2
-		for k: int in [j,j+1,j+2,j+1,j+3,j+2]:
-			ribbon.set_normal(Vector3.UP)
-			ribbon.set_uv(Vector2(float(k%2),floorf(float(k)/2.0)/count))
-			ribbon.add_vertex(edges[k])
-	var path := MeshInstance3D.new()
-	path.mesh=ribbon.commit()
-	path.material_override=paper(Color("#8e7764"),Color("#b6a384"),true)
-	add_child(path)
+		var point:=a.lerp(b,t)+side*sin(t*TAU+route_index)*sin(t*PI)*.64
+		var width: float=w*(.94+.10*sin(i*.88+route_index))
+		roads.segment(Vector2(last.x,last.z),Vector2(point.x,point.z),width)
+		last=point
 	var scatter:=RandomNumberGenerator.new()
 	scatter.seed=791+route_index*112
-	for i in roundi(length*2.7):
+	for i in roundi(length*2.1):
 		var t:=scatter.randf_range(.046,.954)
-		var center:=a.lerp(b,t)+side*sin(t*TAU+route_index)*sin(t*PI)*.44
-		var r:=scatter.randf_range(.037,.117)
-		var q:=center+side*scatter.randf_range(-w*.45,w*.45)
-		q.y=.028+tier
+		var center:=a.lerp(b,t)+side*sin(t*TAU+route_index)*sin(t*PI)*.64
+		var r:=scatter.randf_range(.035,.096)
+		var on_edge:=scatter.randf_range(w*.28,w*.45)*(1.0 if i%2==0 else -1.0)
+		var q:=center+side*on_edge
+		q.y=.012
 		var stone:=cylinder(q,r,r*.44,6,["#98816f","#c4ac92","#aca198"][i%3])
 		stone.rotation.y=scatter.randf_range(0,TAU)
 
@@ -241,26 +234,19 @@ func _reeds(x: float) -> void:
 			cylinder(p+Vector3.UP*.21,.054,.14,6,"#815942")
 
 func _market() -> void:
-	# Place en terre claire, dalles irrégulières autour du puits, pas un quadrillage uniforme.
-	var spread := SurfaceTool.new()
-	spread.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var center := Vector3(-.25,.052,1.7)
-	for i in 64:
-		var low := i*TAU/64.0
-		var high := (i+1)*TAU/64.0
-		var px := center+Vector3(cos(low)*8.4,0,sin(low)*4.4)*(1.0+.038*cos(low*7)+.018*sin(low*17))
-		var py := center+Vector3(cos(high)*8.4,0,sin(high)*4.4)*(1.0+.038*cos(high*7)+.018*sin(high*17))
-		for point in [center,px,py]:
-			spread.set_normal(Vector3.UP)
-			spread.add_vertex(point)
-	var clay := MeshInstance3D.new()
-	clay.mesh=spread.commit()
-	clay.material_override=paper(Color("#907767"),Color("#bea78d"))
-	add_child(clay)
+	# La place partage exactement la même peinture que les rues et les embranchements.
+	roads.clearing(Vector2(-.25,1.7),Vector2(8.15,4.35))
+	roads.clearing(Vector2(-2.2,-11.4),Vector2(6.65,2.60))
+	roads.segment(Vector2(-7.12,-10.98),Vector2(-6.60,-8.13),1.65)
+	roads.segment(Vector2(-2.13,-10.50),Vector2(-1.23,-8.19),2.02)
+	roads.clearing(Vector2(-16.1,4.2),Vector2(3.2,2.15))
+	roads.segment(Vector2(24.1,-8.02),Vector2(25.0,-10.51),1.83)
+	roads.segment(Vector2(22.0,-1.7),Vector2(27.1,-1.15),1.2)
+	roads.segment(Vector2(10.0,10.0),Vector2(8.55,14.2),1.43)
 	for i in 145:
 		var angle := rng.randf_range(0,TAU)
 		var distance := sqrt(rng.randf())*.95
-		var q:=Vector3(cos(angle)*distance*7.75-.25,.052,sin(angle)*distance*3.98+1.7)
+		var q:=Vector3(cos(angle)*distance*7.75-.25,.016,sin(angle)*distance*3.98+1.7)
 		var is_paving:=Vector2(q.x+2,q.z-2.6).length()<2.12 and i%2==0
 		var r:=rng.randf_range(.18,.30) if is_paving else rng.randf_range(.038,.107)
 		var stone:=cylinder(q,r,.046 if is_paving else .024,7,["#a48777","#b79d83","#96908b","#bea890"][i%4])
@@ -272,9 +258,7 @@ func _market() -> void:
 	_stall(Vector3(-3.9,0,-.7),"#a45d49","#e9bc83",false)
 	_stall(Vector3(1.8,0,-.9),"#557b71","#d5cb8e",true)
 	_stall(Vector3(5.55,0,3.4),"#727397","#e2ad93",true)
-	cylinder(Vector3(-2,.33,2.6),.84,.63,14,"#7c7e83")
-	cylinder(Vector3(-2,.68,2.6),.90,.12,14,"#af9f8c")
-	cylinder(Vector3(-2,.75,2.6),.61,.026,16,"#557a82")
+	Landmarks.fountain(self,Vector3(-2,0,2.6),.80)
 	barrier(Vector3(-2,.38,2.6),Vector3(1.58,.65,1.58))
 	_boxpost(Vector3(4,0,1.58))
 	for p in [Vector3(-7.2,0,4.7),Vector3(7.15,0,5.1),Vector3(-5.55,0,-2.8),Vector3(6,0,-2.8)]:
@@ -315,11 +299,8 @@ func _civic() -> void:
 	_facade(Vector3(-1,0,-16.3),"#b8aa96","#6b6379","MAIRIE",1.12,-.08)
 	_facade(Vector3(-8.1,0,-12.2),"#bb9f7d","#586979","ÉCOLE",.93,.16)
 	_facade(Vector3(12.1,0,-16.8),"#9a9f91","#585971","MAISON HAUTE",.86,-.16)
-	box(Vector3(-1,3.68,-16.65),Vector3(1.32,2.20,1.23),"#af9e87")
-	box(Vector3(-1,4.12,-15.99),Vector3(.71,.61,.038),"#544f63")
-	cylinder(Vector3(-1,4.08,-15.87),.25,.33,12,"#d1a96b")
-	var peak := cylinder(Vector3(-1,5.12,-16.65),.74,1.19,4,"#655875")
-	peak.rotate_y(PI*.25)
+	Landmarks.fountain(self,Vector3(-3.7,0,-12.1),.64,1)
+	barrier(Vector3(-3.7,.28,-12.1),Vector3(.88,.52,.88))
 	for i in 4:
 		box(Vector3(-5.5+i*1.0,.22,-10.65),Vector3(.76,.38,.27),"#8b7967")
 	for p in [Vector3(-4.8,0,-13),Vector3(4.05,0,-13),Vector3(10.3,0,-12.3)]:
@@ -471,6 +452,7 @@ func _facade(p: Vector3,walls: String,tiles: String,name_: String,s: float,angle
 	var before := get_child_count()
 	cottage(Vector3.ZERO,walls,tiles,name_)
 	_facade_details(name_,walls,tiles)
+	Landmarks.decorate_house(self,name_,walls,tiles)
 	var pieces := get_children().slice(before)
 	var house := Node3D.new()
 	add_child(house)
@@ -581,3 +563,72 @@ func _facade_details(kind: String, walls: String, tiles: String) -> void:
 		_:
 			for x in [-1.65,1.65]:
 				box(Vector3(x,.32,1.32),Vector3(.25,.65,.14),walls)
+
+func _landscape_depth() -> void:
+	# La silhouette du terrain se prolonge au-delà des limites jouables.
+	# Les colliders du sol, du canal et des rues restent strictement inchangés.
+	_rim_landscape()
+	for at in [Vector3(-24.4,0,-13.1),Vector3(-20.9,0,-17.2),Vector3(-14.8,0,-17.5),Vector3(-5.4,0,-18.9),Vector3(10.2,0,-18.8),Vector3(31.3,0,-16.3),Vector3(32.4,0,13.4),Vector3(-7.3,0,17.1)]:
+		_hedge(at)
+	var r:=RandomNumberGenerator.new()
+	r.seed=157191
+	for y in range(25):
+		var z:=r.randf_range(-20.4,20.4)
+		if absf(z+8.0)<1.50 or absf(z-10.0)<1.50:
+			continue
+		var x:=14.53 if y%2==0 else 18.51
+		var outside:= -1.0 if y%2==0 else 1.0
+		var clay := cylinder(Vector3(x+.08*outside,-.034,z),r.randf_range(.13,.31),.12,7,["#5e716b","#839087","#717d76"][y%3])
+		clay.scale.z=r.randf_range(.77,1.31)
+		clay.rotation.y=r.randf_range(0,TAU)
+		if y%3==0:
+			var pad := cylinder(Vector3(x-.34*outside,-.115,z+.15),.17,.029,9,"#527c66")
+			pad.rotation.y=r.randf_range(0,TAU)
+			if y%6==0:
+				_flower(Vector3(x-.34*outside,-.21,z+.15),y)
+	for i in 8:
+		var p := Vector3(30.9+cos(i*2.39)*.58,.0,2.8+i*.70)
+		_hedge(p)
+
+func _rim_landscape() -> void:
+	var land:=SurfaceTool.new()
+	land.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# Quatre bandes d'une grille continue : ni bosses superposées, ni volumes en conflit.
+	for band in [
+		[Vector2(-35.5,-29),Vector2(41.5,-21)],
+		[Vector2(-35.5,21),Vector2(41.5,27)],
+		[Vector2(-35.5,-21),Vector2(-27.5,21)],
+		[Vector2(33.5,-21),Vector2(41.5,21)]
+	]:
+		var lo: Vector2=band[0]
+		var hi: Vector2=band[1]
+		for row in roundi(hi.y-lo.y):
+			for column in roundi(hi.x-lo.x):
+				var corner:=lo+Vector2(column,row)
+				for offset in [Vector2.ZERO,Vector2.RIGHT,Vector2.DOWN,Vector2.RIGHT,Vector2.ONE,Vector2.DOWN]:
+					var at: Vector2=corner+offset
+					var land_border:=maxf(maxf(-27.5-at.x,at.x-33.5),absf(at.y)-21.0)
+					var rise:=smoothstep(.15,3.8,land_border)
+					var ridge:=sin(at.x*.41+at.y*.33)*.51+sin(at.y*.83-at.x*.21)*.28
+					var fall:=smoothstep(5.5,8.0,land_border)
+					land.add_vertex(Vector3(at.x,-.039+rise*(.72+ridge)-fall*.95,at.y))
+	land.generate_normals()
+	var terrain:=MeshInstance3D.new()
+	terrain.mesh=land.commit()
+	terrain.material_override=paper(Color("#3a5452"),Color("#627557"))
+	add_child(terrain)
+
+func _hedge(at: Vector3) -> void:
+	var shrub:=PaperLeaf.new()
+	var ink: Array[Color]=[Color("#385e52"),Color("#567462"),Color("#738669"),Color("#a29e73")]
+	for i in 51:
+		var a:=i*2.39996
+		var radius:=sqrt(float(i+1)/51.0)*.62
+		var spoke:=Vector3(cos(a),0,sin(a))
+		var core:=at+spoke*radius+Vector3.UP*(.40-.26*radius+.071*sin(i*1.25))
+		var end:=core+spoke*.23+Vector3.UP*(.10+.08*cos(i))
+		shrub.leaf(core,end,.065,ink[i%4],float(i)*.67)
+	var brush:=MeshInstance3D.new()
+	brush.mesh=shrub.mesh()
+	if paper_leaves: brush.material_override=paper_leaves
+	add_child(brush)

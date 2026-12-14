@@ -110,7 +110,7 @@ if (Test-Path -LiteralPath (Join-Path $project $river) -PathType Leaf) {
 
 $village = 'levels/village/check_village_quartiers.gd'
 if (Test-Path -LiteralPath (Join-Path $project $village) -PathType Leaf) {
-    Invoke-Godot -Name 'village-quatre-quartiers' -Arguments @('--fixed-fps','60','--quit-after','14000','--script',('res://'+$village)) -Marker '^LANTERNE_VILLAGE_QUARTIERS 14/14$' -Minimum 1
+    Invoke-Godot -Name 'village-quatre-quartiers' -Arguments @('--fixed-fps','60','--quit-after','14000','--script',('res://'+$village)) -Marker '^LANTERNE_VILLAGE_QUARTIERS 17/17$' -Minimum 1
     Invoke-Godot -Name 'village-aller-retour' -Arguments @('--fixed-fps','60','--quit-after','14000','--script','res://levels/village/check_village_transit.gd') -Marker '^LANTERNE_VILLAGE_TRANSIT 19/19$' -Minimum 1
 }
 
