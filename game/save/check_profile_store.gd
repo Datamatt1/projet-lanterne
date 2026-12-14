@@ -39,10 +39,10 @@ func _initialize() -> void:
 	future.load_profile()
 	check(future.save_profile(before).ok and future.save_profile(after).ok, "cas version future avec secours préparé")
 	var newer := after.duplicate(true)
-	newer.version = 4
+	newer.version = 5
 	write(future.directory.path_join(Store.MAIN), JSON.stringify(newer))
 	check(future.load_profile().reason == "unsupported_version", "ne reprend pas silencieusement une version plus ancienne")
-	check(not future.save_profile(after).ok and JSON.parse_string(FileAccess.get_file_as_string(future.directory.path_join(Store.MAIN))).version == 4, "le fichier d’une autre version reste intact")
+	check(not future.save_profile(after).ok and JSON.parse_string(FileAccess.get_file_as_string(future.directory.path_join(Store.MAIN))).version == newer.version, "le fichier d’une autre version reste intact")
 	print("LANTERNE_STOCKAGE_PROFIL %d/%d" % [passed, passed+failed])
 	quit(1 if failed else 0)
 

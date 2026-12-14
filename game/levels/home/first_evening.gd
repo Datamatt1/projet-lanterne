@@ -78,6 +78,12 @@ func _ready() -> void:
 	add_child(decor)
 	craft.decoration = decor
 
+	var shelter = preload("res://levels/home/appentis/appentis_session.gd").new()
+	shelter.name = "ExpansionSession"
+	shelter.home = self
+	add_child(shelter)
+	craft.expansion = shelter
+
 	# Godot acceptance scripts use a separate SceneTree. No real profile is loaded in those tests.
 	if get_tree().get_script() == null and "--lanterne-no-profile" not in OS.get_cmdline_user_args():
 		enable_profile(preload("res://save/home_profile.gd").DEFAULT_DIR)
@@ -86,7 +92,7 @@ func enable_profile(path: String) -> Node:
 	var persistence = preload("res://save/home_profile.gd").new()
 	persistence.name = "HomeProfile"
 	add_child(persistence)
-	var resumed: bool = persistence.begin(path, $Forage, $WoodcutSession, $FishingSpot, $CraftWorkbench, $InventoryUI, $Decoration)
+	var resumed: bool = persistence.begin(path, $Forage, $WoodcutSession, $FishingSpot, $CraftWorkbench, $InventoryUI, $Decoration, $ExpansionSession)
 	if resumed:
 		player.global_position = $CottageTransit.return_point
 		player.reset_physics_interpolation()

@@ -8,16 +8,18 @@ var forage: LanterneForageSession
 var woodcut: Node3D
 var fishing: Node3D
 var decoration: Node3D
+var expansion: Node3D
 var awaiting_decoration := false
 var status_label: Label
 var last_snapshot := ""
 var last_status := ""
 
-func begin(path: String, collection: LanterneForageSession, trees: Node3D, fishing_spot: Node3D, craft: Node, inventory: CanvasLayer, furniture: Node3D) -> bool:
+func begin(path: String, collection: LanterneForageSession, trees: Node3D, fishing_spot: Node3D, craft: Node, inventory: CanvasLayer, furniture: Node3D, shelter: Node3D) -> bool:
 	forage = collection
 	woodcut = trees
 	fishing = fishing_spot
 	decoration = furniture
+	expansion = shelter
 	decoration.restore_finished.connect(_finish_decoration_restore)
 	store = Store.new(path, forage.pickup_ids(), woodcut.allowed_tree_ids())
 	var result: Dictionary = store.load_profile()
@@ -29,7 +31,9 @@ func begin(path: String, collection: LanterneForageSession, trees: Node3D, fishi
 		woodcut.restore_felled(profile.felled, profile.pending_wood)
 		fishing.pending_catch = profile.pending_fish
 		forage.inventory.restore_validated_profile(profile.bag, profile.chest, StringName(profile.equipped))
-		if profile.version == 3 and profile.lantern != null:
+		if profile.version == 4:
+			expansion.restore_built()
+		if profile.version >= 3 and profile.lantern != null:
 			awaiting_decoration = true
 			decoration.queue_restore(profile.lantern)
 		if last_status == "backup":
@@ -41,7 +45,8 @@ func begin(path: String, collection: LanterneForageSession, trees: Node3D, fishi
 		var prefix := "Copie de secours chargée. " if last_status == "backup" else ""
 		_show_notice(prefix + "Sauvegarde occupée ou interrompue. Ferme l’autre fenêtre ; si l’avertissement persiste, consulte le guide de récupération.")
 	last_snapshot = JSON.stringify(snapshot())
-	for source in [forage, woodcut, fishing, craft, inventory, decoration]:
+	expansion.blocked = store.writes_locked
+	for source in [forage, woodcut, fishing, craft, inventory, decoration, expansion]:
 		source.connect("action_completed", _commit)
 	return restored
 
@@ -49,6 +54,7 @@ func _finish_decoration_restore(accepted: bool) -> void:
 	awaiting_decoration = false
 	if not accepted:
 		store.writes_locked = true
+		expansion.blocked = true
 		_show_notice("L’emplacement de la lanterne n’est plus disponible. Sauvegarde automatique désactivée ; tes fichiers sont conservés.")
 
 func snapshot() -> Dictionary:
@@ -62,8 +68,10 @@ func snapshot() -> Dictionary:
 		"pending_wood": woodcut.pending_wood(),
 		"pending_fish": fishing.pending_catch,
 	}
-	if value.version == 3:
+	if value.version >= 3:
 		value.lantern = decoration.save_position()
+	if value.version == 4:
+		value.appentis = true
 	return value
 
 func _commit() -> void:
@@ -111,6 +119,8 @@ func _show_notice(message: String) -> void:
 	status_label.get_parent().show()
 
 func _format_version() -> int:
+	if expansion.built:
+		return 4
 	if decoration.save_position() != null:
 		return 3
 	for storage: int in [Ledger.Storage.BAG, Ledger.Storage.CHEST]:
