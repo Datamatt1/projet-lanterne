@@ -1,6 +1,8 @@
 extends Node3D
 ## Separate playable scene; deterministic paper-cut bank, no inventory of its own.
 const WIDTH := 2.2
+const WATER_Y := -0.09
+const WATER_EDGE := WIDTH + 0.05
 const SHORE := 0.82
 const Z_MIN := -10.0
 const Z_MAX := 10.0
@@ -135,6 +137,10 @@ func matte_u8(color: Color) -> StandardMaterial3D:
 func spine(z: float) -> float:
 	return 0.48 * sin(z * 0.55) - 0.42 * cos(z * 0.26 + 0.5)
 
+## Stable local position on the same curved strip used to draw the water.
+func water_point(z: float, across: float) -> Vector3:
+	return bank_point(-WATER_EDGE, WATER_EDGE, WATER_Y, WATER_Y, true, true, clampf(across, 0.0, 1.0), z)
+
 func matte(hex: String, emitted: float = 0.0) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.albedo_color = Color(hex)
@@ -151,7 +157,7 @@ func surfaces(land: Material, fringe: Material, sand: Material, damp: Material, 
 	sheet(WIDTH + SHORE, 34.0, 0.0, 0.0, fringe, true, false)
 	sheet(-WIDTH - SHORE, -WIDTH + 0.13, 0.0, -0.14, sand, true, true)
 	sheet(WIDTH - 0.13, WIDTH + SHORE, -0.14, 0.0, damp, true, true)
-	sheet(-WIDTH - 0.05, WIDTH + 0.05, -0.09, -0.09, water, true, true)
+	sheet(-WATER_EDGE, WATER_EDGE, WATER_Y, WATER_Y, water, true, true)
 	collider(Vector3(0, -0.17, 0), Vector3(24.4, 0.34, 20.3))
 	collider(Vector3(-11.8, 0.7, 0), Vector3(0.28, 1.4, 20))
 	collider(Vector3(11.8, 0.7, 0), Vector3(0.28, 1.4, 20))

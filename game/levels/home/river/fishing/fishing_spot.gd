@@ -21,7 +21,9 @@ var rng := RandomNumberGenerator.new()
 func _ready() -> void:
 	marker = transit.river.fishing_view
 	global_position = marker.global_position
-	water = Vector3(1.62, -0.084, marker.position.z - 0.41) - marker.position
+	var bank: Node3D = transit.river
+	var landing: Vector3 = bank.water_point(marker.position.z - 0.41, 0.74)
+	water = to_local(bank.to_global(landing))
 	borrowed_rod = rod(Vector3(-0.15, 0.13, 0.47), Vector3(-0.56, 1.28, 0.54))
 	active_rod = rod(Vector3.ZERO, Vector3.ZERO + Vector3.UP)
 	line = piece(self, 0.008, 1.0, Vector3.ZERO, Color("#c7c9bb"))

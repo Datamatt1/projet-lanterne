@@ -65,6 +65,11 @@ func run() -> void:
 			verify(player.is_on_floor(), "traversée portée par le pont")
 			verify(await walk(o + Vector3(4.95, 0, 1.62)), "sortie de pont accessible")
 			verify(await walk(transit.river.fishing_view.global_position), "pointe des Roseaux accessible à pied")
+			var bank: Node3D = transit.river
+			var landing := bank.to_local(fish.to_global(fish.water))
+			var left_edge: Vector3 = bank.water_point(landing.z, 0.0)
+			var right_edge: Vector3 = bank.water_point(landing.z, 1.0)
+			verify(landing.x - left_edge.x > 0.65 and right_edge.x - landing.x > 0.65 and is_equal_approx(landing.y, bank.WATER_Y), "bouchon et ondulation entièrement sur l’eau, loin des rives")
 			verify(fish.label.visible and fish.label.text.contains("canne") and not transit.prompt.visible, "invite de pêche distincte du retour")
 			await tap()
 			verify(fish.cast.phase == phase.WAITING and fish.float_body.visible, "F lance et rend le bouchon visible")
@@ -73,6 +78,8 @@ func run() -> void:
 					break
 				await frames(1)
 			verify(fish.cast.phase == phase.BITE and fish.label.text.contains("mord"), "touche perceptible à l’écran")
+			verify(fish.float_body.visible and fish.halo.visible and fish.line.visible and absf(fish.halo.global_position.x - fish.float_body.global_position.x) < 0.002, "bouchon, ligne et onde visibles pendant la touche")
+			await shot("00-touche-au-milieu-de-leau.png")
 			await tap()
 			verify(fish.cast.phase == phase.CAUGHT and fish.cast.fish_count == 1, "une prise créditée exactement une fois")
 			await shot("01-premier-gardon.png")
