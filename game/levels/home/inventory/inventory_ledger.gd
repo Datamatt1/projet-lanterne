@@ -2,8 +2,9 @@ extends RefCounted
 ## Session-only inventory. Gameplay adapters and UI must call these transactions.
 signal changed
 enum Storage { BAG, CHEST }
-const LIMITS := {&"wood": 20, &"stone": 20, &"gardon": 20, &"axe": 1, &"rod": 1, &"fibre": 20}
-const UNIQUE := [&"axe", &"rod"]
+const LIMITS := {&"wood": 20, &"stone": 20, &"gardon": 20, &"axe": 1, &"rod": 1, &"fibre": 20, &"lantern": 1}
+const TOOLS := [&"axe", &"rod"]
+const UNIQUE := [&"axe", &"rod", &"lantern"]
 var _bag: Array = []
 var _chest: Array = []
 var _selected: StringName = &""
@@ -35,7 +36,7 @@ func selected_tool() -> StringName:
 	return _selected
 
 func select_tool(item: StringName) -> bool:
-	if item != &"" and (not UNIQUE.has(item) or count(Storage.BAG, item) == 0):
+	if item != &"" and (not TOOLS.has(item) or count(Storage.BAG, item) == 0):
 		return false
 	if _selected != item:
 		_selected = item

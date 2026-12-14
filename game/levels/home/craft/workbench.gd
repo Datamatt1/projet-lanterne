@@ -10,6 +10,8 @@ const AXE_GAIN := {&"axe": 1}
 const ROD_COST := {&"wood": 1, &"fibre": 1}
 const ROD_GAIN := {&"rod": 1}
 var rod_button: Button
+var lantern_button: Button
+var decoration: Node
 var recipe := Recipe.new()
 var player: LanternePlayer
 var forage: LanterneForageSession
@@ -39,7 +41,7 @@ func _is_near() -> bool:
 	return player.global_position.distance_squared_to(bench.global_position) <= REACH * REACH
 
 func _physics_process(_delta: float) -> void:
-	prompt.visible = not panel.visible and _is_near() and forage.target_at(player.global_position) == null
+	prompt.visible = not player.controls_suspended and not panel.visible and _is_near() and forage.target_at(player.global_position) == null
 
 func _unhandled_input(event: InputEvent) -> void:
 	if panel.visible and event.is_action_pressed(&"ui_cancel"):
@@ -70,6 +72,11 @@ func _craft_rod() -> void:
 		_refresh()
 		action_completed.emit()
 
+func _craft_lantern() -> void:
+	if panel.visible and decoration != null and decoration.craft_lantern():
+		_refresh()
+		guidance.text = "Lanterne dans le sac. Ferme l’établi, puis appuie sur G pour la poser."
+
 func _equip() -> void:
 	if not panel.visible:
 		return
@@ -90,6 +97,7 @@ func _sync_tools() -> void:
 
 func _refresh() -> void:
 	stock.text = "En réserve    Bois %d / %d     Pierre %d / %d" % [forage.wood, Recipe.WOOD_COST, forage.stone, Recipe.STONE_COST]
+	lantern_button.disabled = decoration == null or not decoration.can_craft()
 	rod_button.disabled = not forage.inventory.can_exchange(ROD_COST, ROD_GAIN)
 	craft_button.disabled = not forage.inventory.can_exchange(AXE_COST, AXE_GAIN)
 	equip_button.disabled = forage.inventory.count(forage.Ledger.Storage.BAG, &"axe") == 0
@@ -162,6 +170,7 @@ func _build_ui() -> void:
 	_caption(rows, "Canne de roseau · 1 bois + 1 fibre", 17, Color("#e8bf83"))
 	_caption(rows, "Cherche les roseaux au bord du sentier de l’Est.", 14, Color("#c0d2df"))
 	rod_button = _button(rows, "Fabriquer la canne", _craft_rod)
+	lantern_button = _button(rows, "Fabriquer la lanterne · 1 bois + 1 pierre", _craft_lantern)
 	panel.hide()
 
 func _caption(row: VBoxContainer, title: String, size: int, tint: Color) -> Label:

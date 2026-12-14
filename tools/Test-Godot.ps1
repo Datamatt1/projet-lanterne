@@ -126,6 +126,7 @@ $oldMode = $env:LANTERNE_TEST_MODE
 try {
     $env:LANTERNE_TEST_PROFILE_DIR = $profileRoot
     Invoke-Godot -Name 'format-profil' -Arguments @('--quit-after','900','--script','res://save/check_profile_format.gd') -Marker '^LANTERNE_FORMAT_PROFIL 18/18$' -Minimum 1
+    Invoke-Godot -Name 'format-lanterne-v3' -Arguments @('--quit-after','900','--script','res://save/check_profile_v3.gd') -Marker '^LANTERNE_FORMAT_V3 17/17$' -Minimum 1
     Invoke-Godot -Name 'stockage-profil' -Arguments @('--quit-after','900','--script','res://save/check_profile_store.gd') -Marker '^LANTERNE_STOCKAGE_PROFIL 17/17$' -Minimum 1
     Invoke-Godot -Name 'deux-sessions' -Arguments @('--quit-after','900','--script','res://save/check_profile_race.gd') -Marker '^LANTERNE_CONCURRENCE 11/11$' -Minimum 1
     # Séparer le test de la partie de celui du stockage, même dans un dossier jetable.
@@ -138,6 +139,17 @@ try {
     Invoke-Godot -Name 'inventaire-sac-plein-peche' -Arguments @('--fixed-fps','60','--quit-after','12000','--script','res://levels/home/inventory/check_inventory_play.gd') -Marker '^LANTERNE_INVENTAIRE_JEU 39/39$' -Minimum 1
 
     Invoke-Godot -Name 'secours-dans-le-jeu' -Arguments @('--quit-after','1800','--script','res://save/check_home_recovery.gd') -Marker '^LANTERNE_SECOURS_JEU 19/19$' -Minimum 1
+
+    Invoke-Godot -Name 'lanterne-transaction' -Arguments @('--quit-after','900','--script','res://levels/home/decoration/check_transaction.gd') -Marker '^LANTERNE_TRANSACTION 16/16$' -Minimum 1
+    Invoke-Godot -Name 'lanterne-emplacement' -Arguments @('--quit-after','900','--script','res://levels/home/decoration/check_parcel_siting.gd') -Marker '^Parcelle / pose : 20/20$' -Minimum 1
+    foreach ($mode in @('write','read','blocked')) {
+        $expected = @{'write'='18/18';'read'='7/7';'blocked'='4/4'}[$mode]
+        Invoke-Godot -Name ('lanterne-jeu-' + $mode) -Arguments @('--quit-after','900','--script','res://levels/home/decoration/check_live_lantern.gd','--',('--'+$mode)) -Marker ('^LANTERNE_POSE_JEU ' + $expected + '$') -Minimum 1
+    }
+    foreach ($mode in @('write','read')) {
+        $expected = if ($mode -eq 'write') {'6/6'} else {'5/5'}
+        Invoke-Godot -Name ('lanterne-stockage-' + $mode) -Arguments @('--quit-after','900','--script','res://save/check_lantern_restart.gd','--',('--'+$mode)) -Marker ('^LANTERNE_V3_RELANCE ' + $expected + '$') -Minimum 1
+    }
 
     $env:LANTERNE_TEST_PROFILE_DIR = Join-Path $logs ('lanterne-profile-test-peche-' + [guid]::NewGuid().ToString('N'))
     $null = [IO.Directory]::CreateDirectory($env:LANTERNE_TEST_PROFILE_DIR)
