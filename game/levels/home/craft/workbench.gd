@@ -7,6 +7,9 @@ const Prop = preload("res://levels/home/craft/axe_prop.gd")
 const REACH := 1.28
 const AXE_COST := {&"wood": Recipe.WOOD_COST, &"stone": Recipe.STONE_COST}
 const AXE_GAIN := {&"axe": 1}
+const ROD_COST := {&"wood": 1, &"fibre": 1}
+const ROD_GAIN := {&"rod": 1}
+var rod_button: Button
 var recipe := Recipe.new()
 var player: LanternePlayer
 var forage: LanterneForageSession
@@ -62,6 +65,11 @@ func _craft() -> void:
 	equip_button.grab_focus()
 	action_completed.emit()
 
+func _craft_rod() -> void:
+	if panel.visible and forage.inventory.exchange(ROD_COST, ROD_GAIN):
+		_refresh()
+		action_completed.emit()
+
 func _equip() -> void:
 	if not panel.visible:
 		return
@@ -82,6 +90,7 @@ func _sync_tools() -> void:
 
 func _refresh() -> void:
 	stock.text = "En réserve    Bois %d / %d     Pierre %d / %d" % [forage.wood, Recipe.WOOD_COST, forage.stone, Recipe.STONE_COST]
+	rod_button.disabled = not forage.inventory.can_exchange(ROD_COST, ROD_GAIN)
 	craft_button.disabled = not forage.inventory.can_exchange(AXE_COST, AXE_GAIN)
 	equip_button.disabled = forage.inventory.count(forage.Ledger.Storage.BAG, &"axe") == 0
 	equip_button.text = "Ranger" if recipe.equipped else "Équiper"
@@ -150,6 +159,9 @@ func _build_ui() -> void:
 	craft_button = _button(buttons, "Fabriquer", _craft)
 	equip_button = _button(buttons, "Équiper", _equip)
 	close_button = _button(buttons, "Fermer · Échap", _close)
+	_caption(rows, "Canne de roseau · 1 bois + 1 fibre", 17, Color("#e8bf83"))
+	_caption(rows, "Cherche les roseaux au bord du sentier de l’Est.", 14, Color("#c0d2df"))
+	rod_button = _button(rows, "Fabriquer la canne", _craft_rod)
 	panel.hide()
 
 func _caption(row: VBoxContainer, title: String, size: int, tint: Color) -> Label:
@@ -160,7 +172,7 @@ func _caption(row: VBoxContainer, title: String, size: int, tint: Color) -> Labe
 	label.add_theme_color_override("font_color", tint)
 	return label
 
-func _button(row: HBoxContainer, title: String, callback: Callable) -> Button:
+func _button(row: Container, title: String, callback: Callable) -> Button:
 	var button := Button.new()
 	button.text = title
 	button.custom_minimum_size.y = 37

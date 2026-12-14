@@ -30,6 +30,7 @@ func run() -> void:
 	await tap()
 	verify(not transit.on_bank, "F hors de portée ne change pas de carte")
 	forage.set_stock(Vector2i(3, 2))
+	forage.inventory.exchange({}, {&"rod": 1})
 	verify(await walk(Vector3(3.35, 0.02, 0.75)), "depuis l’arrivée, marche vers l’établi")
 	verify(await walk(craft.bench.global_position + Vector3(0, 0.02, 0.88)), "approche physique de l’établi")
 	await tap()
@@ -81,6 +82,7 @@ func run() -> void:
 			verify(fish.float_body.visible and fish.halo.visible and fish.line.visible and absf(fish.halo.global_position.x - fish.float_body.global_position.x) < 0.002, "bouchon, ligne et onde visibles pendant la touche")
 			await shot("00-touche-au-milieu-de-leau.png")
 			await tap()
+			await win_fight(fish)
 			verify(fish.cast.phase == phase.CAUGHT and fish.cast.fish_count == 1, "une prise créditée exactement une fois")
 			await shot("01-premier-gardon.png")
 			await tap()
@@ -172,3 +174,16 @@ func verify(ok: bool, subject: String) -> void:
 	print(("PASS " if ok else "FAIL ") + subject)
 	if ok: passed += 1
 	else: failed += 1
+
+
+func win_fight(fishing: Node) -> void:
+	var held := true
+	for i in range(1080):
+		if fishing.cast.phase != fishing.Cast.Phase.FIGHT:
+			break
+		if fishing.fight.tension > .57: held = false
+		elif fishing.fight.tension < .43: held = true
+		if held: Input.action_press(&"lanterne_interact")
+		else: Input.action_release(&"lanterne_interact")
+		await frames(1)
+	Input.action_release(&"lanterne_interact")

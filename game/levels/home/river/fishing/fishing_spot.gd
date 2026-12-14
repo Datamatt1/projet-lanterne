@@ -4,7 +4,15 @@ signal action_completed
 ## Session-only interaction at the existing Pointe des Roseaux marker.
 const Cast := preload("res://levels/home/river/fishing/first_cast.gd")
 const REACH := 0.94
+const Fight := preload("res://levels/home/river/fishing/line_tension.gd")
 var cast := Cast.new()
+var fight := Fight.new()
+var tension_meter: Label
+var fight_number := 0
+
+func has_rod() -> bool:
+	return forage.inventory.count(forage.Ledger.Storage.BAG, &"rod") > 0
+
 var transit: Node
 var player: LanternePlayer
 var forage: LanterneForageSession
@@ -12,7 +20,6 @@ var marker: Marker3D
 var label: Label
 var halo: MeshInstance3D
 var float_body: Node3D
-var borrowed_rod: Node3D
 var active_rod: Node3D
 var line: MeshInstance3D
 var cancelled_by_player := false
@@ -30,7 +37,6 @@ func _ready() -> void:
 	var bank: Node3D = transit.river
 	var landing: Vector3 = bank.water_point(marker.position.z - 0.41, 0.74)
 	water = to_local(bank.to_global(landing))
-	borrowed_rod = rod(Vector3(-0.15, 0.13, 0.47), Vector3(-0.56, 1.28, 0.54))
 	active_rod = rod(Vector3.ZERO, Vector3.ZERO + Vector3.UP)
 	line = piece(self, 0.008, 1.0, Vector3.ZERO, Color("#c7c9bb"))
 	line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -57,9 +63,16 @@ func _ready() -> void:
 	screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label = transit.make_label(screen, "", false)
 	label.add_theme_font_size_override("font_size", 17)
-	label.offset_left = -158
-	label.offset_right = 158
+	label.offset_left = -310
+	label.offset_right = 310
 	label.hide()
+	tension_meter = transit.make_label(screen, "", false)
+	tension_meter.offset_top = label.offset_top - 65
+	tension_meter.offset_bottom = label.offset_bottom - 65
+	tension_meter.offset_left = -290
+	tension_meter.offset_right = 290
+	tension_meter.add_theme_font_size_override("font_size", 21)
+	tension_meter.hide()
 	forage.empty_interact_requested.connect(interact)
 	cast.catch_awarded.connect(_catch)
 	hide()
@@ -110,6 +123,8 @@ func interact() -> void:
 		else:
 			full_notice = 1.5
 		return
+	if not has_rod() or cast.phase == Cast.Phase.FIGHT:
+		return
 	if cast.phase != Cast.Phase.WAITING and cast.phase != Cast.Phase.BITE:
 		if not forage.inventory.can_exchange({}, CATCH):
 			full_notice = 1.5
@@ -118,19 +133,23 @@ func interact() -> void:
 		rod_selected = true
 	cancelled_by_player = cast.phase == Cast.Phase.WAITING
 	cast.interact(true, rng.randf_range(1.75, 2.85))
+	if cast.phase == Cast.Phase.FIGHT:
+		fight_number += 1
+		fight.begin(fight_number)
 
 func _catch(_session_catches: int) -> void:
 	pending_catch = not forage.inventory.exchange({}, CATCH)
 	action_completed.emit()
 
 func choose_rod() -> bool:
-	if not in_range():
+	if not has_rod():
 		return false
 	rod_selected = true
 	return true
 
 func stow_rod() -> void:
 	cast.cancel()
+	fight.cancel()
 	rod_selected = false
 
 func _physics_process(delta: float) -> void:
@@ -138,13 +157,24 @@ func _physics_process(delta: float) -> void:
 	if not nearby:
 		rod_selected = false
 	full_notice = maxf(0.0, full_notice - delta)
-	cast.advance(delta, nearby)
+	cast.advance(delta, nearby and (has_rod() or pending_catch))
+	if cast.phase == Cast.Phase.FIGHT:
+		var result := fight.advance(delta, Input.is_action_pressed(&"lanterne_interact"))
+		if result in [Fight.State.WON, Fight.State.LOST]:
+			cast.resolve_fight(result == Fight.State.WON)
+	else:
+		fight.cancel()
 	var phase := cast.phase
-	var working := phase == Cast.Phase.WAITING or phase == Cast.Phase.BITE
+	var working := phase == Cast.Phase.WAITING or phase == Cast.Phase.BITE or phase == Cast.Phase.FIGHT
 	var bite := phase == Cast.Phase.BITE
 	visible = transit.on_bank
 	label.visible = nearby
-	borrowed_rod.visible = not working
+	var fighting := phase == Cast.Phase.FIGHT
+	tension_meter.visible = nearby and fighting
+	if fighting:
+		var meter := "-------[------]-------"
+		var point := clampi(roundi(fight.tension * 21), 0, 21)
+		tension_meter.text = meter.substr(0, point) + "●" + meter.substr(point + 1) + "   %d %%" % floori(100.0 * fight.progress / Fight.TARGET)
 	active_rod.visible = working
 	float_body.visible = working
 	line.visible = working
@@ -153,8 +183,12 @@ func _physics_process(delta: float) -> void:
 		label.text = "Sac plein · Le gardon reste à récupérer" if full_notice > 0.0 else "F · Récupérer le gardon"
 	elif nearby and full_notice > 0.0:
 		label.text = "Sac plein · Fais de la place avant de lancer"
+	elif nearby and not has_rod():
+		label.text = "Fabrique une canne à l’établi · bois + fibre"
 	elif nearby:
 		match phase:
+			Cast.Phase.FIGHT:
+				label.text = fight.guidance() + "  ·  Garde le repère dans les crochets"
 			Cast.Phase.WAITING:
 				label.text = "À l’affût…  ·  F pour annuler"
 			Cast.Phase.BITE:
@@ -164,7 +198,7 @@ func _physics_process(delta: float) -> void:
 			Cast.Phase.ESCAPED:
 				label.text = "Ligne rentrée  ·  F pour relancer" if cancelled_by_player else "Poisson échappé  ·  F relancer"
 			_:
-				label.text = "F · Emprunter la canne et lancer" if cast.fish_count == 0 else "F · Pêcher  (%d gardon%s)" % [cast.fish_count, "s" if cast.fish_count > 1 else ""]
+				label.text = "F · Lancer la canne" if cast.fish_count == 0 else "F · Pêcher  (%d gardon%s)" % [cast.fish_count, "s" if cast.fish_count > 1 else ""]
 	if not working:
 		timer = 0.0
 		return

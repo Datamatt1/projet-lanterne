@@ -124,6 +124,14 @@ try {
         Invoke-Godot -Name ('reprise-' + $mode) -Arguments @('--quit-after','1800','--script','res://save/check_home_restart.gd') -Marker ('^LANTERNE_SAUVEGARDE_' + $mode.ToUpperInvariant() + ' 10/10$') -Minimum 1
     }
     Invoke-Godot -Name 'secours-dans-le-jeu' -Arguments @('--quit-after','1800','--script','res://save/check_home_recovery.gd') -Marker '^LANTERNE_SECOURS_JEU 19/19$' -Minimum 1
+
+    $env:LANTERNE_TEST_PROFILE_DIR = Join-Path $logs ('lanterne-profile-test-peche-' + [guid]::NewGuid().ToString('N'))
+    $null = [IO.Directory]::CreateDirectory($env:LANTERNE_TEST_PROFILE_DIR)
+    foreach ($mode in @('write','read')) {
+        $env:LANTERNE_TEST_MODE = $mode
+        $expected = if ($mode -eq 'write') {'10/10'} else {'5/5'}
+        Invoke-Godot -Name ('peche-artisanale-' + $mode) -Arguments @('--quit-after','1800','--script','res://levels/home/river/fishing/check_artisan_fishing.gd') -Marker ('^LANTERNE_PECHE_' + $mode + ' ' + $expected + '$') -Minimum 1
+    }
 }
 finally {
     $env:LANTERNE_TEST_PROFILE_DIR = $oldRoot

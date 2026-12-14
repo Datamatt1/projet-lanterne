@@ -2,7 +2,7 @@ extends RefCounted
 ## Pure session rules: no input polling, random source, UI, or persistent writes.
 signal changed(phase: int)
 signal catch_awarded(total: int)
-enum Phase { IDLE, WAITING, BITE, CAUGHT, ESCAPED }
+enum Phase { IDLE, WAITING, BITE, CAUGHT, ESCAPED, FIGHT }
 const DEFAULT_WAIT := 2.2
 const DEFAULT_WINDOW := 1.65
 var phase: Phase = Phase.IDLE
@@ -21,10 +21,18 @@ func interact(in_range: bool, wait_seconds: float = DEFAULT_WAIT, window_seconds
 		Phase.WAITING:
 			_finish(Phase.ESCAPED)
 		Phase.BITE:
-			fish_count += 1
-			_finish(Phase.CAUGHT)
-			catch_awarded.emit(fish_count)
+			_change(Phase.FIGHT)
 	return true
+
+func resolve_fight(won: bool) -> void:
+	if phase != Phase.FIGHT:
+		return
+	if won:
+		fish_count += 1
+		_finish(Phase.CAUGHT)
+		catch_awarded.emit(fish_count)
+	else:
+		_finish(Phase.ESCAPED)
 
 func advance(delta: float, in_range: bool) -> void:
 	if not in_range:
