@@ -3,6 +3,18 @@
   "gallery": [],
   "devlog": [
     {
+      "title": "Le Village des Saules est accessible à pied",
+      "summary": "PR #56 (fa3b7ce). Depuis la berge, on rejoint quatre quartiers et on franchit deux ponts. Le retour conserve le cadrage et le stock. La recette #58 a validé dix allers-retours. Les habitants et les quêtes ne sont pas encore intégrés."
+    },
+    {
+      "title": "Un appentis pour agrandir le foyer",
+      "summary": "PR #55 (0d0ceec). Le joueur peut construire l’appentis depuis l’atelier. Le coût est débité une seule fois, et l’emplacement reste construit à la reprise."
+    },
+    {
+      "title": "Une lanterne que le joueur peut fabriquer",
+      "summary": "PR #53 (9ce56cc). On peut la poser, l’allumer et la déplacer. Une pose devant un accès est refusée ; la position, la lumière et le stock sont conservés à la reprise."
+    },
+    {
       "title": "Une berge plus lisible : pont, ponton et saules",
       "summary": "PR #51 (61b8722). Le chemin, la rive et le point de pêche se distinguent mieux. Le pont a été traversé dans les deux sens en jeu ; ses collisions et la liaison avec la parcelle sont inchangées. Ce lot n’ajoute pas de nouveau lieu."
     },
