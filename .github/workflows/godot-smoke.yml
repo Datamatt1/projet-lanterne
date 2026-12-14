@@ -3,6 +3,8 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'docs/**'
+      - 'studio/manifest.json'
       - 'game/**'
       - 'tools/Test-Godot.ps1'
       - '.github/workflows/godot-smoke.yml'
