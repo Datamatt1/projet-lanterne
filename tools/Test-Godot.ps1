@@ -104,6 +104,8 @@ foreach ($test in $cottageTests) {
 $river='levels/home/river/check_river_bank.gd'
 if (Test-Path -LiteralPath (Join-Path $project $river) -PathType Leaf) {
     Invoke-Godot -Name 'berge-trajet' -Arguments @('--fixed-fps','60','--quit-after','5000','--script',('res://'+$river)) -Marker '^\s*PASS\b' -Minimum 75
+    Invoke-Godot -Name 'peche-relance-apres-remontee' -Arguments @('--fixed-fps','60','--quit-after','12000','--script','res://levels/home/river/fishing/check_fishing_spot.gd') -Marker '^FIRST_FISHING 90/90$' -Minimum 1
+
 }
 
 # Toutes les recettes de sauvegarde écrivent dans un dossier temporaire unique.
