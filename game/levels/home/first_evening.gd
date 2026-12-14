@@ -43,3 +43,14 @@ func _ready() -> void:
 	transit.entrance = door.global_position + Vector3(0, -0.61, 0.50)
 	transit.return_point = door.global_position + Vector3(0, -0.62, 1.57)
 	add_child(transit)
+
+	var exit = preload("res://levels/home/river/river_transit.gd").new()
+	exit.name = "RiverTransit"
+	exit.player = player
+	exit.rig = rig
+	exit.forage = $Forage
+	exit.craft = craft
+	exit.cabin = transit
+	exit.outside_title = $UI/Tip/Text/Title
+	exit.entrance = $EastTrail/TrailEnd
+	add_child(exit)
