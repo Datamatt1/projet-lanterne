@@ -129,7 +129,7 @@ try {
     $null = [IO.Directory]::CreateDirectory($env:LANTERNE_TEST_PROFILE_DIR)
     foreach ($mode in @('write','read')) {
         $env:LANTERNE_TEST_MODE = $mode
-        $expected = if ($mode -eq 'write') {'17/17'} else {'5/5'}
+        $expected = if ($mode -eq 'write') {'23/23'} else {'5/5'}
         Invoke-Godot -Name ('peche-artisanale-' + $mode) -Arguments @('--quit-after','1800','--script','res://levels/home/river/fishing/check_artisan_fishing.gd') -Marker ('^LANTERNE_PECHE_' + $mode + ' ' + $expected + '$') -Minimum 1
     }
 }
