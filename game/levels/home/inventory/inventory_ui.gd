@@ -12,8 +12,9 @@ const ICONS := {
 	&"fibre": preload("res://levels/home/inventory/icons/fibre.svg"),
 	&"rod": preload("res://levels/home/inventory/icons/canne.svg"),
 	&"gardon": preload("res://levels/home/inventory/icons/gardon.svg"),
+	&"lantern": preload("res://levels/home/inventory/icons/lanterne.svg"),
 }
-const NAMES := {&"fibre":"Fibre de roseau", &"wood":"Bois", &"stone":"Silex", &"axe":"Hache", &"rod":"Canne", &"gardon":"Gardon"}
+const NAMES := {&"fibre":"Fibre de roseau", &"wood":"Bois", &"stone":"Silex", &"axe":"Hache", &"rod":"Canne", &"gardon":"Gardon", &"lantern":"Lanterne"}
 const REACH := 1.28
 
 class Slot extends Button:
