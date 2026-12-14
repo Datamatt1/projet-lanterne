@@ -35,7 +35,7 @@ func run() -> void:
 		var spot := child as LanterneForageSpot
 		if spot != null and spot.pickup_id != &"":
 			ids[spot.pickup_id] = true
-	verify(ids.size() == 5, "five independent durable IDs")
+	verify(ids.size() == 7, "seven independent durable IDs")
 	verify(forage.wood == 0 and forage.stone == 0 and forage.stock_label.text == "Bois  0     Pierre  0", "new game empty visible stock")
 	await move_to(Vector3(0, 0, 0))
 	verify(not forage.prompt_label.visible, "no prompt out of reach")

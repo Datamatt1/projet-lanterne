@@ -40,7 +40,7 @@ func begin(path: String, collection: LanterneForageSession, trees: Node3D, fishi
 
 func snapshot() -> Dictionary:
 	return {
-		"version": 1,
+		"version": _format_version(),
 		"bag": forage.inventory.snapshot(Ledger.Storage.BAG),
 		"chest": forage.inventory.snapshot(Ledger.Storage.CHEST),
 		"equipped": String(forage.inventory.selected_tool()),
@@ -93,3 +93,12 @@ func _show_notice(message: String) -> void:
 		bar.add_child(status_label)
 	status_label.text = message
 	status_label.get_parent().show()
+
+func _format_version() -> int:
+	for id: Variant in forage.collected_ids():
+		if str(id).begins_with("home.fibre."):
+			return 2
+	for storage: int in [forage.Ledger.Storage.BAG, forage.Ledger.Storage.CHEST]:
+		if forage.inventory.count(storage, &"rod") > 0 or forage.inventory.count(storage, &"fibre") > 0:
+			return 2
+	return 1

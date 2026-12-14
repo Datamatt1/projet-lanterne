@@ -2,7 +2,7 @@ extends RefCounted
 ## Session-only inventory. Gameplay adapters and UI must call these transactions.
 signal changed
 enum Storage { BAG, CHEST }
-const LIMITS := {&"wood": 20, &"stone": 20, &"gardon": 20, &"axe": 1, &"rod": 1}
+const LIMITS := {&"wood": 20, &"stone": 20, &"gardon": 20, &"axe": 1, &"rod": 1, &"fibre": 20}
 const UNIQUE := [&"axe", &"rod"]
 var _bag: Array = []
 var _chest: Array = []

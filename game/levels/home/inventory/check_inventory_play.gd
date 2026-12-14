@@ -37,7 +37,7 @@ func run() -> void:
 	verify(player.global_position.distance_squared_to(first_pos) < 0.02, "le personnage ne marche pas pendant le sac")
 	await tap(KEY_ESCAPE)
 	verify(not ui.panel.visible and not player.controls_suspended, "Échap rend les commandes")
-	verify(ledger.exchange({}, {&"wood": 4, &"stone": 2}), "stock d'essai préparé")
+	verify(ledger.exchange({}, {&"wood": 4, &"stone": 2, &"rod": 1}), "stock d'essai préparé")
 	await position(craft.bench.global_position + Vector3(0, 0.02, 0.88))
 	await tap(KEY_F)
 	verify(craft.panel.visible, "F ouvre l'établi")
@@ -52,12 +52,13 @@ func run() -> void:
 	verify(river.on_bank, "le sac ne gêne pas le passage vers la berge")
 	await position(river.river.fishing_view.global_position)
 	await tap(KEY_2, true)
-	verify(fishing.rod_selected and not craft.axe.visible and ledger.count(BAG, &"rod") == 0, "2 sélectionne la canne empruntée, sans créer d'outil permanent")
+	verify(fishing.rod_selected and not craft.axe.visible and ledger.count(BAG, &"rod") == 1, "2 selectionne la canne fabriquee, sans dupliquer l outil")
 	await tap(KEY_F)
 	await bite(fishing)
 	await tap(KEY_F)
+	await win_fight(fishing)
 	verify(fishing.cast.fish_count == 1 and ledger.count(BAG, &"gardon") == 1, "le gardon apparaît exactement une fois dans le sac")
-	verify(ledger.exchange({}, {&"stone": 159}), "sac presque plein préparé")
+	verify(ledger.exchange({}, {&"stone": 139}), "sac presque plein préparé")
 	var empty_slots: int = ledger.snapshot(BAG).count(null)
 	verify(empty_slots == 1 and ledger.can_exchange({}, {&"gardon": 1}), "reste une case libre")
 	verify(ledger.exchange({&"gardon": 1}, {&"gardon": 20}), "le gardon remplit sa pile")
@@ -66,13 +67,14 @@ func run() -> void:
 	verify(ledger.exchange({}, {&"stone": 20}), "la dernière case devient pleine pendant le lancer")
 	await bite(fishing)
 	await tap(KEY_F)
+	await win_fight(fishing)
 	verify(fishing.pending_catch and ledger.count(BAG, &"gardon") == 20, "une prise de sac plein reste en attente")
 	await tap(KEY_F)
 	verify(fishing.pending_catch and ledger.count(BAG, &"gardon") == 20, "récupération pleine sans duplication ni perte")
 	verify(ledger.exchange({&"stone": 20}, {}), "une case est libérée")
 	await tap(KEY_F)
 	verify(not fishing.pending_catch and ledger.count(BAG, &"gardon") == 21, "la prise en attente est récupérée une seule fois")
-	verify(ledger.exchange({&"stone": 159, &"gardon": 20}, {}), "retour à un stock réduit pour tester le coffre")
+	verify(ledger.exchange({&"stone": 139, &"gardon": 20}, {}), "retour à un stock réduit pour tester le coffre")
 	await position(river.river.return_marker.global_position)
 	await tap(KEY_F)
 	verify(not river.on_bank and craft.recipe.equipped, "le retour conserve la hache et le sac")
@@ -119,7 +121,7 @@ func run() -> void:
 	var origin: Vector3 = session._spots.front().global_position
 	await position(cottage.room.exit_marker.global_position - Vector3(0, -0.04, 0.2))
 	await tap(KEY_F)
-	verify(ledger.exchange({&"stone": 1}, {&"stone": 200}), "remplit le sac pour les vérifications de refus")
+	verify(ledger.exchange({&"stone": 1}, {&"stone": 180}), "remplit le sac pour les vérifications de refus")
 	verify(ledger.snapshot(BAG).count(null) == 0, "aucune place restante")
 	await position(origin + Vector3(0.26, 0, 0))
 	var spot := session.target_at(player.global_position)
@@ -247,3 +249,16 @@ func verify(ok: bool, subject: String) -> void:
 	if not ok:
 		failed += 1
 	print(("PASS " if ok else "FAIL ") + subject)
+
+
+func win_fight(fishing: Node) -> void:
+	var held := true
+	for i in range(1080):
+		if fishing.cast.phase != fishing.Cast.Phase.FIGHT:
+			break
+		if fishing.fight.tension > .57: held = false
+		elif fishing.fight.tension < .43: held = true
+		if held: Input.action_press(&"lanterne_interact")
+		else: Input.action_release(&"lanterne_interact")
+		await frames(1)
+	Input.action_release(&"lanterne_interact")

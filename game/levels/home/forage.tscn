@@ -1,9 +1,20 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://levels/home/forage_session.gd" id="1"]
 [ext_resource type="Script" path="res://levels/home/forage_spot.gd" id="2"]
 [ext_resource type="PackedScene" path="res://props/forage/fallen_branch.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://props/forage/loose_flint.tscn" id="4"]
+
+[sub_resource type="StandardMaterial3D" id="Reed"]
+albedo_color = Color(0.55,0.65,0.29,1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="Stem"]
+material = SubResource("Reed")
+top_radius = 0.013
+bottom_radius = 0.021
+height = 0.53
+radial_segments = 5
 
 [node name="Forage" type="Node3D"]
 script = ExtResource("1")
@@ -49,3 +60,57 @@ pickup_id = &"home.stone.bench"
 material_kind = 1
 
 [node name="Model" parent="StoneBench" instance=ExtResource("4")]
+
+
+[node name="Fibre1" type="Node3D" parent="."]
+position = Vector3(4.0,0,4.0)
+script = ExtResource("2")
+pickup_id = &"home.fibre.1"
+material_kind = 2
+
+[node name="Brin0" type="MeshInstance3D" parent="Fibre1"]
+position = Vector3(-0.096,0.24,0)
+rotation_degrees = Vector3(-11,0,-12)
+mesh = SubResource("Stem")
+
+[node name="Brin1" type="MeshInstance3D" parent="Fibre1"]
+position = Vector3(-0.032,0.24,0.1)
+rotation_degrees = Vector3(0,0,-4)
+mesh = SubResource("Stem")
+
+[node name="Brin2" type="MeshInstance3D" parent="Fibre1"]
+position = Vector3(0.032,0.24,0)
+rotation_degrees = Vector3(11,0,4)
+mesh = SubResource("Stem")
+
+[node name="Brin3" type="MeshInstance3D" parent="Fibre1"]
+position = Vector3(0.096,0.24,0.1)
+rotation_degrees = Vector3(22,0,12)
+mesh = SubResource("Stem")
+
+
+[node name="Fibre2" type="Node3D" parent="."]
+position = Vector3(5.45,0,-1.16)
+script = ExtResource("2")
+pickup_id = &"home.fibre.2"
+material_kind = 2
+
+[node name="Brin0" type="MeshInstance3D" parent="Fibre2"]
+position = Vector3(-0.096,0.24,0)
+rotation_degrees = Vector3(-11,0,-12)
+mesh = SubResource("Stem")
+
+[node name="Brin1" type="MeshInstance3D" parent="Fibre2"]
+position = Vector3(-0.032,0.24,0.1)
+rotation_degrees = Vector3(0,0,-4)
+mesh = SubResource("Stem")
+
+[node name="Brin2" type="MeshInstance3D" parent="Fibre2"]
+position = Vector3(0.032,0.24,0)
+rotation_degrees = Vector3(11,0,4)
+mesh = SubResource("Stem")
+
+[node name="Brin3" type="MeshInstance3D" parent="Fibre2"]
+position = Vector3(0.096,0.24,0.1)
+rotation_degrees = Vector3(22,0,12)
+mesh = SubResource("Stem")

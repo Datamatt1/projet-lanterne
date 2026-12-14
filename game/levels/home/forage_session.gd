@@ -73,7 +73,7 @@ func _collect(actor: LanternePlayer) -> void:
 			return
 		empty_interact_requested.emit()
 		return
-	var item := &"wood" if spot.material_kind == LanterneForageSpot.MaterialKind.WOOD else &"stone"
+	var item := spot.item_id()
 	if not inventory.exchange({}, {item: 1}):
 		_feedback("Sac plein · La ressource reste ici.")
 		return

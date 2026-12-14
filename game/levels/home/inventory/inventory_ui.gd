@@ -9,10 +9,11 @@ const ICONS := {
 	&"wood": preload("res://levels/home/inventory/icons/bois.svg"),
 	&"stone": preload("res://levels/home/inventory/icons/silex.svg"),
 	&"axe": preload("res://levels/home/inventory/icons/hache.svg"),
+	&"fibre": preload("res://levels/home/inventory/icons/fibre.svg"),
 	&"rod": preload("res://levels/home/inventory/icons/canne.svg"),
 	&"gardon": preload("res://levels/home/inventory/icons/gardon.svg"),
 }
-const NAMES := {&"wood":"Bois", &"stone":"Silex", &"axe":"Hache", &"rod":"Canne", &"gardon":"Gardon"}
+const NAMES := {&"fibre":"Fibre de roseau", &"wood":"Bois", &"stone":"Silex", &"axe":"Hache", &"rod":"Canne", &"gardon":"Gardon"}
 const REACH := 1.28
 
 class Slot extends Button:
@@ -195,7 +196,7 @@ func _show_slot(button: Slot, entry: Variant) -> void:
 
 func _hotbar() -> void:
 	var available := forage.inventory.count(BAG, &"axe") > 0
-	var rod_available: bool = fishing.in_range()
+	var rod_available: bool = forage.inventory.count(Ledger.Storage.BAG, &"rod") > 0
 	var has_axe: bool = craft.recipe.equipped and not fishing.rod_selected
 	var has_rod: bool = fishing.rod_selected
 	if hot_axe.disabled != not available:
@@ -231,7 +232,7 @@ func _build() -> void:
 	hot_rod = _button(hot, "", 33)
 	_badge(hot_rod, "2", false)
 	hot_rod.icon = ICONS[&"rod"]
-	hot_rod.tooltip_text = "Canne à emprunter au point de pêche"
+	hot_rod.tooltip_text = "Canne fabriquée : à utiliser sur la berge"
 	hot_rod.toggle_mode = true
 	hot_rod.focus_mode = Control.FOCUS_NONE
 	hot_rod.pressed.connect(select_rod)

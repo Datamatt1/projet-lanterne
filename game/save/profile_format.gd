@@ -1,7 +1,7 @@
 extends RefCounted
 ## Pure validation: no scene mutation, no file access, and no use of a player profile.
 const Ledger := preload("res://levels/home/inventory/inventory_ledger.gd")
-const VERSION := 1
+const VERSION := 2
 const FIELDS := ["version", "bag", "chest", "equipped", "collected", "felled", "pending_wood", "pending_fish"]
 const MAX_BYTES := 65536
 
@@ -16,11 +16,13 @@ static func decode(raw: String, known_pickups: Array, allowed_trees: Dictionary)
 static func validate(value: Variant, known_pickups: Array, allowed_trees: Dictionary) -> Dictionary:
 	if not value is Dictionary or not value.has("version"):
 		return {"ok": false, "error": "bad_envelope"}
-	if not _integer(value.version, VERSION, VERSION):
+	if not _integer(value.version, 1, VERSION):
 		return {"ok": false, "error": "unsupported_version"}
 	if value.size() != FIELDS.size() or not value.has_all(FIELDS):
 		return {"ok": false, "error": "bad_envelope"}
 	var axes := 0
+	var rods := 0
+	var rod_in_bag := false
 	var axe_in_bag := false
 	var cap := Ledger.new()
 	var box_sizes := {"bag": cap.snapshot(Ledger.Storage.BAG).size(), "chest": cap.snapshot(Ledger.Storage.CHEST).size()}
@@ -34,16 +36,21 @@ static func validate(value: Variant, known_pickups: Array, allowed_trees: Dictio
 			if not slot is Dictionary or slot.size() != 2 or not slot.has_all(["item", "count"]) or not slot.item is String:
 				return {"ok": false, "error": "bad_slot"}
 			var item := StringName(slot.item)
-			if not Ledger.LIMITS.has(item) or item == &"rod":
+			if not Ledger.LIMITS.has(item) or (int(value.version) == 1 and item in [&"rod", &"fibre"]):
 				return {"ok": false, "error": "unknown_item"}
 			if not _integer(slot.count, 1, Ledger.LIMITS[item]):
 				return {"ok": false, "error": "bad_quantity"}
 			if item == &"axe":
 				axes += 1
 				axe_in_bag = axe_in_bag or key == "bag"
+			if item == &"rod":
+				rods += 1
+				rod_in_bag = rod_in_bag or key == "bag"
+	if rods > 1:
+		return {"ok": false, "error": "duplicate_rod"}
 	if axes > 1:
 		return {"ok": false, "error": "duplicate_axe"}
-	if not value.equipped is String or (value.equipped != "" and (value.equipped != "axe" or not axe_in_bag)):
+	if not value.equipped is String or (value.equipped != "" and not (value.equipped == "axe" and axe_in_bag or value.equipped == "rod" and rod_in_bag)):
 		return {"ok": false, "error": "invalid_tool"}
 	if not _ids(value.collected, known_pickups) or not _ids(value.felled, allowed_trees.keys()):
 		return {"ok": false, "error": "world_ids"}
@@ -55,7 +62,7 @@ static func validate(value: Variant, known_pickups: Array, allowed_trees: Dictio
 		if not _integer(value.pending_wood[id], 1, allowed_trees[id]):
 			return {"ok": false, "error": "invalid_wood"}
 	var checked: Dictionary = value.duplicate(true)
-	checked.version = VERSION
+	checked.version = int(value.version)
 	for key: String in ["bag", "chest"]:
 		for slot: Variant in checked[key]:
 			if slot != null:
