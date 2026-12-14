@@ -1,7 +1,9 @@
 extends RefCounted
 ## Pure validation: no scene mutation, no file access, and no use of a player profile.
 const Ledger := preload("res://levels/home/inventory/inventory_ledger.gd")
-const VERSION := 2
+const VERSION := 3
+const PLACEMENT_FIELDS := ["gx", "gz", "turn"]
+const GRID_ENVELOPE := 128 # +-32 m ; validation de zone réelle à faire avec la carte.
 const FIELDS := ["version", "bag", "chest", "equipped", "collected", "felled", "pending_wood", "pending_fish"]
 const MAX_BYTES := 65536
 
@@ -18,10 +20,13 @@ static func validate(value: Variant, known_pickups: Array, allowed_trees: Dictio
 		return {"ok": false, "error": "bad_envelope"}
 	if not _integer(value.version, 1, VERSION):
 		return {"ok": false, "error": "unsupported_version"}
-	if value.size() != FIELDS.size() or not value.has_all(FIELDS):
+	var version := int(value.version)
+	var required := FIELDS + ["lantern"] if version == 3 else FIELDS
+	if value.size() != required.size() or not value.has_all(required):
 		return {"ok": false, "error": "bad_envelope"}
 	var axes := 0
 	var rods := 0
+	var lanterns := 0
 	var rod_in_bag := false
 	var axe_in_bag := false
 	var cap := Ledger.new()
@@ -36,16 +41,25 @@ static func validate(value: Variant, known_pickups: Array, allowed_trees: Dictio
 			if not slot is Dictionary or slot.size() != 2 or not slot.has_all(["item", "count"]) or not slot.item is String:
 				return {"ok": false, "error": "bad_slot"}
 			var item := StringName(slot.item)
-			if not Ledger.LIMITS.has(item) or (int(value.version) == 1 and item in [&"rod", &"fibre"]):
+			if not Ledger.LIMITS.has(item) or (version == 1 and item in [&"rod", &"fibre"]) or (version < 3 and item == &"lantern"):
 				return {"ok": false, "error": "unknown_item"}
 			if not _integer(slot.count, 1, Ledger.LIMITS[item]):
 				return {"ok": false, "error": "bad_quantity"}
+			if item == &"lantern":
+				lanterns += 1
 			if item == &"axe":
 				axes += 1
 				axe_in_bag = axe_in_bag or key == "bag"
 			if item == &"rod":
 				rods += 1
 				rod_in_bag = rod_in_bag or key == "bag"
+	if version == 3:
+		if value.lantern != null and not _placement(value.lantern):
+			return {"ok": false, "error": "invalid_lantern_placement"}
+		if lanterns + int(value.lantern != null) > 1:
+			return {"ok": false, "error": "duplicate_lantern"}
+		if lanterns == 0 and value.lantern == null:
+			return {"ok": false, "error": "empty_lantern_upgrade"}
 	if rods > 1:
 		return {"ok": false, "error": "duplicate_rod"}
 	if axes > 1:
@@ -62,7 +76,10 @@ static func validate(value: Variant, known_pickups: Array, allowed_trees: Dictio
 		if not _integer(value.pending_wood[id], 1, allowed_trees[id]):
 			return {"ok": false, "error": "invalid_wood"}
 	var checked: Dictionary = value.duplicate(true)
-	checked.version = int(value.version)
+	checked.version = version
+	if version == 3 and checked.lantern != null:
+		for position_key: String in PLACEMENT_FIELDS:
+			checked.lantern[position_key] = int(checked.lantern[position_key])
 	for key: String in ["bag", "chest"]:
 		for slot: Variant in checked[key]:
 			if slot != null:
@@ -70,6 +87,9 @@ static func validate(value: Variant, known_pickups: Array, allowed_trees: Dictio
 	for id: Variant in checked.pending_wood:
 		checked.pending_wood[id] = int(checked.pending_wood[id])
 	return {"ok": true, "profile": checked}
+
+static func _placement(value: Variant) -> bool:
+	return value is Dictionary and value.size() == PLACEMENT_FIELDS.size() and value.has_all(PLACEMENT_FIELDS) and _integer(value.gx, -GRID_ENVELOPE, GRID_ENVELOPE) and _integer(value.gz, -GRID_ENVELOPE, GRID_ENVELOPE) and _integer(value.turn, 0, 1)
 
 static func _integer(value: Variant, lo: int, hi: int) -> bool:
 	return (value is int or value is float) and value >= lo and value <= hi and floorf(float(value)) == float(value)
