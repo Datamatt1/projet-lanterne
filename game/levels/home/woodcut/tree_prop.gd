@@ -30,15 +30,8 @@ func _ready() -> void:
 	_bark(crown, 0.095, 0.184, 1.62, Vector3(0, 0.81, 0), Color("#745449"))
 	_branch(Vector3(0, 0.58, 0), Vector3(0.54, 1.62, 0.14), 0.055, 0.10)
 	_branch(Vector3(0, 0.90, 0), Vector3(-0.49, 1.59, -0.22), 0.042, 0.082)
-	var r := RandomNumberGenerator.new()
-	r.seed = 24621 + variant * 116
-	var palette := [Color("#355876"), Color("#557d92"), Color("#73969d"), Color("#416b79")]
-	for i in range(7):
-		var angle := i * TAU / 7.0 + r.randf_range(-0.2, 0.2)
-		var radius := r.randf_range(0.26, 0.72)
-		var pos := Vector3(radius * cos(angle), r.randf_range(1.63, 2.26), radius * sin(angle))
-		_leaf(pos, Vector3(r.randf_range(0.52, 0.76), r.randf_range(0.46, 0.63), r.randf_range(0.47, 0.71)), palette[(i + variant) % palette.size()], angle)
-	_leaf(Vector3(-0.05, 2.34, 0.04), Vector3(0.75, 0.55, 0.67), palette[(variant + 1) % palette.size()], 0.3)
+	preload("res://levels/home/art/paper_willow.gd").dress(crown, 1.19 if variant == 0 else 0.94,
+		24621 + variant * 116, 0.94 if variant == 0 else 1.12, false)
 	var body := StaticBody3D.new()
 	add_child(body)
 	collision = CollisionShape3D.new()
@@ -106,14 +99,6 @@ func _bark(group: Node3D, upper: float, lower: float, height: float, offset: Vec
 	mesh.radial_segments = 8
 	mesh.rings = 0
 	return _piece(group, mesh, offset, tint)
-
-func _leaf(offset: Vector3, size: Vector3, tint: Color, angle: float) -> void:
-	var mesh := SphereMesh.new()
-	mesh.radial_segments = 7
-	mesh.rings = 3
-	var lobe := _piece(crown, mesh, offset, tint)
-	lobe.scale = size
-	lobe.rotation.y = angle
 
 func _piece(group: Node3D, mesh: Mesh, offset: Vector3, tint: Color) -> MeshInstance3D:
 	var part := MeshInstance3D.new()

@@ -104,6 +104,13 @@ foreach ($test in $cottageTests) {
 $river='levels/home/river/check_river_bank.gd'
 if (Test-Path -LiteralPath (Join-Path $project $river) -PathType Leaf) {
     Invoke-Godot -Name 'berge-trajet' -Arguments @('--fixed-fps','60','--quit-after','5000','--script',('res://'+$river)) -Marker '^\s*PASS\b' -Minimum 75
+    Invoke-Godot -Name 'peche-relance-apres-remontee' -Arguments @('--fixed-fps','60','--quit-after','12000','--script','res://levels/home/river/fishing/check_fishing_spot.gd') -Marker '^FIRST_FISHING 90/90$' -Minimum 1
+
+}
+
+$grip = 'actors/art/check_scout_fishing_grip.gd'
+if (Test-Path -LiteralPath (Join-Path $project $grip) -PathType Leaf) {
+    Invoke-Godot -Name 'prise-canne-eclaireur' -Arguments @('--fixed-fps','60','--quit-after','1800','--script',('res://'+$grip)) -Marker '^LANTERNE_PRISE 5/5' -Minimum 1
 }
 
 # Toutes les recettes de sauvegarde écrivent dans un dossier temporaire unique.
@@ -123,13 +130,15 @@ try {
         $env:LANTERNE_TEST_MODE = $mode
         Invoke-Godot -Name ('reprise-' + $mode) -Arguments @('--quit-after','1800','--script','res://save/check_home_restart.gd') -Marker ('^LANTERNE_SAUVEGARDE_' + $mode.ToUpperInvariant() + ' 10/10$') -Minimum 1
     }
+    Invoke-Godot -Name 'inventaire-sac-plein-peche' -Arguments @('--fixed-fps','60','--quit-after','12000','--script','res://levels/home/inventory/check_inventory_play.gd') -Marker '^LANTERNE_INVENTAIRE_JEU 39/39$' -Minimum 1
+
     Invoke-Godot -Name 'secours-dans-le-jeu' -Arguments @('--quit-after','1800','--script','res://save/check_home_recovery.gd') -Marker '^LANTERNE_SECOURS_JEU 19/19$' -Minimum 1
 
     $env:LANTERNE_TEST_PROFILE_DIR = Join-Path $logs ('lanterne-profile-test-peche-' + [guid]::NewGuid().ToString('N'))
     $null = [IO.Directory]::CreateDirectory($env:LANTERNE_TEST_PROFILE_DIR)
     foreach ($mode in @('write','read')) {
         $env:LANTERNE_TEST_MODE = $mode
-        $expected = if ($mode -eq 'write') {'17/17'} else {'5/5'}
+        $expected = if ($mode -eq 'write') {'23/23'} else {'5/5'}
         Invoke-Godot -Name ('peche-artisanale-' + $mode) -Arguments @('--quit-after','1800','--script','res://levels/home/river/fishing/check_artisan_fishing.gd') -Marker ('^LANTERNE_PECHE_' + $mode + ' ' + $expected + '$') -Minimum 1
     }
 }

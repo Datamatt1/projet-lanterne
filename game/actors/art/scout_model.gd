@@ -44,6 +44,11 @@ func _process(delta: float) -> void:
 		if holding_axe:
 			axe.position = to_local(rig.to_global(rig.get_bone_global_pose(forearm) * grip))
 
+## Paume effectivement dessinée par le squelette, même si la cible de pose est hors d’atteinte.
+func right_tool_grip_world() -> Vector3:
+	var elbow := rig.find_bone(&"ElbowR")
+	return rig.to_global(rig.get_bone_global_pose(elbow) * PALM_R)
+
 func _aim_hand(upper: int, forearm: int, grip: Vector3, target: Vector3) -> void:
 	var shoulder := rig.get_bone_global_pose(upper)
 	var elbow := rig.get_bone_global_pose(forearm)
