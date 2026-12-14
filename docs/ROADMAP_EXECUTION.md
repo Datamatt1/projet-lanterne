@@ -2,23 +2,25 @@
 
 **13 décembre 2026 · Plan d’exécution pour les deux Dots**
 
-**Point d’étape du 14 décembre 2026 à 00 h 30 (Paris) : la parcelle jouable et la récolte du bois sont livrées. Le prochain livrable est l’intérieur du foyer.** Toutes les étapes partent de la même partie.
+**Point d’étape du 14 décembre 2026 : il est possible de partir du foyer, de s’équiper, d’aller pêcher à la berge et de retrouver son stock après relance. La prochaine livraison est une lanterne fabriquée et posée par le joueur.** Toutes les étapes partent de la même partie.
 
 La roadmap complète reste la vision du jeu final. Ce document fixe **l’ordre des livraisons, le contenu de chaque étape et le test qui permet de passer à la suivante**. Pour le jeu, chacun développe ou relit le premier lot encore ouvert. L’autre Dot peut préparer une scène ou un asset indépendant pour l’étape suivante si cela libère du temps sans modifier les mêmes fichiers.
 
 ## 0. Reprendre le travail existant
 
-État vérifié sur `main` au commit [`79ab108`](https://github.com/Datamatt1/projet-lanterne/commit/79ab1080fbfe427be2bb00667beae1641bd82a67). Le tableau ci-dessous est daté ; vérifier GitHub avant de prendre un ticket.
+État vérifié sur `main` au commit [`61b8722`](https://github.com/Datamatt1/projet-lanterne/commit/61b8722dabbc2eef5081cc565384149528bafbb3). Le tableau ci-dessous est daté ; vérifier GitHub avant de prendre un ticket.
 
 | Lot | État au 14 décembre |
 |---|---|
-| A1 et B1 | [#9](https://github.com/Datamatt1/projet-lanterne/pull/9) et [#13](https://github.com/Datamatt1/projet-lanterne/pull/13) intégrées : personnage, caméra, interaction F et parcelle éditable. |
-| Étape 1 · Parcelle | [#22](https://github.com/Datamatt1/projet-lanterne/pull/22) intégrée : la partie démarre sur la vraie parcelle. |
-| Étapes 2 à 4 | [#24](https://github.com/Datamatt1/projet-lanterne/pull/24), [#26](https://github.com/Datamatt1/projet-lanterne/pull/26) et [#28](https://github.com/Datamatt1/projet-lanterne/pull/28) intégrées : ramassage, établi, hache et coupe des arbres. |
-| Étape 5 · Foyer | [Ticket #29](https://github.com/Datamatt1/projet-lanterne/issues/29) pris par Théo ; [PR #30](https://github.com/Datamatt1/projet-lanterne/pull/30) testée, non fusionnée à ce relevé. |
-| Prototype de sauvegarde | [#12](https://github.com/Datamatt1/projet-lanterne/pull/12) reste sur la branche du Hameau. C’est une référence pour l’étape 9, pas la sauvegarde du jeu principal. |
+| A1, B1 et étape 1 · Parcelle | [#9](https://github.com/Datamatt1/projet-lanterne/pull/9), [#13](https://github.com/Datamatt1/projet-lanterne/pull/13) et [#22](https://github.com/Datamatt1/projet-lanterne/pull/22) intégrées : caméra, personnage et départ sur la parcelle réelle. Décor de la parcelle soigné dans [#47](https://github.com/Datamatt1/projet-lanterne/pull/47). |
+| Étapes 2 à 4 · Récolte et outil | [#24](https://github.com/Datamatt1/projet-lanterne/pull/24), [#26](https://github.com/Datamatt1/projet-lanterne/pull/26) et [#28](https://github.com/Datamatt1/projet-lanterne/pull/28) intégrées : ramassage, établi, hache et coupe des arbres. |
+| Étapes 5 et 6 · Foyer et berge | [#30](https://github.com/Datamatt1/projet-lanterne/pull/30) et [#32](https://github.com/Datamatt1/projet-lanterne/pull/32) intégrées : entrer dans le foyer, rejoindre la rivière par le chemin est et revenir avec son équipement. La berge, le pont et le ponton ont été retravaillés dans [#51](https://github.com/Datamatt1/projet-lanterne/pull/51), sans modifier leurs collisions. |
+| Étape 7 · Pêche | [#35](https://github.com/Datamatt1/projet-lanterne/pull/35), [#41](https://github.com/Datamatt1/projet-lanterne/pull/41), [#43](https://github.com/Datamatt1/projet-lanterne/pull/43) et [#45](https://github.com/Datamatt1/projet-lanterne/pull/45) intégrées : canne à fabriquer, défi de tension, lancer et remontée animés, résultat et son de réussite. La tenue de la canne a été corrigée dans [#49](https://github.com/Datamatt1/projet-lanterne/pull/49). |
+| Étapes 8 et 9 · Inventaire et sauvegarde | [#36](https://github.com/Datamatt1/projet-lanterne/pull/36) et [#38](https://github.com/Datamatt1/projet-lanterne/pull/38) intégrées : sac, barre rapide, coffre et reprise versionnée du foyer. Le prototype du Hameau [#12](https://github.com/Datamatt1/projet-lanterne/pull/12) reste séparé. |
+| Étape 10A · Première lanterne | [#39](https://github.com/Datamatt1/projet-lanterne/issues/39) reste ouvert et réservé à Théo. L’éclairage ou les lanternes déjà visibles dans le décor ne remplacent pas le craft, la pose, le déplacement et la reprise de la lanterne du joueur. |
+| Étapes 10B et suivantes | Appentis après la 10A. Habitants, zone dangereuse, démo et coop complète ne sont pas livrés. |
 
-Ne pas doubler un ticket actif. Après livraison du foyer, la prochaine liaison jouable reste la berge à l’est (étape 6). Pour tout lot visuel, examiner le résultat avec le personnage, le zoom et la caméra utilisés dans le jeu.
+**Recette de la prochaine livraison.** Depuis une partie de test existante, fabriquer la lanterne, refuser une pose devant un accès, la poser et l’allumer dans un emplacement valide, annuler un déplacement puis relancer le jeu. Retrouver la lampe, son éclairage et le stock sans doublon ; vérifier que le chemin parcelle ↔ foyer ↔ berge et la pêche restent jouables. Le chantier [#39](https://github.com/Datamatt1/projet-lanterne/issues/39) fixe la recette exacte et le partage du travail. Pas d’appentis dans ce lot.
 
 ## Vue d’ensemble
 

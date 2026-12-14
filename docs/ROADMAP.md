@@ -1,10 +1,10 @@
 # Roadmap de Projet Lanterne
 
-Le premier jalon est prêt à être découpé en issues. Les jalons suivants dépendent des parties jouées ensemble. Chaque jalon se termine par un parcours dans une build que les deux frères peuvent lancer.
+Le jeu se construit par livraisons jouables sur une même partie. Les jalons suivants dépendent des parties jouées ensemble. Chaque jalon se termine par un parcours dans une build que les deux frères peuvent lancer.
 
 [Première soirée jouable](PREMIERE_SOIREE.md) · [Vision et roadmap détaillées](ROADMAP_COMPLETE.md) · [Relais GitHub entre les Dots](RELAIS_DOTS.md)
 
-[Plan des livraisons jouables et critères de recette](ROADMAP_EXECUTION.md) : commencer par une seule partie sur la parcelle ; la vision générale reste dans la roadmap complète.
+[Plan des livraisons jouables et critères de recette](ROADMAP_EXECUTION.md) : voir ce qui est déjà jouable et le prochain lot réservé, sans remplacer la vision du jeu final.
 
 ## Vue d’ensemble
 

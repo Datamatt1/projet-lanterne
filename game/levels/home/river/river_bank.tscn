@@ -1,0 +1,21 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://levels/home/river/river_bank.gd" id="1"]
+
+[node name="BergeDesSaules" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Arrival" type="Marker3D" parent="."]
+position = Vector3(-6.7, 0, 3.05)
+
+[node name="Return" type="Marker3D" parent="."]
+position = Vector3(-8.2, 0, 3.05)
+
+[node name="Bridge" type="Marker3D" parent="."]
+position = Vector3(0, 0, 1.65)
+
+[node name="FishingView" type="Marker3D" parent="."]
+position = Vector3(4.5, 0, -2.35)
+
+[node name="WillowDetour" type="Marker3D" parent="."]
+position = Vector3(6.7, 0, 4.65)

@@ -1,7 +1,7 @@
 config_version=5
 [application]
 config/name="Projet Lanterne"
-run/main_scene="res://Maquette.tscn"
+run/main_scene="res://levels/home/first_evening.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 [display]
 window/size/viewport_width=1280
@@ -15,3 +15,65 @@ renderer/rendering_method="gl_compatibility"
 anti_aliasing/quality/msaa_3d=2
 lights_and_shadows/directional_shadow/size=4096
 environment/defaults/default_clear_color=Color(0.10,0.10,0.17,1)
+
+[input]
+
+lanterne_left={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"keycode":81), Object(InputEventKey,"keycode":65), Object(InputEventKey,"keycode":4194319)]
+}
+
+lanterne_right={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"keycode":68), Object(InputEventKey,"keycode":4194321)]
+}
+
+lanterne_forward={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"keycode":90), Object(InputEventKey,"keycode":87), Object(InputEventKey,"keycode":4194320)]
+}
+
+lanterne_back={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"keycode":83), Object(InputEventKey,"keycode":4194322)]
+}
+
+lanterne_orbit_left={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"keycode":69)]
+}
+
+lanterne_orbit_right={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"keycode":82)]
+}
+
+lanterne_interact={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"keycode":70)]
+}
+
+lanterne_zoom_in={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,"button_index":4)]
+}
+
+lanterne_zoom_out={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,"button_index":5)]
+}
+
+lanterne_inventory={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"keycode":73)]
+}
+
+lanterne_tool_axe={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":49)]
+}
+
+lanterne_tool_rod={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":50)]
+}
