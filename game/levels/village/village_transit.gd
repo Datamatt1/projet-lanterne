@@ -1,6 +1,7 @@
 extends Node3D
 ## Le déplacement garde le même joueur, la même caméra et la même partie.
 const VillageScene := preload("res://levels/village/village_quartiers.tscn")
+const Residents := preload("res://levels/village/residents/habitants_village.gd")
 const FAR_SIDE := Vector3(400,0,46)
 const REACH := 0.94
 var bank: Node3D
@@ -10,6 +11,9 @@ var entrance: Marker3D
 var prompt: Label
 var heading: Label
 var active := false
+var inhabitants: Node3D
+# Injection locale de silhouettes synthétiques, réservée aux recettes.
+var _resident_fixture_factory: Callable
 var previous_yaw: float
 var previous_size: float
 
@@ -51,6 +55,8 @@ func cross() -> void:
 	if not can_cross():
 		return
 	if active:
+		if is_instance_valid(inhabitants):
+			inhabitants.on_exit()
 		bank.place(entrance.global_position + Vector3(-1.48,0,0),previous_yaw,previous_size)
 		village.hide()
 		village.process_mode=Node.PROCESS_MODE_DISABLED
@@ -63,6 +69,16 @@ func cross() -> void:
 			add_child(village)
 		village.process_mode=Node.PROCESS_MODE_INHERIT
 		village.show()
+		if not is_instance_valid(inhabitants) and (_resident_fixture_factory.is_valid() or Residents.assets_ready()):
+			var save := player.get_parent().get_node_or_null("HomeProfile")
+			inhabitants = Residents.new()
+			inhabitants.name = "Habitants"
+			village.add_child(inhabitants)
+			if not inhabitants.setup(self, save, _resident_fixture_factory):
+				inhabitants.free()
+				inhabitants = null
+		if is_instance_valid(inhabitants):
+			inhabitants.on_enter()
 		previous_yaw=bank.rig.yaw_goal
 		previous_size=bank.rig.size_goal
 		var point: Marker3D=village.markers.get_node("Arrival")

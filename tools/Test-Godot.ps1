@@ -165,6 +165,28 @@ try {
         Invoke-Godot -Name ('appentis-' + $mode) -Arguments @('--quit-after','900','--script','res://levels/home/appentis/check_appentis.gd','--',('--'+$mode)) -Marker ('^LANTERNE_APPENTIS ' + $expected + '$') -Minimum 1
     }
 
+    foreach ($mode in @('accept-pli','read-pli')) {
+        Invoke-Godot -Name ('appentis-' + $mode) -Arguments @('--quit-after','900','--script','res://levels/home/appentis/check_appentis.gd','--',('--'+$mode)) -Marker '^LANTERNE_APPENTIS 3/3$' -Minimum 1
+    }
+
+    $env:LANTERNE_TEST_PROFILE_DIR = Join-Path $logs ('lanterne-profile-test-pli-' + [guid]::NewGuid().ToString('N'))
+    $null = [IO.Directory]::CreateDirectory($env:LANTERNE_TEST_PROFILE_DIR)
+    Invoke-Godot -Name 'format-pli-v5' -Arguments @('--quit-after','900','--script','res://save/check_profile_v5.gd') -Marker '^LANTERNE_FORMAT_V5 20/20$' -Minimum 1
+    $env:LANTERNE_TEST_PROFILE_DIR = Join-Path $logs ('lanterne-profile-test-pli-relance-' + [guid]::NewGuid().ToString('N'))
+    $null = [IO.Directory]::CreateDirectory($env:LANTERNE_TEST_PROFILE_DIR)
+    foreach ($mode in @('confier','livrer','relire')) {
+        $env:LANTERNE_TEST_MODE = $mode
+        $expected = @{'confier'='6/6';'livrer'='10/10';'relire'='3/3'}[$mode]
+        Invoke-Godot -Name ('pli-' + $mode) -Arguments @('--quit-after','1800','--script','res://save/check_home_pli_restart.gd') -Marker ('^LANTERNE_PLI_' + $mode + ' ' + $expected + '$') -Minimum 1
+    }
+
+    $env:LANTERNE_TEST_PROFILE_DIR = Join-Path $logs ('lanterne-profile-test-village-habite-' + [guid]::NewGuid().ToString('N'))
+    $null = [IO.Directory]::CreateDirectory($env:LANTERNE_TEST_PROFILE_DIR)
+    if (-not (Test-Path -LiteralPath (Join-Path $project 'levels/village/residents/_assets_prives') -PathType Container)) {
+        Invoke-Godot -Name 'village-sans-modeles' -Arguments @('--fixed-fps','60','--quit-after','8000','--script','res://levels/village/residents/check_village_habite.gd','--','--sans-modeles') -Marker '^LANTERNE_SANS_MODELES 11/11$' -Minimum 1
+    }
+    Invoke-Godot -Name 'village-habite' -Arguments @('--fixed-fps','60','--quit-after','18000','--script','res://levels/village/residents/check_village_habite.gd') -Marker '^LANTERNE_CARTE_DIALOGUE 32/32$' -Minimum 1
+
     $env:LANTERNE_TEST_PROFILE_DIR = Join-Path $logs ('lanterne-profile-test-peche-' + [guid]::NewGuid().ToString('N'))
     $null = [IO.Directory]::CreateDirectory($env:LANTERNE_TEST_PROFILE_DIR)
     foreach ($mode in @('write','read')) {
