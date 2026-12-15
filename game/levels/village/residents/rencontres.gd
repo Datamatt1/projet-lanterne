@@ -2,6 +2,8 @@ extends CanvasLayer
 ## Adaptateur du prototype. La scène injecte le joueur, les acteurs et un itinéraire par paire de repères.
 const Residents := preload("res://levels/village/residents/habitants.gd")
 const Pli := preload("res://levels/village/residents/pli_transaction.gd")
+const PLI_OBJECTIVE := "Le pli du soir · Remettre le pli à Mina"
+const MINA_LANDMARKS := {"bibliotheque": "la bibliothèque", "place": "la place"}
 const REACH := 2.0
 const MINUTES_PER_REAL_SECOND := 1.7
 var rules := Residents.new()
@@ -104,8 +106,17 @@ func _ready() -> void:
 	hint.add_theme_font_size_override("font_size", 18)
 	add_child(hint)
 	journal = Label.new()
-	journal.position = Vector2(26, 112)
+	journal.add_theme_font_size_override("font_size", 19)
+	journal.add_theme_constant_override("outline_size", 6)
+	journal.add_theme_color_override("font_outline_color", Color("#19282c"))
+	journal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	journal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(journal)
+	journal.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	journal.offset_left = 26
+	journal.offset_right = -26
+	journal.offset_top = 112
+	journal.offset_bottom = 112
 	panel = PanelContainer.new()
 	panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	panel.offset_left = -300
@@ -192,6 +203,9 @@ func _physics_process(delta: float) -> void:
 	focused_id = "" if paths != null and player.controls_suspended and not panel.visible else _nearest()
 	hint.text = "" if focused_id.is_empty() or panel.visible else "F · Parler à %s" % roster[focused_id].name
 
+	if pli.state() == "confie":
+		_refresh_journal()
+
 func _near(id: String) -> bool:
 	return is_instance_valid(player) and actors.has(id) and player.global_position.distance_squared_to(actors[id].global_position) <= REACH * REACH
 
@@ -264,11 +278,36 @@ func _choose() -> void:
 func _refresh_journal() -> void:
 	match pli.state():
 		"confie":
-			journal.text = "Le pli du soir · Remettre le pli à Mina"
+			var subtitle := _mina_landmark()
+			var text := PLI_OBJECTIVE if subtitle.is_empty() else PLI_OBJECTIVE + "\n" + subtitle
+			if journal.text != text:
+				journal.text = text
 		"livre":
 			journal.text = "Le pli du soir · Terminé"
 		_:
 			journal.text = ""
+
+func _mina_landmark() -> String:
+	if not is_instance_valid(actors.get("mina")) or not roster.has("mina"):
+		return ""
+	var status := rules.whereabouts(roster["mina"], minute)
+	var dest: String = MINA_LANDMARKS.get(status.to, "")
+	if dest.is_empty():
+		return ""
+	if paths != null:
+		if not paths.ids.has(status.to):
+			return ""
+	elif not markers.has(status.to):
+		return ""
+	if status.travel < 1.0 and status.from != status.to:
+		# Ne pas annoncer un trajet si le déplacement suit son repli au départ.
+		if paths != null:
+			if not route_cache.has("mina:%s>%s" % [status.from, status.to]):
+				return ""
+		elif routes.get("%s>%s" % [status.from, status.to], PackedVector3Array()).is_empty():
+			return ""
+		return "Mina se dirige vers %s." % dest
+	return "Mina est près de la bibliothèque." if status.to == "bibliotheque" else "Mina est sur la place."
 
 func _close() -> void:
 	if owns_control_lock and is_instance_valid(player):
