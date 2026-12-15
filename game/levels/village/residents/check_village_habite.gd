@@ -76,6 +76,7 @@ func run() -> void:
 	var mina: Node3D = residents.actors.mina
 	var ui: CanvasLayer = residents.ui
 	await check_paths(village, residents)
+	verify(ui.journal.text.is_empty(), "pas d’indice avant d’accepter le pli")
 	verify(animate(tao, &"Idle") and animate(mina, &"Idle"), "acteurs de Tao et Mina, animation Idle")
 	var fallthrough := [0]
 	forage.empty_interact_requested.connect(func(): fallthrough[0] += 1)
@@ -87,15 +88,22 @@ func run() -> void:
 	ui.accept.pressed.emit()
 	verify(profile.pli_state() == "confie" and forage.inventory.count(forage.Ledger.Storage.BAG, &"wood") == 0, "le pli est confié, aucun crédit")
 	ui._close()
+	await check_mina_journal(residents, profile)
 	for point: Vector3 in [Vector3(3.55,0,3), Vector3(3.55,0,-4), Vector3(3.55,0,-8), Vector3(7,0,-8)]:
 		verify(await walk(q + point,450), "chemin de la bibliothèque %s" % point)
 	verify(await walk(library.global_position,340) and player.is_on_floor(), "bibliothèque atteinte à pied")
 	await tap()
 	verify(ui.speaker_id == "mina" and transit.active and fallthrough[0] == 0, "F ouvre seulement le dialogue de Mina")
 	animate(mina, &"Wave")
+	var filled := forage.inventory.exchange({}, {&"stone": 240})
+	ui.accept.pressed.emit()
+	verify(filled and profile.pli_state() == "confie" and ui.journal.text.contains("près de la bibliothèque")
+		and ui.body.text.contains("Ton sac est plein"), "sac plein : le pli et l’indice restent")
+	verify(forage.inventory.exchange({&"stone": 20}, {}), "une place libérée pour la récompense")
 	ui.accept.pressed.emit()
 	ui.accept.pressed.emit()
 	verify(profile.pli_state() == "livre" and forage.inventory.count(forage.Ledger.Storage.BAG, &"wood") == 1, "remise unique via le dialogue")
+	verify(ui.journal.text == "Le pli du soir · Terminé", "remise : l’indice disparaît immédiatement")
 	ui._close()
 	for point: Vector3 in [Vector3(7,0,-8), Vector3(3.55,0,-8), Vector3(3.55,0,-4), Vector3(3.55,0,3), Vector3(2,0,7)]:
 		verify(await walk(q + point,500), "retour à pied %s" % point)
@@ -113,6 +121,32 @@ func run() -> void:
 	clear_move()
 	print("LANTERNE_CARTE_DIALOGUE %d/%d" % [passed, passed+failed])
 	quit(0 if failed == 0 else 1)
+
+
+func check_mina_journal(residents: Node3D, profile: Node) -> void:
+	var ui: CanvasLayer = residents.ui
+	var old_minute: float = ui.minute
+	var stored: Dictionary = profile.store.load_profile()
+	verify(stored.status == "main" and stored.profile.pli_du_soir == "confie"
+		and ui.bind_progress(residents._commit, {"id": "pli_du_soir", "state": stored.profile.pli_du_soir})
+		and ui.journal.text.ends_with("Mina est près de la bibliothèque."), "le pli restauré réaffiche l’indice de la bibliothèque")
+	var offset: float = ui.roster.mina.offset
+	ui.minute = 1080.0 + offset + 10.0
+	await frames(2)
+	verify(ui.journal.text.ends_with("Mina se dirige vers la place."), "en trajet : prochain repère, et non le départ")
+	ui.minute = 1080.0 + offset + ui.rules.TRAVEL + 1.0
+	await frames(2)
+	verify(ui.journal.text.ends_with("Mina est sur la place."), "à l’arrêt sur la place")
+	ui.minute = 360.0 + offset + 10.0
+	await frames(2)
+	verify(ui.journal.text.ends_with("Mina se dirige vers la bibliothèque."), "le lendemain, retour vers la bibliothèque")
+	var mina: Node3D = residents.actors.mina
+	residents.actors.erase("mina")
+	await frames(2)
+	verify(ui.journal.text == ui.PLI_OBJECTIVE, "sans Mina : objectif sans indice trompeur")
+	residents.actors["mina"] = mina
+	ui.minute = old_minute
+	await frames(2)
 
 
 func animate(actor: Node3D, clip: StringName) -> bool:
