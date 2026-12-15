@@ -54,7 +54,18 @@ func run() -> void:
 		await tap()
 		verify(transit.active and not transit.prompt.visible, "%d · pas de rebond à l’arrivée au Village" % num)
 		var q: Vector3 = village.global_position
-		verify(await walk(q + Vector3(2,0,7), 380) and await walk(q + Vector3(2,0,20), 360) and transit.prompt.visible, "%d · aller à la place puis retour à la sortie" % num)
+		verify(await walk(q + Vector3(2,0,7), 380), "%d · accès au marché" % num)
+		if i == 0 or i == VOYAGES - 1:
+			var boite := village.get_node_or_null("Markers/Mailbox") as Marker3D
+			var bibliotheque := village.get_node_or_null("Markers/Library") as Marker3D
+			verify(boite != null and bibliotheque != null, "%d · les deux repères de la première interaction sont présents" % num)
+			if boite == null or bibliotheque == null:
+				break
+			verify(await walk(q + Vector3(3.55,0,3), 320) and await walk(boite.global_position, 260) and player.is_on_floor(), "%d · boîte aux lettres atteinte à pied" % num)
+			verify(await walk(q + Vector3(3.55,0,3), 320) and await walk(q + Vector3(3.55,0,-4), 450) and await walk(q + Vector3(3.55,0,-8), 340) and await walk(q + Vector3(7,0,-8), 320) and await walk(bibliotheque.global_position, 340) and player.is_on_floor(), "%d · bibliothèque atteinte à pied depuis la boîte" % num)
+			verify(not transit.prompt.visible, "%d · aucune interaction de sortie devant la bibliothèque" % num)
+			verify(await walk(q + Vector3(7,0,-8), 340) and await walk(q + Vector3(3.55,0,-8), 320) and await walk(q + Vector3(3.55,0,-4), 340) and await walk(q + Vector3(3.55,0,3), 500) and await walk(q + Vector3(2,0,7), 350), "%d · retour au marché depuis la bibliothèque" % num)
+		verify(await walk(q + Vector3(2,0,20), 360) and transit.prompt.visible, "%d · retour à la sortie" % num)
 		await tap()
 		verify(not transit.active and bank.river.visible and not village.visible, "%d · F rend la Berge" % num)
 		if transit.active:
@@ -83,3 +94,4 @@ func run() -> void:
 	if ok:
 		print("LANTERNE_VILLAGE_SERIE_OK 10/10")
 	quit(0 if ok else 1)
+
