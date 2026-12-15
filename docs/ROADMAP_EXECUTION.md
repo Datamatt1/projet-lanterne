@@ -23,6 +23,8 @@ La roadmap complète reste la vision du jeu final. Ce document fixe **l’ordre 
 
 **Livré : le premier échange au village.** Tao confie un pli à remettre à Mina. Une partie fictive a permis de vérifier le retour à pied après relance, le refus de remise quand le sac est plein et l’absence de second crédit. La récompense actuelle est une unité de bois ; aucune utilisation au foyer n’est imposée par la quête. Les suites du jalon restent suivies dans [#7](https://github.com/Datamatt1/projet-lanterne/issues/7). La zone dangereuse, la démo et la coop restent des étapes ultérieures.
 
+**Finition en parallèle côté Matthieu :** [#73](https://github.com/Datamatt1/projet-lanterne/issues/73), rendre l’établi lisible et utilisable au clavier pour toutes les recettes. Aucune modification du Village ni du modèle de sauvegarde. La [PR #72](https://github.com/Datamatt1/projet-lanterne/pull/72) a déjà rendu le dialogue du pli jouable au clavier ; l’étape 11 demande encore une récompense qui se réutilise réellement au foyer.
+
 ## Vue d’ensemble
 
 | Étape | Le joueur peut… | La preuve attendue |
