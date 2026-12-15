@@ -3,8 +3,12 @@
   "gallery": [],
   "devlog": [
     {
+      "title": "Le premier pli du Village des Saules",
+      "summary": "PR #62 (f2434fe). Tao confie un pli à remettre à Mina. La demande reprend après relance, un sac plein ne la consomme pas et la récompense ne peut être retirée qu’une fois. Le code est intégré ; le village sans les modèles locaux garde son accès mais n’affiche pas les habitants."
+    },
+    {
       "title": "Le Village des Saules est accessible à pied",
-      "summary": "PR #56 (fa3b7ce). Depuis la berge, on rejoint quatre quartiers et on franchit deux ponts. Le retour conserve le cadrage et le stock. La recette #58 a validé dix allers-retours. Les habitants et les quêtes ne sont pas encore intégrés."
+      "summary": "PR #56 (fa3b7ce). Depuis la berge, on rejoint quatre quartiers et on franchit deux ponts. Le retour conserve le cadrage et le stock. La recette #58 a validé dix allers-retours. Ce lot portait sur le décor et l’accès au village."
     },
     {
       "title": "Un appentis pour agrandir le foyer",
