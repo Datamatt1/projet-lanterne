@@ -85,9 +85,19 @@ func run() -> void:
 	await tap()
 	verify(ui.speaker_id == "tao" and transit.active and fallthrough[0] == 0, "F ouvre seulement le dialogue de Tao")
 	animate(tao, &"Wave")
-	ui.accept.pressed.emit()
-	verify(profile.pli_state() == "confie" and forage.inventory.count(forage.Ledger.Storage.BAG, &"wood") == 0, "le pli est confié, aucun crédit")
-	ui._close()
+	verify(root.gui_get_focus_owner() == ui.accept, "Tao : action principale sélectionnée à l’ouverture")
+	await tap_key(KEY_TAB)
+	verify(root.gui_get_focus_owner() == ui._close_button, "Tab sélectionne le refus")
+	await tap_key(KEY_ENTER)
+	verify(not ui.panel.visible and not player.controls_suspended and profile.pli_state() == "a_proposer",
+		"refus au clavier : aucun changement de profil et marche rendue")
+	await tap()
+	await tap_key(KEY_ENTER)
+	verify(profile.pli_state() == "confie" and forage.inventory.count(forage.Ledger.Storage.BAG, &"wood") == 0,
+		"le pli est confié par Entrée, aucun crédit")
+	verify(root.gui_get_focus_owner() == ui._close_button, "après acceptation, focus transféré à Fermer")
+	await tap_key(KEY_ESCAPE)
+	verify(not ui.panel.visible and not player.controls_suspended, "Échap referme et rend les commandes")
 	await check_mina_journal(residents, profile)
 	for point: Vector3 in [Vector3(3.55,0,3), Vector3(3.55,0,-4), Vector3(3.55,0,-8), Vector3(7,0,-8)]:
 		verify(await walk(q + point,450), "chemin de la bibliothèque %s" % point)
@@ -95,16 +105,19 @@ func run() -> void:
 	await tap()
 	verify(ui.speaker_id == "mina" and transit.active and fallthrough[0] == 0, "F ouvre seulement le dialogue de Mina")
 	animate(mina, &"Wave")
+	verify(root.gui_get_focus_owner() == ui.accept, "Mina : Remettre le pli sélectionné")
 	var filled := forage.inventory.exchange({}, {&"stone": 240})
-	ui.accept.pressed.emit()
+	await tap_key(KEY_ENTER)
 	verify(filled and profile.pli_state() == "confie" and ui.journal.text.contains("près de la bibliothèque")
 		and ui.body.text.contains("Ton sac est plein"), "sac plein : le pli et l’indice restent")
+	verify(root.gui_get_focus_owner() == ui.accept, "sac plein : remise toujours sélectionnée")
 	verify(forage.inventory.exchange({&"stone": 20}, {}), "une place libérée pour la récompense")
-	ui.accept.pressed.emit()
-	ui.accept.pressed.emit()
-	verify(profile.pli_state() == "livre" and forage.inventory.count(forage.Ledger.Storage.BAG, &"wood") == 1, "remise unique via le dialogue")
+	await tap_key(KEY_ENTER)
+	verify(ui.panel.visible and root.gui_get_focus_owner() == ui._close_button, "après remise, focus transféré à Fermer")
+	await tap_key(KEY_ENTER)
+	verify(not ui.panel.visible and not player.controls_suspended and profile.pli_state() == "livre"
+		and forage.inventory.count(forage.Ledger.Storage.BAG, &"wood") == 1, "remise unique puis fermeture au clavier")
 	verify(ui.journal.text == "Le pli du soir · Terminé", "remise : l’indice disparaît immédiatement")
-	ui._close()
 	for point: Vector3 in [Vector3(7,0,-8), Vector3(3.55,0,-8), Vector3(3.55,0,-4), Vector3(3.55,0,3), Vector3(2,0,7)]:
 		verify(await walk(q + point,500), "retour à pied %s" % point)
 	# Chevauchement forcé pour éprouver l'arbitrage, pas un emplacement de livraison.
@@ -202,3 +215,13 @@ func check_paths(village: Node3D, residents: Node3D) -> void:
 	verify(sample.distance_to(before_tao) > .01 and motion.current_animation == &"Walk", "Tao avance en jouant Walk")
 	ui.minute = old
 	await frames(9)
+
+
+func tap_key(key: Key) -> void:
+	for held in [true, false]:
+		var event := InputEventKey.new()
+		event.keycode = key
+		event.physical_keycode = key
+		event.pressed = held
+		Input.parse_input_event(event)
+		await frames(3)
