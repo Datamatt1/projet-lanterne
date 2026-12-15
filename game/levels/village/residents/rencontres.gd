@@ -56,20 +56,30 @@ func bind_village(walker: Node3D, named_actors: Dictionary, graph: RefCounted) -
 			_play(id, &"Idle")
 			animator.seek(fposmod(float((record.offset * 31) % 147) / 100.0, animator.current_animation_length), true)
 
+const Places := preload("res://levels/village/residents/places_habitants.gd")
+
+func place_for(id: String, stop: String) -> Vector3:
+	var at: Vector3 = paths.spot(stop)
+	var lane := Places.offset(stop,id)
+	var offset: Vector3 = paths.village.global_basis * Vector3(lane.x,0,lane.y)
+	return at + offset
+
 func _target(id: String, status: Dictionary) -> Vector3:
 	var t: float = status.travel
 	var f: String = status.from
 	var d: String = status.to
-	var here: Vector3 = paths.spot(d)
-	if t < 1.0 and f != d:
-		var key := "%s>%s" % [f,d]
-		if not route_cache.has(key):
-			route_cache[key] = paths.itinerary(f,d)
-		var route: PackedVector3Array = route_cache[key]
-		here = rules.at_path(route,t) if not route.is_empty() else paths.spot(f)
-	# Small, fixed lateral lanes keep people legible around shared stops.
-	var theta := float(roster[id].offset) * 2.39996323
-	return here + Vector3(cos(theta),0,sin(theta))*0.22
+	var destination := place_for(id,d)
+	if t >= 1.0 or f == d:
+		return destination
+	var key := "%s:%s>%s" % [id,f,d]
+	if not route_cache.has(key):
+		var route: PackedVector3Array = paths.itinerary(f,d)
+		if route.is_empty():
+			return place_for(id,f)
+		route.insert(0,place_for(id,f))
+		route.append(destination)
+		route_cache[key] = route
+	return rules.at_path(route_cache[key],t)
 
 func _play(id: String, clip: StringName) -> void:
 	var a: AnimationPlayer = motion.get(id)

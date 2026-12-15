@@ -115,6 +115,11 @@ if (Test-Path -LiteralPath (Join-Path $project $village) -PathType Leaf) {
     Invoke-Godot -Name 'village-dix-allers-retours' -Arguments @('--fixed-fps','60','--quit-after','50000','--script','res://levels/village/check_village_serie.gd','--','--lanterne-no-profile') -Marker '^LANTERNE_VILLAGE_SERIE_OK 10/10$' -Minimum 1
 }
 
+$places = 'levels/village/residents/check_village_places.gd'
+if (Test-Path -LiteralPath (Join-Path $project $places) -PathType Leaf) {
+    Invoke-Godot -Name 'village-places-habitants' -Arguments @('--fixed-fps','60','--quit-after','2400','--script',('res://'+$places)) -Marker '^LANTERNE_PLACES 6/6$' -Minimum 1
+}
+
 $grip = 'actors/art/check_scout_fishing_grip.gd'
 if (Test-Path -LiteralPath (Join-Path $project $grip) -PathType Leaf) {
     Invoke-Godot -Name 'prise-canne-eclaireur' -Arguments @('--fixed-fps','60','--quit-after','1800','--script',('res://'+$grip)) -Marker '^LANTERNE_PRISE 5/5' -Minimum 1
