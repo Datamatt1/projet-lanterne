@@ -252,6 +252,7 @@ func _open(id: String) -> void:
 			owns_control_lock = true
 	_show_dialogue()
 	panel.show()
+	(accept if accept.visible else _close_button).grab_focus()
 
 func _show_dialogue() -> void:
 	var record: Dictionary = roster[speaker_id]
@@ -274,6 +275,8 @@ func _choose() -> void:
 		return
 	_refresh_journal()
 	_show_dialogue()
+	if not accept.visible:
+		_close_button.grab_focus()
 
 func _refresh_journal() -> void:
 	match pli.state():
