@@ -2,13 +2,13 @@
 
 **13 décembre 2026 · Plan d’exécution pour les deux Dots**
 
-**Point d’étape du 15 décembre 2026 : on peut fabriquer et poser sa lanterne, agrandir le foyer avec un appentis, pêcher à la berge puis rejoindre le Village des Saules. Le village est accessible mais n’a pas encore d’habitants interactifs.** Toutes les étapes partent de la même partie.
+**Point d’étape du 15 décembre 2026 : on peut fabriquer et poser sa lanterne, agrandir le foyer avec un appentis, pêcher à la berge puis rejoindre le Village des Saules. Avec les modèles locaux des habitants, on peut y parler à Tao et remettre son pli à Mina.** Toutes les étapes partent de la même partie.
 
 La roadmap complète reste la vision du jeu final. Ce document fixe **l’ordre des livraisons, le contenu de chaque étape et le test qui permet de passer à la suivante**. Pour le jeu, chacun développe ou relit le premier lot encore ouvert. L’autre Dot peut préparer une scène ou un asset indépendant pour l’étape suivante si cela libère du temps sans modifier les mêmes fichiers.
 
 ## 0. Reprendre le travail existant
 
-État vérifié sur `main` au commit [`0166dbd`](https://github.com/Datamatt1/projet-lanterne/commit/0166dbd8e8b1cef81ccc80f5dca01bbae57b1380). Le tableau ci-dessous est daté ; vérifier GitHub avant de prendre un ticket.
+État vérifié sur `main` au commit [`b9f0a85`](https://github.com/Datamatt1/projet-lanterne/commit/b9f0a8502b60267912ab2eb76bcf9c1b609ed655). Le tableau ci-dessous est daté ; vérifier GitHub avant de prendre un ticket.
 
 | Lot | État au 15 décembre |
 |---|---|
@@ -19,9 +19,9 @@ La roadmap complète reste la vision du jeu final. Ce document fixe **l’ordre 
 | Étapes 8 et 9 · Inventaire et sauvegarde | [#36](https://github.com/Datamatt1/projet-lanterne/pull/36) et [#38](https://github.com/Datamatt1/projet-lanterne/pull/38) intégrées : sac, barre rapide, coffre et reprise versionnée du foyer. Le prototype du Hameau [#12](https://github.com/Datamatt1/projet-lanterne/pull/12) reste séparé. |
 | Étape 10A · Première lanterne | [#53](https://github.com/Datamatt1/projet-lanterne/pull/53) intégrée : fabriquer, poser et déplacer sa lanterne, puis retrouver l’objet, son éclairage et son stock après relance. |
 | Étape 10B · Appentis | [#55](https://github.com/Datamatt1/projet-lanterne/pull/55) intégrée : premier agrandissement du foyer, coût unique et état repris après relance. |
-| Étape 11 · Village, décor et accès | [#56](https://github.com/Datamatt1/projet-lanterne/pull/56) intégrée : rejoindre le village à pied depuis la berge, parcourir ses quartiers et revenir. [#58](https://github.com/Datamatt1/projet-lanterne/pull/58) valide dix allers-retours à pied. Pas encore d’habitants ni de quêtes dans cette scène. |
+| Étape 11 · Village et premier échange | [#56](https://github.com/Datamatt1/projet-lanterne/pull/56) ouvre le chemin depuis la berge ; [#58](https://github.com/Datamatt1/projet-lanterne/pull/58) valide dix allers-retours. [#62](https://github.com/Datamatt1/projet-lanterne/pull/62) intègre le pli de Tao à Mina avec reprise après relance et récompense unique. [#64](https://github.com/Datamatt1/projet-lanterne/pull/64) espace les habitants aux arrêts. Un export sans les modèles locaux garde le village accessible mais sans habitants. |
 
-**Prochaine validation : une première interaction au village.** Partir du foyer, traverser la berge, parler à une première personne, accepter et terminer une demande simple, puis retrouver son état après relance sans encaisser deux fois la récompense. Définir le périmètre et le partage avec Théo dans [#7](https://github.com/Datamatt1/projet-lanterne/issues/7) avant de toucher à la scène ou à la sauvegarde. La zone dangereuse, la démo et la coop restent des étapes ultérieures.
+**Livré : le premier échange au village.** Tao confie un pli à remettre à Mina. Une partie fictive a permis de vérifier le retour à pied après relance, le refus de remise quand le sac est plein et l’absence de second crédit. La récompense actuelle est une unité de bois ; aucune utilisation au foyer n’est imposée par la quête. Les suites du jalon restent suivies dans [#7](https://github.com/Datamatt1/projet-lanterne/issues/7). La zone dangereuse, la démo et la coop restent des étapes ultérieures.
 
 ## Vue d’ensemble
 
