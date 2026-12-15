@@ -55,7 +55,7 @@ func _initialize() -> void:
 	current.load_profile()
 	check(current.save_profile(v4).ok and current.save_profile(late).ok, "V5 commis et secours V4 conservé")
 	var future := late.duplicate(true)
-	future.version = 6
+	future.version = Format.VERSION + 1
 	var encoded := JSON.stringify(future)
 	var principal := current.directory.path_join(Store.MAIN)
 	var secours := current.directory.path_join(Store.BACKUP)

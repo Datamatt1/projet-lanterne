@@ -39,7 +39,7 @@ func _initialize() -> void:
 	future.load_profile()
 	check(future.save_profile(before).ok and future.save_profile(after).ok, "cas version future avec secours préparé")
 	var newer := after.duplicate(true)
-	newer.version = 6
+	newer.version = Store.Format.VERSION + 1
 	write(future.directory.path_join(Store.MAIN), JSON.stringify(newer))
 	check(future.load_profile().reason == "unsupported_version", "ne reprend pas silencieusement une version plus ancienne")
 	check(not future.save_profile(after).ok and JSON.parse_string(FileAccess.get_file_as_string(future.directory.path_join(Store.MAIN))).version == newer.version, "le fichier d’une autre version reste intact")
