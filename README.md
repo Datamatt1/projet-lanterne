@@ -10,11 +10,18 @@ Aventure de vie et d’exploration dans une campagne en miniature. Se construire
 
 Importez `game/project.godot` avec **Godot 4.8 standard** (GDScript, rendu Compatibility), puis lancez le projet avec **F5**. Version vérifiée localement : `4.8.stable.official.6b1d9928d`. Pour ouvrir depuis un terminal, avec Godot dans le PATH, lancez `godot --path game`.
 
-- ZQSD, WASD ou flèches pour marcher.
-- E/R pour pivoter de 45°, molette pour zoomer.
-- Depuis l’arrivée de la parcelle, rejoignez la maison, contournez-la jusqu’à l’établi, puis suivez le sentier de l’Est.
+- **ZQSD**, **WASD** ou **flèches** pour marcher ; **E/R** pour pivoter ; **molette** pour zoomer.
+- **F** pour l’action indiquée à l’écran ; **I** pour ouvrir le sac ; **Échap** pour fermer un panneau.
 
-C’est la première soirée du jeu. L’établi et la porte sont encore des repères ; le sentier n’ouvre pas encore sur une autre zone. Voir le [guide de la parcelle et sa recette](docs/PARCELLE_JOUABLE.md).
+### La promenade des Saules
+
+1. Sur la parcelle, approchez-vous de l’établi ou de la porte du foyer, puis appuyez sur **F** quand l’action s’affiche. L’établi sert notamment à fabriquer une hache, une canne à pêche et une lanterne.
+2. Suivez le **chemin de l’Est**, puis utilisez **F** au passage vers la Berge. Traversez le pont et longez la rive jusqu’au panneau **Village des Saules**. Appuyez sur **F** pour entrer.
+3. Le panneau au bout du chemin sud permet de revenir à la Berge avec **F**. Reprenez le chemin en sens inverse pour rentrer au foyer.
+
+**Village vide ?** C’est normal dans une copie publique sans les modèles des habitants. On peut quand même visiter le village et revenir au foyer. Avec le lot de modèles local autorisé, parlez à Tao avec **F** : il passe près de la boîte aux lettres au début de la visite. Après avoir accepté son pli, le journal indique où chercher Mina. Voir [Habitants des Saules](docs/HABITANTS_DES_SAULES.md) pour le lot local et [Village des Saules](docs/VILLAGE_DES_SAULES.md) pour le trajet.
+
+Pour les premiers essais de la parcelle, voir la [recette historique](docs/PARCELLE_JOUABLE.md).
 
 La Veillée de Papier reste le prototype nocturne d’origine : ouvrir la scène Maquette.tscn dans Godot et lancer avec F6.
 
