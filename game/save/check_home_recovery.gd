@@ -20,7 +20,7 @@ func run() -> void:
 		quit(2)
 		return
 	var newer: Dictionary = JSON.parse_string(good)
-	newer.version = 5
+	newer.version = Store.Format.VERSION + 1
 	var future := JSON.stringify(newer)
 
 	for mode: String in ["secours", "incompatibles", "illisibles", "interruption"]:

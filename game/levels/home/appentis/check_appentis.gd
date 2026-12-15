@@ -67,6 +67,18 @@ func _run() -> void:
         ck(forage.was_collected(&"home.wood.house") and not extension.can_build() and not profile.store.writes_locked,"ressource conserve son état et pas de duplication")
         var s:=files.load_profile()
         ck(s.status=="main" and s.profile.appentis,"profil V4 lisible, marqueur strict")
+    elif "--accept-pli" in args:
+        var profile=world.enable_profile(path)
+        await frames()
+        ck(profile.snapshot().version==4 and profile.pli_state()=="a_proposer","pas de migration V5 au chargement du V4")
+        ck(profile.commit_pli({"id":"pli_du_soir","state":"confie"},false)=="ok","pli écrit depuis V4")
+        ck(profile.snapshot().version==5 and profile.snapshot().appentis and profile.snapshot().lantern==SAVED,"appentis et lampe dans la photographie V5")
+    elif "--read-pli" in args:
+        var profile=world.enable_profile(path)
+        await frames()
+        ck(profile.snapshot().version==5 and profile.pli_state()=="confie","pli repris en V5 à la relance")
+        ck(extension.built and extension.get_child_count()==1 and decor.save_position()==SAVED,"appentis et lampe repris après migration")
+        ck(bag.selected_tool()==&"rod" and bag.count(Ledger.Storage.CHEST,&"gardon")==2,"outil et coffre intacts")
     else:
         quit(2)
         return

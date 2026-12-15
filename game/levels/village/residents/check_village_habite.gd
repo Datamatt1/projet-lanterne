@@ -1,0 +1,170 @@
+extends "res://levels/home/river/check_river_bank.gd"
+const Residents := preload("res://levels/village/residents/habitants_village.gd")
+
+func make_fixture(idx: int) -> Node3D:
+	var actor := Node3D.new()
+	var shape := MeshInstance3D.new()
+	var capsule := CapsuleMesh.new()
+	capsule.height = 1.05
+	shape.mesh = capsule
+	shape.position.y = .53
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color.from_hsv(float(idx)/24.0,.38,.72)
+	shape.material_override = material
+	actor.add_child(shape)
+	var a := AnimationPlayer.new()
+	a.name = "AnimationPlayer"
+	var clips := AnimationLibrary.new()
+	for clip in [&"Idle",&"Walk",&"Run",&"Wave"]:
+		var anim := Animation.new()
+		anim.length = 1.0
+		clips.add_animation(clip, anim)
+	a.add_animation_library(&"", clips)
+	actor.add_child(a)
+	return actor
+
+func run() -> void:
+	var home := load("res://levels/home/first_evening.tscn").instantiate() as Node3D
+	root.add_child(home)
+	player = home.get_node("Player")
+	rig = home.get_node("OrbitCamera")
+	var bank = home.get_node("RiverTransit")
+	var transit = bank.village_transit
+	var forage: LanterneForageSession = home.get_node("Forage")
+	var fixture_mode := "--sans-modeles" not in OS.get_cmdline_user_args()
+	if fixture_mode and not Residents.assets_ready():
+		transit._resident_fixture_factory = make_fixture
+		print("MODE silhouettes synthétiques (aucun modèle privé nécessaire)")
+	elif fixture_mode:
+		print("MODE modèles locaux (jamais en CI publique)")
+	await frames(9)
+	verify(not home.has_node("HomeProfile"), "profil réel désactivé")
+	var isolated := OS.get_environment("LANTERNE_TEST_PROFILE_DIR").simplify_path()
+	if not isolated.is_absolute_path() or not isolated.get_file().begins_with("lanterne-profile-test-") or not DirAccess.dir_exists_absolute(isolated):
+		quit(2)
+		return
+	var profile: Node = home.enable_profile(isolated)
+	verify(await walk(Vector3(3.35,.02,.75),220) and await walk(Vector3(4.10,0,.62),230)
+		and await walk(bank.entrance.global_position + Vector3(-.25,0,0),260), "départ à pied de la parcelle")
+	await tap()
+	verify(bank.on_bank, "F vers la Berge")
+	var origin: Vector3 = bank.river.global_position
+	for point: Vector3 in [Vector3(-3.55,0,1.65), Vector3(3.4,0,1.65), Vector3(7.7,0,1.63), Vector3(8.35,0,1.64)]:
+		verify(await walk(origin + point,320), "franchissement physique %s" % point)
+	await tap()
+	verify(transit.active, "F vers le village")
+	if not transit.active:
+		quit(1)
+		return
+	if not fixture_mode:
+		verify(not is_instance_valid(transit.inhabitants), "sans pack : aucune population partielle")
+		verify(profile.pli_state() == "a_proposer" and profile.snapshot().version == 1, "sans pack : aucun déblocage/migration")
+		player.global_position = transit.village.get_node("Markers/Exit").global_position
+		await frames(9)
+		await tap()
+		verify(not transit.active and bank.on_bank, "sans pack : retour Berge inchangé")
+		print("LANTERNE_SANS_MODELES %d/%d" % [passed, passed+failed])
+		quit(0 if failed == 0 else 1)
+		return
+	var village: Node3D = transit.village
+	var q := village.global_position
+	var library := village.get_node("Markers/Library") as Marker3D
+	var exit := village.get_node("Markers/Exit") as Marker3D
+	var residents: Node3D = transit.inhabitants
+	verify(residents.actors.size() == 24, "24 habitants instanciés par le vrai passage")
+	var tao: Node3D = residents.actors.tao
+	var mina: Node3D = residents.actors.mina
+	var ui: CanvasLayer = residents.ui
+	await check_paths(village, residents)
+	verify(animate(tao, &"Idle") and animate(mina, &"Idle"), "acteurs de Tao et Mina, animation Idle")
+	var fallthrough := [0]
+	forage.empty_interact_requested.connect(func(): fallthrough[0] += 1)
+	verify(await walk(q + Vector3(2,0,7),380) and await walk(q + Vector3(3.55,0,3),320)
+		and await walk(tao.global_position + Vector3(-.2,0,-.8),260) and player.is_on_floor(), "boîte atteinte à pied sans téléportation")
+	await tap()
+	verify(ui.speaker_id == "tao" and transit.active and fallthrough[0] == 0, "F ouvre seulement le dialogue de Tao")
+	animate(tao, &"Wave")
+	ui.accept.pressed.emit()
+	verify(profile.pli_state() == "confie" and forage.inventory.count(forage.Ledger.Storage.BAG, &"wood") == 0, "le pli est confié, aucun crédit")
+	ui._close()
+	for point: Vector3 in [Vector3(3.55,0,3), Vector3(3.55,0,-4), Vector3(3.55,0,-8), Vector3(7,0,-8)]:
+		verify(await walk(q + point,450), "chemin de la bibliothèque %s" % point)
+	verify(await walk(library.global_position,340) and player.is_on_floor(), "bibliothèque atteinte à pied")
+	await tap()
+	verify(ui.speaker_id == "mina" and transit.active and fallthrough[0] == 0, "F ouvre seulement le dialogue de Mina")
+	animate(mina, &"Wave")
+	ui.accept.pressed.emit()
+	ui.accept.pressed.emit()
+	verify(profile.pli_state() == "livre" and forage.inventory.count(forage.Ledger.Storage.BAG, &"wood") == 1, "remise unique via le dialogue")
+	ui._close()
+	for point: Vector3 in [Vector3(7,0,-8), Vector3(3.55,0,-8), Vector3(3.55,0,-4), Vector3(3.55,0,3), Vector3(2,0,7)]:
+		verify(await walk(q + point,500), "retour à pied %s" % point)
+	# Chevauchement forcé pour éprouver l'arbitrage, pas un emplacement de livraison.
+	ui.set_physics_process(false)
+	tao.global_position = exit.global_position
+	verify(await walk(exit.global_position,360) and transit.can_cross(), "sortie à portée comme le PNJ de contrôle")
+	await tap()
+	verify(not transit.active and ui.speaker_id.is_empty() and fallthrough[0] == 1, "en chevauchement F ne déclenche que le passage")
+	verify(forage.inventory.count(forage.Ledger.Storage.BAG, &"wood") == 1, "sortie sans crédit supplémentaire")
+	var persisted: Dictionary = profile.store.load_profile()
+	verify(persisted.status == "main" and persisted.profile.pli_du_soir == "livre"
+		and forage.inventory.count(forage.Ledger.Storage.BAG, &"wood") == 1,
+		"dialogue F : suivi et récompense écrits ensemble")
+	clear_move()
+	print("LANTERNE_CARTE_DIALOGUE %d/%d" % [passed, passed+failed])
+	quit(0 if failed == 0 else 1)
+
+
+func animate(actor: Node3D, clip: StringName) -> bool:
+	var a := actor.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if a == null or not a.has_animation(clip):
+		return false
+	if clip == &"Idle":
+		a.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+	a.play(clip, 0.15)
+	a.advance(0.25)
+	return true
+
+func check_paths(village: Node3D, residents: Node3D) -> void:
+	var shape := SphereShape3D.new()
+	shape.radius = .39
+	var probe := PhysicsShapeQueryParameters3D.new()
+	probe.shape = shape
+	probe.exclude = [player.get_rid()]
+	var space := village.get_world_3d().direct_space_state
+	var misses := []
+	for link: Array in residents.paths.LINKS:
+		var a: Vector3 = residents.paths.spot(link[0])
+		var b: Vector3 = residents.paths.spot(link[1])
+		for i: int in range(ceili(a.distance_to(b)/.2)+1):
+			var q: Vector3 = a.lerp(b,clampf(i*.2/a.distance_to(b),0.0,1.0))
+			probe.transform.origin = q + Vector3.UP*.67
+			if not space.intersect_shape(probe,1).is_empty():
+				misses.append([link,village.to_local(q)])
+				break
+	verify(misses.is_empty(), "graphe exempt d’obstacles : %s" % [misses])
+	var ui: CanvasLayer = residents.ui
+	var old: float = ui.minute
+	var changed := 0
+	var townsfolk: Dictionary = residents.actors
+	for id: String in townsfolk:
+		var rec: Dictionary = ui.roster[id]
+		var sample_time: float = 724.0 + rec.offset + 10.0
+		var status: Dictionary = ui.rules.whereabouts(rec,sample_time)
+		if status.from == status.to:
+			continue
+		var before: Vector3 = ui._target(id,ui.rules.whereabouts(rec,sample_time))
+		var next: Vector3 = ui._target(id,ui.rules.whereabouts(rec,sample_time+2))
+		if before.distance_to(next) > .005:
+			changed += 1
+	verify(changed >= 19, "horaires déclenchent un déplacement sur chemin individuel")
+	var before_tao: Vector3 = townsfolk.tao.global_position
+	ui.minute = 754.0 + ui.roster.tao.offset
+	var sample := Vector3.ZERO
+	for i: int in 10:
+		await physics_frame
+		sample = townsfolk.tao.global_position
+	var motion: AnimationPlayer = ui.motion.tao
+	verify(sample.distance_to(before_tao) > .01 and motion.current_animation == &"Walk", "Tao avance en jouant Walk")
+	ui.minute = old
+	await frames(9)

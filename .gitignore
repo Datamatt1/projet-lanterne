@@ -27,3 +27,7 @@ Jouable/
 *.pfx
 *.p12
 export_credentials.cfg
+
+# Modèles, portraits et imports locaux des habitants : jamais dans Git.
+/game/levels/village/residents/_assets_prives/
+/game/levels/village/residents/lanterne-assets-*/

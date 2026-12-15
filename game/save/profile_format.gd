@@ -1,7 +1,8 @@
 extends RefCounted
 ## Pure validation: no scene mutation, no file access, and no use of a player profile.
 const Ledger := preload("res://levels/home/inventory/inventory_ledger.gd")
-const VERSION := 4
+const VERSION := 5
+const PLI_STATES := ["confie", "livre"]
 const PLACEMENT_FIELDS := ["gx", "gz", "turn"]
 const GRID_ENVELOPE := 128 # +-32 m ; validation de zone réelle à faire avec la carte.
 const FIELDS := ["version", "bag", "chest", "equipped", "collected", "felled", "pending_wood", "pending_fish"]
@@ -22,12 +23,16 @@ static func validate(value: Variant, known_pickups: Array, allowed_trees: Dictio
 		return {"ok": false, "error": "unsupported_version"}
 	var version := int(value.version)
 	var required := FIELDS + ["lantern"] if version >= 3 else FIELDS
-	if version == 4:
+	if version >= 4:
 		required = required + ["appentis"]
+	if version == 5:
+		required = required + ["pli_du_soir"]
 	if value.size() != required.size() or not value.has_all(required):
 		return {"ok": false, "error": "bad_envelope"}
-	if version == 4 and (not value.appentis is bool or not value.appentis):
+	if version >= 4 and (not value.appentis is bool or (version == 4 and not value.appentis)):
 		return {"ok": false, "error": "invalid_appentis"}
+	if version == 5 and (not value.pli_du_soir is String or value.pli_du_soir not in PLI_STATES):
+		return {"ok": false, "error": "invalid_pli_du_soir"}
 	var axes := 0
 	var rods := 0
 	var lanterns := 0
