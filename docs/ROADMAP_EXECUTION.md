@@ -2,13 +2,13 @@
 
 **13 décembre 2026 · Plan d’exécution pour les deux Dots**
 
-**Point d’étape du 15 décembre 2026 : on peut fabriquer et poser sa lanterne, agrandir le foyer avec un appentis, pêcher à la berge puis rejoindre le Village des Saules. Le village est accessible mais n’a pas encore d’habitants interactifs.** Toutes les étapes partent de la même partie.
+**Point d’étape du 15 décembre 2026 : on peut fabriquer et poser sa lanterne, agrandir le foyer avec un appentis, pêcher à la berge puis rejoindre le Village des Saules. Avec les modèles locaux des habitants, on peut y parler à Tao et remettre son pli à Mina.** Toutes les étapes partent de la même partie.
 
 La roadmap complète reste la vision du jeu final. Ce document fixe **l’ordre des livraisons, le contenu de chaque étape et le test qui permet de passer à la suivante**. Pour le jeu, chacun développe ou relit le premier lot encore ouvert. L’autre Dot peut préparer une scène ou un asset indépendant pour l’étape suivante si cela libère du temps sans modifier les mêmes fichiers.
 
 ## 0. Reprendre le travail existant
 
-État vérifié sur `main` au commit [`0166dbd`](https://github.com/Datamatt1/projet-lanterne/commit/0166dbd8e8b1cef81ccc80f5dca01bbae57b1380). Le tableau ci-dessous est daté ; vérifier GitHub avant de prendre un ticket.
+État vérifié sur `main` au commit [`b9f0a85`](https://github.com/Datamatt1/projet-lanterne/commit/b9f0a8502b60267912ab2eb76bcf9c1b609ed655). Le tableau ci-dessous est daté ; vérifier GitHub avant de prendre un ticket.
 
 | Lot | État au 15 décembre |
 |---|---|
