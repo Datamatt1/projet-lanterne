@@ -11,3 +11,16 @@ Au début de la visite, cherchez Tao près de la boîte aux lettres, puis appuye
 ## Recette
 
 La recette `tools/Test-Godot.ps1` utilise des profils fictifs et des silhouettes synthétiques quand les modèles locaux sont absents. Elle vérifie les chemins, les horaires, le dialogue F, le choix, la remise unique et sa persistance. Avec le lot local, faire également une recette graphique Windows de l’aller et du retour, du foyer jusqu’à Tao puis Mina, et d’une vraie relance. Un sac plein ne consomme ni le pli ni le gain : refaire la remise après avoir libéré une place.
+
+### Essai manuel sans les modèles
+
+Depuis la racine du dépôt, avec Godot 4.8 (éditeur) :
+
+```sh
+godot --audio-driver Dummy --path game --script res://levels/village/residents/recette/essayer_pli.gd -- --lanterne-test-pli --lanterne-no-profile
+```
+
+Sur Windows, remplacez `godot` par le chemin de l’éditeur Godot 4.8 si nécessaire.
+Le bandeau « RECETTE » confirme le mode test. Le jeu démarre au foyer avec une partie vierge : suivez la berge, traversez le pont, puis appuyez sur **F** près du panneau Village des Saules. Tao et Mina utilisent les silhouettes colorées de la recette automatisée. Acceptez puis remettez le pli, revenez au foyer et regardez près de la porte.
+
+Chaque lancement crée un profil temporaire distinct et n’ouvre pas la sauvegarde du jeu. Quittez la fenêtre pour revenir au mode normal. Sans cette commande, les silhouettes n’apparaissent jamais. Ce mode ne teste pas le rendu des modèles privés.
