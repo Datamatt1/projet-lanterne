@@ -59,6 +59,15 @@ func run() -> void:
 	check(not craft.recipe.equipped and not craft.axe.visible, "rangement masque l’accessoire")
 	await tap(KEY_ESCAPE)
 	var ledger = forage.inventory
+	var bag: int = forage.Ledger.Storage.BAG
+	var chest: int = forage.Ledger.Storage.CHEST
+	var filler := {&"wood": 60, &"fibre": 60, &"stone": 60, &"gardon": 40}
+	await tap(KEY_F)
+	check(craft.rod_status.text == "Il manque : 1 bois et 1 fibre.", "sans canne, ingrédients manquants indiqués")
+	check(ledger.exchange({}, filler), "sac rempli dans le profil de test")
+	check(craft.rod_button.disabled and craft.rod_status.text == "Pas de place dans le sac.", "sac plein malgré les ingrédients")
+	check(ledger.exchange(filler, {}), "sac de test vidé sans toucher à la hache")
+	await tap(KEY_ESCAPE)
 	check(ledger.exchange({}, {&"wood": 1, &"fibre": 1}), "ingrédients de canne dans le profil de test")
 	await tap(KEY_F)
 	check(root.gui_get_focus_owner() == craft.equip_button and craft.craft_button.disabled, "première action réellement disponible")
@@ -68,7 +77,18 @@ func run() -> void:
 	check(root.gui_get_focus_owner() == craft.equip_button, "Maj+Tab retourne à l’action précédente")
 	await tap(KEY_TAB)
 	await tap(KEY_ENTER)
-	check(ledger.count(forage.Ledger.Storage.BAG, &"rod") == 1 and forage.wood == 0, "Entrée fabrique la canne une fois")
+	check(ledger.count(bag, &"rod") == 1 and forage.wood == 0, "Entrée fabrique la canne une fois")
+	check(craft.rod_button.disabled and craft.rod_status.text == "Canne déjà dans le sac.", "canne possédée prioritaire sur les ingrédients")
+	var rod_slot := -1
+	var slots: Array = ledger.snapshot(bag)
+	for i in range(slots.size()):
+		if slots[i] != null and slots[i].item == &"rod":
+			rod_slot = i
+			break
+	check(ledger.transfer(bag, rod_slot, chest, 0) == 1, "canne déposée dans le coffre du foyer")
+	check(craft.rod_button.disabled and craft.rod_status.text == "Canne dans le coffre du foyer.", "le coffre est indiqué sans inviter à refabriquer")
+	check(ledger.transfer(chest, 0, bag, rod_slot) == 1, "canne reprise dans le sac")
+	check(craft.rod_button.disabled and craft.rod_status.text == "Canne déjà dans le sac.", "emplacement actualisé au retour dans le sac")
 	check(root.gui_get_focus_owner() == craft.close_button and craft.lantern_status.text.contains("pierre"), "focus récupéré après recette et ingrédients manquants")
 	await tap(KEY_ESCAPE)
 	check(ledger.exchange({}, {&"wood": 6, &"stone": 1}), "stock de test pour la lanterne et l’appentis")

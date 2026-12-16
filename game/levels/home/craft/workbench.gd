@@ -147,7 +147,12 @@ func _refresh() -> void:
 	expansion_button.text = "Appentis déjà construit" if expansion != null and expansion.built else "Construire l’appentis · 5 bois"
 	rod_button.disabled = not forage.inventory.can_exchange(ROD_COST, ROD_GAIN)
 	craft_button.disabled = not forage.inventory.can_exchange(AXE_COST, AXE_GAIN)
-	rod_status.text = _recipe_status(ROD_COST, not rod_button.disabled, "Canne déjà possédée ou sac plein.")
+	if forage.inventory.count(forage.Ledger.Storage.BAG, &"rod") > 0:
+		rod_status.text = "Canne déjà dans le sac."
+	elif forage.inventory.count(forage.Ledger.Storage.CHEST, &"rod") > 0:
+		rod_status.text = "Canne dans le coffre du foyer."
+	else:
+		rod_status.text = _recipe_status(ROD_COST, not rod_button.disabled, "Pas de place dans le sac.")
 	if decoration == null:
 		lantern_status.text = "Recette indisponible."
 	elif decoration.incompatible_placement or decoration.pending_restore != null or decoration.transaction.pose.current != null:
