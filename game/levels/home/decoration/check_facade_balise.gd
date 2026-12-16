@@ -104,18 +104,22 @@ func run() -> void:
 		verify(await walk(q + point,450), "chemin de la bibliothèque %s" % point)
 	verify(await walk(library.global_position,340) and player.is_on_floor(), "bibliothèque atteinte à pied")
 	await tap()
-	verify(ui.speaker_id == "mina" and transit.active and fallthrough[0] == 0, "F ouvre seulement le dialogue de Mina")
+	verify(ui.speaker_id == "mina" and transit.active and fallthrough[0] == 0
+		and not ui.body.text.contains("balise"), "F ouvre seulement le dialogue de Mina, sans dévoiler la récompense")
 	animate(mina, &"Wave")
 	verify(root.gui_get_focus_owner() == ui.accept, "Mina : Remettre le pli sélectionné")
 	var filled := forage.inventory.exchange({}, {&"stone": 240})
 	await tap_key(KEY_ENTER)
 	verify(filled and profile.pli_state() == "confie" and ui.journal.text.contains("près de la bibliothèque")
-		and ui.body.text.contains("Ton sac est plein"), "sac plein : le pli et l’indice restent")
+		and ui.body.text.contains("Ton sac est plein") and not ui.body.text.contains("balise"),
+		"sac plein : le pli et l’indice restent, pas d’annonce de récompense")
 	verify(root.gui_get_focus_owner() == ui.accept, "sac plein : remise toujours sélectionnée")
 	verify(not vue.balise_visible() and vue.get_child_count() == 0, "refus de Mina : aucun objet fantôme")
 	verify(forage.inventory.exchange({&"stone": 20}, {}), "une place libérée pour la récompense")
 	await tap_key(KEY_ENTER)
-	verify(ui.panel.visible and root.gui_get_focus_owner() == ui._close_button, "après remise, focus transféré à Fermer")
+	verify(ui.panel.visible and root.gui_get_focus_owner() == ui._close_button
+		and ui.body.text.contains("près de ta porte") and ui.body.text.contains("balise"),
+		"après remise, Mina indique où voir la balise ; focus sur Fermer")
 	await tap_key(KEY_ENTER)
 	verify(not ui.panel.visible and not player.controls_suspended and profile.pli_state() == "livre"
 		and forage.inventory.count(forage.Ledger.Storage.BAG, &"wood") == 1, "remise unique puis fermeture au clavier")

@@ -78,6 +78,6 @@ func speak(id: String, record: Dictionary, phase: String) -> Dictionary:
 			if phase == "confie":
 				return {"text": "Le pli de Tao ? Attends, je marque ma page.", "action": "remettre_pli"}
 			if phase == "livre":
-				return {"text": "Merci pour le pli. La bibliothèque est ouverte si tu veux lire au chaud.", "action": ""}
+				return {"text": "Merci pour le pli ! De retour au foyer, regarde près de ta porte. Une petite balise t’y attend.", "action": ""}
 	return {"text": record.line, "action": ""}
 
