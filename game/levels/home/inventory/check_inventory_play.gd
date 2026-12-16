@@ -29,7 +29,11 @@ func run() -> void:
 	var river := home.get_node("RiverTransit")
 	var fishing := home.get_node("FishingSpot")
 	await tap(KEY_I)
-	verify(ui.panel.visible and not ui.chest_group.visible and player.controls_suspended, "I ouvre le sac et bloque les interactions du monde")
+	var premier: bool = root.gui_get_focus_owner() == ui.bag_buttons[0] and ui.hints.text.contains("case vide")
+	await tap(KEY_TAB, false, true)
+	var retour: bool = root.gui_get_focus_owner() == ui.close_button
+	await tap(KEY_TAB)
+	verify(ui.panel.visible and not ui.chest_group.visible and player.controls_suspended and premier and retour and root.gui_get_focus_owner() == ui.bag_buttons[0], "I ouvre le sac ; Tab et Maj+Tab ignorent le coffre masqué")
 	var first_pos := player.global_position
 	Input.action_press(&"lanterne_forward")
 	await frames(9)
@@ -98,9 +102,13 @@ func run() -> void:
 	if wood_slot < 0 or fish_slot < 0:
 		quit(1)
 		return
-	await choose(ui.bag_buttons[wood_slot])
-	await choose(ui.chest_buttons[3])
-	verify(ledger.count(CHEST, &"wood") == 2 and ledger.count(BAG, &"wood") == 0, "le bois est transféré par sélection de cases")
+	var cible_bois: bool = await focus_by_tabs(ui.bag_buttons[wood_slot])
+	var bois_lisible: bool = cible_bois and ui.hints.text.contains("Bois × 2")
+	await tap(KEY_ENTER)
+	var cible_coffre: bool = await focus_by_tabs(ui.chest_buttons[3])
+	var transfert_lisible: bool = cible_coffre and ui.hints.text.contains("Coffre 4 : case vide") and ui.hints.text.contains("À déplacer : Bois")
+	await tap(KEY_ENTER)
+	verify(bois_lisible and transfert_lisible and ledger.count(CHEST, &"wood") == 2 and ledger.count(BAG, &"wood") == 0 and ui.hints.text.contains("Coffre 4 : Bois × 2"), "Tab/Entrée transfèrent le bois sans souris ou déplacement forcé du focus")
 	if DisplayServer.get_name() == "headless":
 		var payload: Dictionary = {"box": BAG, "index": fish_slot, "item": &"gardon"}
 		verify(ui.chest_buttons[4]._can_drop_data(Vector2.ZERO, payload), "le coffre accepte un glissement compatible")
@@ -121,9 +129,12 @@ func run() -> void:
 	await tap(KEY_F)
 	verify(cottage.inside and ui.panel.visible and ledger.count(CHEST, &"wood") == 2 and ledger.count(CHEST, &"gardon") == 1, "l'aller-retour conserve bois et gardon")
 	var bag_free: int = ledger.snapshot(BAG).find(null)
-	await choose(ui.chest_buttons[4])
-	await choose(ui.bag_buttons[bag_free])
-	verify(ledger.count(CHEST, &"gardon") == 0 and ledger.count(BAG, &"gardon") == 1, "le gardon est récupérable")
+	var cible_gardon: bool = await focus_by_tabs(ui.chest_buttons[4], true)
+	var gardon_lisible: bool = cible_gardon and ui.hints.text.contains("Coffre 5 : Gardon × 1")
+	await tap(KEY_ENTER)
+	var bag_visible: bool = await focus_by_tabs(ui.bag_buttons[bag_free], true)
+	await tap(KEY_ENTER)
+	verify(gardon_lisible and bag_visible and ledger.count(CHEST, &"gardon") == 0 and ledger.count(BAG, &"gardon") == 1, "Maj+Tab/Entrée récupèrent le gardon au clavier")
 	await tap(KEY_ESCAPE)
 	var origin: Vector3 = session._spots.front().global_position
 	await position(cottage.room.exit_marker.global_position - Vector3(0, -0.04, 0.2))
@@ -192,17 +203,25 @@ func frames(n: int) -> void:
 	for i: int in n:
 		await physics_frame
 
-func tap(key: Key, physical: bool = false) -> void:
+func tap(key: Key, physical: bool = false, shift: bool = false) -> void:
 	for state: bool in [true, false]:
 		var event := InputEventKey.new()
 		if physical:
 			event.physical_keycode = key
 		else:
 			event.keycode = key
+		event.shift_pressed = shift
 		event.pressed = state
 		Input.parse_input_event(event)
 		Input.flush_buffered_events()
 		await frames(3)
+
+func focus_by_tabs(control: Control, inverse: bool = false) -> bool:
+	for i: int in 32:
+		if root.gui_get_focus_owner() == control:
+			return true
+		await tap(KEY_TAB, false, inverse)
+	return root.gui_get_focus_owner() == control
 
 func choose(control: Control) -> void:
 	control.grab_focus()

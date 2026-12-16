@@ -58,6 +58,7 @@ var bag_buttons: Array[Slot] = []
 var chest_buttons: Array[Slot] = []
 var source_box := -1
 var source_index := -1
+var last_move := ""
 
 func _ready() -> void:
 	layer = 6
@@ -83,7 +84,8 @@ func open_bag(with_chest: bool = false) -> bool:
 		return false
 	chest_group.visible = with_chest
 	title.text = "Sac & coffre" if with_chest else "Sac de voyage"
-	hints.text = "Glisse un objet ou choisis deux cases. Échap / I ferme."
+	last_move = ""
+	_update_focus_cycle(with_chest)
 	overlay.show()
 	panel.show()
 	player.controls_suspended = true
@@ -99,6 +101,7 @@ func close_bag() -> void:
 	player.controls_suspended = false
 	source_box = -1
 	source_index = -1
+	last_move = ""
 	refresh()
 
 func _input(event: InputEvent) -> void:
@@ -159,12 +162,13 @@ func move_from(from_box: int, from_slot: int, to_box: int, to_slot: int) -> void
 	source_box = -1
 	source_index = -1
 	var amount := forage.inventory.transfer(from_box, from_slot, to_box, to_slot)
-	hints.text = ("%d déplacé(s)." % amount) if amount > 0 else "Déplacement impossible. Aucun objet perdu."
+	last_move = ("%d déplacé(s)." % amount) if amount > 0 else "Déplacement impossible."
 	refresh()
 	if amount > 0:
 		action_completed.emit()
 
 func _clicked(slot: Slot) -> void:
+	last_move = ""
 	if source_box == slot.box and source_index == slot.index:
 		source_box = -1
 		source_index = -1
@@ -175,7 +179,6 @@ func _clicked(slot: Slot) -> void:
 	elif slot.entry != null:
 		source_box = slot.box
 		source_index = slot.index
-		hints.text = "Choisis une autre case pour déplacer " + str(NAMES[slot.entry.item]).to_lower() + "."
 		refresh()
 
 func refresh() -> void:
@@ -186,6 +189,7 @@ func refresh() -> void:
 	for i: int in chest_buttons.size():
 		_show_slot(chest_buttons[i], chest[i])
 	_hotbar()
+	_update_slot_hint()
 
 func _show_slot(button: Slot, entry: Variant) -> void:
 	button.entry = entry
@@ -194,6 +198,35 @@ func _show_slot(button: Slot, entry: Variant) -> void:
 	button.quantity.text = "" if entry == null else str(entry.count)
 	button.tooltip_text = "Case vide" if entry == null else "%s · %d" % [NAMES[entry.item], entry.count]
 	button.set_pressed_no_signal(button.box == source_box and button.index == source_index)
+
+func _update_focus_cycle(with_chest: bool) -> void:
+	var order: Array[Control] = []
+	order.assign(bag_buttons)
+	if with_chest:
+		order.append_array(chest_buttons)
+	order.append(close_button)
+	for i: int in order.size():
+		var button := order[i]
+		button.focus_next = button.get_path_to(order[(i + 1) % order.size()])
+		button.focus_previous = button.get_path_to(order[posmod(i - 1, order.size())])
+
+func _update_slot_hint() -> void:
+	if not panel.visible:
+		return
+	var current := get_viewport().gui_get_focus_owner() as Slot
+	if current == null or not panel.is_ancestor_of(current):
+		hints.text = last_move if not last_move.is_empty() else "Glisse un objet ou sélectionne deux cases. Échap / I : fermer."
+		return
+	var location := "Sac" if current.box == BAG else "Coffre"
+	var item := "case vide" if current.entry == null else "%s × %d" % [NAMES[current.entry.item], current.entry.count]
+	var status := "%s %d : %s" % [location, current.index + 1, item]
+	if source_box != -1:
+		var source: Slot = bag_buttons[source_index] if source_box == BAG else chest_buttons[source_index]
+		if source.entry != null:
+			status += "   ·   À déplacer : " + str(NAMES[source.entry.item])
+	elif not last_move.is_empty():
+		status += "   ·   " + last_move
+	hints.text = status
 
 func _hotbar() -> void:
 	var available := forage.inventory.count(BAG, &"axe") > 0
@@ -272,6 +305,8 @@ func _build() -> void:
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	close_button = _button(masthead, "Fermer", 0)
 	close_button.pressed.connect(close_bag)
+	close_button.focus_entered.connect(_update_slot_hint)
+	_label(masthead, "Tab · Entrée", 13, Color("#d4e4df"))
 	var columns := HBoxContainer.new()
 	rows.add_child(columns)
 	columns.add_theme_constant_override("separation", 24)
@@ -301,6 +336,7 @@ func _make_group(parent: Control, box: int, name: String, output: Array[Slot]) -
 		_decorate(b, 37)
 		b.quantity = _badge(b, "", true)
 		b.pressed.connect(func(): _clicked(b))
+		b.focus_entered.connect(_update_slot_hint)
 		output.append(b)
 	return group
 
@@ -329,6 +365,7 @@ func _badge(parent: Control, message: String, bottom_right: bool) -> Label:
 	return badge
 
 func _decorate(b: Button, icon_width: int) -> void:
+	b.add_theme_stylebox_override("focus", _style(Color.TRANSPARENT, Color("#ffc98d"), 6))
 	b.add_theme_stylebox_override("normal", _style(Color("#152a34"), Color("#527178"), 6))
 	b.add_theme_stylebox_override("pressed", _style(Color("#3a5557"), Color("#e6bc7e"), 6))
 	b.add_theme_stylebox_override("hover", _style(Color("#2e4a50"), Color("#a5c1b6"), 6))
