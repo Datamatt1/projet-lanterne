@@ -2,7 +2,7 @@
 
 **13 décembre 2026 · Plan d’exécution pour les deux Dots**
 
-**Point d’étape du 15 décembre 2026 : on peut fabriquer et poser sa lanterne, agrandir le foyer avec un appentis, pêcher à la berge puis rejoindre le Village des Saules. Avec les modèles locaux des habitants, on peut y parler à Tao et remettre son pli à Mina.** Toutes les étapes partent de la même partie.
+**Point d’étape du 16 décembre 2026 :** de la parcelle au Village des Saules, on peut fabriquer sa lanterne, agrandir le foyer, pêcher, puis porter le pli de Tao à Mina. La remise débloque une balise près de la porte du foyer. Les habitants sont visibles avec les modèles locaux ou, en mode test, sous forme de silhouettes.
 
 La roadmap complète reste la vision du jeu final. Ce document fixe **l’ordre des livraisons, le contenu de chaque étape et le test qui permet de passer à la suivante**. Pour le jeu, chacun développe ou relit le premier lot encore ouvert. L’autre Dot peut préparer une scène ou un asset indépendant pour l’étape suivante si cela libère du temps sans modifier les mêmes fichiers.
 
@@ -21,9 +21,9 @@ La roadmap complète reste la vision du jeu final. Ce document fixe **l’ordre 
 | Étape 10B · Appentis | [#55](https://github.com/Datamatt1/projet-lanterne/pull/55) intégrée : premier agrandissement du foyer, coût unique et état repris après relance. |
 | Étape 11 · Village et premier échange | [#56](https://github.com/Datamatt1/projet-lanterne/pull/56) ouvre le chemin depuis la berge ; [#58](https://github.com/Datamatt1/projet-lanterne/pull/58) valide dix allers-retours. [#62](https://github.com/Datamatt1/projet-lanterne/pull/62) intègre le pli de Tao à Mina avec reprise après relance et récompense unique. [#64](https://github.com/Datamatt1/projet-lanterne/pull/64) espace les habitants aux arrêts. Un export sans les modèles locaux garde le village accessible mais sans habitants. |
 
-**Livré : le premier échange au village.** Tao confie un pli à remettre à Mina. Une partie fictive a permis de vérifier le retour à pied après relance, le refus de remise quand le sac est plein et l’absence de second crédit. La récompense actuelle est une unité de bois ; aucune utilisation au foyer n’est imposée par la quête. Les suites du jalon restent suivies dans [#7](https://github.com/Datamatt1/projet-lanterne/issues/7). La zone dangereuse, la démo et la coop restent des étapes ultérieures.
+**Livré : le premier échange et son retour au foyer.** Tao confie un pli à remettre à Mina. La remise donne une unité de bois et débloque une petite balise qui s’allume près de la porte ([#76](https://github.com/Datamatt1/projet-lanterne/pull/76)). Mina indique où la voir ([#82](https://github.com/Datamatt1/projet-lanterne/pull/82)) et le journal conserve l’indice après la remise ([#88](https://github.com/Datamatt1/projet-lanterne/pull/88)). Des tests automatisés avec profils fictifs vérifient la reprise, le refus si le sac est plein et l’absence de second crédit.
 
-**Finition en parallèle côté Matthieu :** [#73](https://github.com/Datamatt1/projet-lanterne/issues/73), rendre l’établi lisible et utilisable au clavier pour toutes les recettes. Aucune modification du Village ni du modèle de sauvegarde. La [PR #72](https://github.com/Datamatt1/projet-lanterne/pull/72) a déjà rendu le dialogue du pli jouable au clavier ; l’étape 11 demande encore une récompense qui se réutilise réellement au foyer.
+**À valider en jouant :** suivre le trajet sans consigne orale, comprendre l’indice de Mina, puis repérer la balise en revenant. Le [mode de test sans modèles](HABITANTS_DES_SAULES.md#essai-manuel-sans-les-modèles) ([#84](https://github.com/Datamatt1/projet-lanterne/pull/84), [#86](https://github.com/Datamatt1/projet-lanterne/pull/86)) permet de vérifier le parcours et sa lisibilité, mais pas le rendu des vrais habitants. Consigner ce qui fait hésiter le joueur dans [#7](https://github.com/Datamatt1/projet-lanterne/issues/7). La zone dangereuse, la démo et la coop restent des étapes ultérieures.
 
 ## Vue d’ensemble
 
@@ -114,9 +114,9 @@ La roadmap complète reste la vision du jeu final. Ce document fixe **l’ordre 
 
 ### 11 · Faire vivre le village
 
-**Construire.** Ajouter une petite place reliée au monde et une première habitante. Elle demande par exemple du bois travaillé ou un poisson et donne un plan utile au foyer. Ajouter une indication d’objectif simple et un changement visuel ou fonctionnel à la suite de la demande.
+**Parcours livré.** Rejoindre le village depuis la berge, accepter le pli près de la boîte aux lettres, suivre l’indice pour trouver Mina, puis revenir découvrir la balise. La remise ne demande aucun autre objet.
 
-**Valider.** Accepter puis remettre la demande, recevoir le plan une seule fois et l’utiliser. Tester le cas où l’objet est déjà dans le sac. Reprendre une partie avant et après la remise sans réinitialiser la demande.
+**Valider.** En test automatisé : reprise avant et après la remise, refus si le sac est plein, un seul crédit et une seule balise au retour. En essai joueur : trouver l’entrée, les deux habitants et le chemin du retour sans guidage extérieur ; remarquer la balise et comprendre d’où elle vient. Les silhouettes suffisent pour juger le parcours, pas le rendu final. Ne pas considérer l’étape validée sur la seule base de la CI.
 
 ### 12 · Donner une raison d’affronter le danger
 
