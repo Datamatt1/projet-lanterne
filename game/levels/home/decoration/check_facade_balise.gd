@@ -1,27 +1,7 @@
 extends "res://levels/home/river/check_river_bank.gd"
 const Residents := preload("res://levels/village/residents/habitants_village.gd")
 
-func make_fixture(idx: int) -> Node3D:
-	var actor := Node3D.new()
-	var shape := MeshInstance3D.new()
-	var capsule := CapsuleMesh.new()
-	capsule.height = 1.05
-	shape.mesh = capsule
-	shape.position.y = .53
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color.from_hsv(float(idx)/24.0,.38,.72)
-	shape.material_override = material
-	actor.add_child(shape)
-	var a := AnimationPlayer.new()
-	a.name = "AnimationPlayer"
-	var clips := AnimationLibrary.new()
-	for clip in [&"Idle",&"Walk",&"Run",&"Wave"]:
-		var anim := Animation.new()
-		anim.length = 1.0
-		clips.add_animation(clip, anim)
-	a.add_animation_library(&"", clips)
-	actor.add_child(a)
-	return actor
+const Silhouettes := preload("res://levels/village/residents/recette/silhouettes.gd")
 
 func run() -> void:
 	var home := load("res://levels/home/first_evening.tscn").instantiate() as Node3D
@@ -33,7 +13,7 @@ func run() -> void:
 	var forage: LanterneForageSession = home.get_node("Forage")
 	var fixture_mode := true
 	if fixture_mode:
-		transit._resident_fixture_factory = make_fixture
+		transit._resident_fixture_factory = Silhouettes.make_fixture
 		print("MODE silhouettes synthétiques (aucun modèle privé nécessaire)")
 	await frames(9)
 	verify(not home.has_node("HomeProfile"), "profil réel désactivé")
