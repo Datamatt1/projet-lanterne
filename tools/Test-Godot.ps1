@@ -115,6 +115,40 @@ if (Test-Path -LiteralPath (Join-Path $project $village) -PathType Leaf) {
     Invoke-Godot -Name 'village-dix-allers-retours' -Arguments @('--fixed-fps','60','--quit-after','50000','--script','res://levels/village/check_village_serie.gd','--','--lanterne-no-profile') -Marker '^LANTERNE_VILLAGE_SERIE_OK 10/10$' -Minimum 1
 }
 
+# Exercer l'entrée manuelle, indépendante du scénario automatisé de la balise.
+$manualPli = 'levels/village/residents/recette/essayer_pli.gd'
+if (Test-Path -LiteralPath (Join-Path $project $manualPli) -PathType Leaf) {
+    $manualTemp = [IO.Directory]::CreateDirectory((Join-Path $logs ('recette-pli-' + [guid]::NewGuid().ToString('N')))).FullName
+    $previousTemp = $env:TEMP
+    $env:TEMP = $manualTemp
+    try {
+        $baseArgs = @('--fixed-fps','60','--quit-after','2000','--script',('res://'+$manualPli),'--')
+        foreach ($flag in @('--lanterne-no-profile','--lanterne-test-pli')) {
+            $log = Join-Path $logs ("recette-pli-refus$flag.log")
+            & $engine --headless --audio-driver Dummy --path $project @baseArgs $flag *> $log
+            $code = $LASTEXITCODE
+            $errors = @(Select-String -LiteralPath $log -Pattern '^\s*(SCRIPT ERROR|ERROR|USER ERROR):')
+            if ($code -ne 2 -or $errors.Count -ne 1 -or $errors[0].Line -notmatch 'ERROR: Recette inactive : utiliser' -or
+                @(Get-ChildItem -LiteralPath $manualTemp -Force).Count -ne 0) {
+                Get-Content -LiteralPath $log -Tail 30 | ForEach-Object { Write-Host $_ }
+                throw "Le mode test doit refuser $flag seul sans créer de profil."
+            }
+            Write-Host "OK recette pli : refus de $flag seul"
+        }
+        foreach ($trial in 1..2) {
+            Invoke-Godot -Name "recette-pli-demarrage-$trial" -Arguments ($baseArgs[0..5] + @('--audio-driver','Dummy','--','--lanterne-test-pli','--lanterne-no-profile','--verifier')) -Marker '^LANTERNE_RECETTE_PLI_MANUELLE OK$' -Minimum 1
+            $profiles = @(Get-ChildItem -LiteralPath $manualTemp -Force)
+            if ($profiles.Count -ne $trial -or @($profiles | Where-Object { -not $_.PSIsContainer -or $_.Name -notlike 'lanterne-profile-test-manuel-*' }).Count -ne 0) {
+                throw 'Chaque lancement de recette doit créer son propre profil temporaire.'
+            }
+        }
+        Write-Host 'OK recette pli : deux profils temporaires distincts'
+    }
+    finally {
+        $env:TEMP = $previousTemp
+    }
+}
+
 $places = 'levels/village/residents/check_village_places.gd'
 if (Test-Path -LiteralPath (Join-Path $project $places) -PathType Leaf) {
     Invoke-Godot -Name 'village-places-habitants' -Arguments @('--fixed-fps','60','--quit-after','2400','--script',('res://'+$places)) -Marker '^LANTERNE_PLACES 6/6$' -Minimum 1
