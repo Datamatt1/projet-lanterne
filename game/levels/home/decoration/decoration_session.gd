@@ -6,6 +6,7 @@ const Siting = preload("res://levels/home/decoration/parcel_siting.gd")
 const Transact = preload("res://levels/home/decoration/first_lantern_transaction.gd")
 const Rules = preload("res://levels/home/decoration/pose_preview.gd")
 const Prop = preload("res://levels/home/decoration/lanterne_posee.gd")
+const FacadeBalise = preload("res://props/balise_saules/balise_foyer.gd")
 const STORE_GRID := 0.25
 const VALID := Color("#67c891")
 const INVALID := Color("#eb876c")
@@ -24,9 +25,13 @@ var rotated := false
 var requested := false
 var pending_restore: Variant
 var incompatible_placement := false
+var facade_balise: FacadeBalise
 var _material := StandardMaterial3D.new()
 
 func _ready() -> void:
+	facade_balise = FacadeBalise.new()
+	facade_balise.name = "BaliseFacade"
+	home.get_node("Plot/House").add_child(facade_balise)
 	siting = Siting.new(home)
 	transaction = Transact.new(home.get_node("Forage").inventory)
 	transaction.pose = siting.rules
@@ -152,6 +157,7 @@ func save_position() -> Variant:
 	return {"gx":roundi(center.x / STORE_GRID),"gz":roundi(center.y / STORE_GRID),"turn":int(state.rotated)}
 
 func _physics_process(_dt: float) -> void:
+	facade_balise.synchroniser(home.get_node_or_null("HomeProfile"), on_parcel())
 	if pending_restore != null:
 		var saved: Dictionary = pending_restore
 		pending_restore = null

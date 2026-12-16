@@ -192,6 +192,18 @@ try {
     }
     Invoke-Godot -Name 'village-habite' -Arguments @('--fixed-fps','60','--quit-after','18000','--script','res://levels/village/residents/check_village_habite.gd') -Marker '^LANTERNE_CARTE_DIALOGUE 49/49$' -Minimum 1
 
+    $env:LANTERNE_TEST_PROFILE_DIR = Join-Path $logs ('lanterne-profile-test-balise-retour-' + [guid]::NewGuid().ToString('N'))
+    $null = [IO.Directory]::CreateDirectory($env:LANTERNE_TEST_PROFILE_DIR)
+    Invoke-Godot -Name 'balise-retour' -Arguments @('--audio-driver','Dummy','--fixed-fps','60','--quit-after','18000','--script','res://levels/home/decoration/check_facade_balise.gd','--','--lanterne-no-profile') -Marker '^LANTERNE_BALISE_DIALOGUES_RETOUR 60/60$' -Minimum 1
+
+    $env:LANTERNE_TEST_PROFILE_DIR = Join-Path $logs ('lanterne-profile-test-balise-reprise-' + [guid]::NewGuid().ToString('N'))
+    $null = [IO.Directory]::CreateDirectory($env:LANTERNE_TEST_PROFILE_DIR)
+    $baliseChecks = [ordered]@{'write'=12;'read'=6;'accept-pli'=3;'read-pli'=3;'deliver'=7;'read-delivered'=8}
+    foreach ($mode in $baliseChecks.Keys) {
+        $count = $baliseChecks[$mode]
+        Invoke-Godot -Name ('balise-' + $mode) -Arguments @('--audio-driver','Dummy','--fixed-fps','60','--quit-after','1800','--script','res://levels/home/decoration/check_facade_balise_resume.gd','--','--lanterne-no-profile',('--' + $mode)) -Marker ('^LANTERNE_BALISE_COEXISTENCE ' + $count + '/' + $count + '$') -Minimum 1
+    }
+
     $env:LANTERNE_TEST_PROFILE_DIR = Join-Path $logs ('lanterne-profile-test-peche-' + [guid]::NewGuid().ToString('N'))
     $null = [IO.Directory]::CreateDirectory($env:LANTERNE_TEST_PROFILE_DIR)
     foreach ($mode in @('write','read')) {
