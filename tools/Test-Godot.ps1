@@ -74,7 +74,7 @@ if (Test-Path -LiteralPath (Join-Path $project $forage) -PathType Leaf) {
 
 $craftTests = @(
     @{ Name = 'recette-hache'; Path = 'levels/home/craft/check_axe_recipe.gd'; Minimum = 8 }
-    @{ Name = 'etabli'; Path = 'levels/home/craft/check_workbench.gd'; Minimum = 14 }
+    @{ Name = 'etabli'; Path = 'levels/home/craft/check_workbench.gd'; Minimum = 27 }
 )
 foreach ($test in $craftTests) {
     if (Test-Path -LiteralPath (Join-Path $project $test.Path) -PathType Leaf) {

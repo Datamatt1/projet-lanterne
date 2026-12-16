@@ -57,6 +57,32 @@ func run() -> void:
 	await tap(KEY_F)
 	craft.equip_button.pressed.emit()
 	check(not craft.recipe.equipped and not craft.axe.visible, "rangement masque l’accessoire")
+	await tap(KEY_ESCAPE)
+	var ledger = forage.inventory
+	check(ledger.exchange({}, {&"wood": 1, &"fibre": 1}), "ingrédients de canne dans le profil de test")
+	await tap(KEY_F)
+	check(root.gui_get_focus_owner() == craft.equip_button and craft.craft_button.disabled, "première action réellement disponible")
+	await tap(KEY_TAB)
+	check(root.gui_get_focus_owner() == craft.rod_button and craft.rod_status.text == "Disponible", "Tab va vers la canne disponible")
+	await tap(KEY_TAB, true)
+	check(root.gui_get_focus_owner() == craft.equip_button, "Maj+Tab retourne à l’action précédente")
+	await tap(KEY_TAB)
+	await tap(KEY_ENTER)
+	check(ledger.count(forage.Ledger.Storage.BAG, &"rod") == 1 and forage.wood == 0, "Entrée fabrique la canne une fois")
+	check(root.gui_get_focus_owner() == craft.close_button and craft.lantern_status.text.contains("pierre"), "focus récupéré après recette et ingrédients manquants")
+	await tap(KEY_ESCAPE)
+	check(ledger.exchange({}, {&"wood": 6, &"stone": 1}), "stock de test pour la lanterne et l’appentis")
+	await tap(KEY_F)
+	await tap(KEY_TAB)
+	check(root.gui_get_focus_owner() == craft.lantern_button, "Tab saute la recette de canne devenue inactive")
+	await tap(KEY_ENTER)
+	check(ledger.count(forage.Ledger.Storage.BAG, &"lantern") == 1 and forage.wood == 5, "Entrée fabrique la lanterne")
+	check(root.gui_get_focus_owner() == craft.expansion_button, "prochaine action disponible ciblée")
+	await tap(KEY_ENTER)
+	check(craft.expansion.built and forage.wood == 0 and craft.expansion_status.text.contains("Déjà construit"), "construit l’appentis une seule fois")
+	check(root.gui_get_focus_owner() == craft.close_button, "aucun focus laissé sur une recette inactive")
+	await tap(KEY_ESCAPE)
+	check(not player.controls_suspended, "dernière fermeture rend le contrôle")
 	print("WORKBENCH_RESULT %d/%d" % [passed, passed + failed])
 	quit(0 if failed == 0 else 1)
 
@@ -75,10 +101,11 @@ func put_player(pos: Vector3) -> void:
 	for frame in range(4):
 		await physics_frame
 
-func tap(key: Key) -> void:
+func tap(key: Key, shift := false) -> void:
 	for down: bool in [true, false]:
 		var event := InputEventKey.new()
 		event.keycode = key
+		event.shift_pressed = shift
 		event.pressed = down
 		Input.parse_input_event(event)
 		Input.flush_buffered_events()
