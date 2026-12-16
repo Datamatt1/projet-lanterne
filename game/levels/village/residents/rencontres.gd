@@ -286,7 +286,7 @@ func _refresh_journal() -> void:
 			if journal.text != text:
 				journal.text = text
 		"livre":
-			journal.text = "Le pli du soir · Terminé"
+			journal.text = "Le pli du soir · Terminé\nBalise : regarde près de la porte du foyer."
 		_:
 			journal.text = ""
 
