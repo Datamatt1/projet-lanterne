@@ -117,7 +117,12 @@ func run() -> void:
 	await tap_key(KEY_ENTER)
 	verify(not ui.panel.visible and not player.controls_suspended and profile.pli_state() == "livre"
 		and forage.inventory.count(forage.Ledger.Storage.BAG, &"wood") == 1, "remise unique puis fermeture au clavier")
-	verify(ui.journal.text == "Le pli du soir · Terminé", "remise : l’indice disparaît immédiatement")
+	var received: bool = ui.journal.text.ends_with("Balise : regarde près de la porte du foyer.")
+	var saved_return: Dictionary = profile.store.load_profile()
+	verify(received and not ui.journal.text.contains("Mina") and saved_return.status == "main"
+		and ui.bind_progress(residents._commit, {"id": "pli_du_soir", "state": saved_return.profile.pli_du_soir})
+		and ui.journal.text.ends_with("Balise : regarde près de la porte du foyer."),
+		"indice du foyer après fermeture et rechargement du pli livré")
 	for point: Vector3 in [Vector3(7,0,-8), Vector3(3.55,0,-8), Vector3(3.55,0,-4), Vector3(3.55,0,3), Vector3(2,0,7)]:
 		verify(await walk(q + point,500), "retour à pied %s" % point)
 	# Chevauchement forcé pour éprouver l'arbitrage, pas un emplacement de livraison.
@@ -125,7 +130,7 @@ func run() -> void:
 	tao.global_position = exit.global_position
 	verify(await walk(exit.global_position,360) and transit.can_cross(), "sortie à portée comme le PNJ de contrôle")
 	await tap()
-	verify(not transit.active and ui.speaker_id.is_empty() and fallthrough[0] == 1, "en chevauchement F ne déclenche que le passage")
+	verify(not transit.active and not ui.visible and ui.speaker_id.is_empty() and fallthrough[0] == 1, "en chevauchement F ne déclenche que le passage")
 	verify(forage.inventory.count(forage.Ledger.Storage.BAG, &"wood") == 1, "sortie sans crédit supplémentaire")
 	var persisted: Dictionary = profile.store.load_profile()
 	verify(persisted.status == "main" and persisted.profile.pli_du_soir == "livre"
