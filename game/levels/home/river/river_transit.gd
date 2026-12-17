@@ -17,6 +17,8 @@ var river: Node3D
 var on_bank := false
 var prompt: Label
 var heading: Label
+var foyer_return_hint: Label
+var _return_from_delivery := false
 var village_transit: Node
 var back_yaw := 0.0
 var back_zoom := 10.3
@@ -42,6 +44,16 @@ func _ready() -> void:
 	heading = make_label(screen, "Berge des Saules", true)
 	prompt.hide()
 	heading.hide()
+	foyer_return_hint = make_label(screen, "Retour au foyer : traverse le pont et suis le panneau « Parcelle ».", false)
+	foyer_return_hint.name = "RetourAuFoyer"
+	foyer_return_hint.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	foyer_return_hint.offset_left = 26
+	foyer_return_hint.offset_right = -26
+	foyer_return_hint.offset_top = 112
+	foyer_return_hint.offset_bottom = 112
+	foyer_return_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	foyer_return_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	foyer_return_hint.hide()
 	village_transit = preload("res://levels/village/village_transit.gd").new()
 	village_transit.name = "VillageTransit"
 	village_transit.bank = self
@@ -71,7 +83,13 @@ func make_label(screen: Control, title: String, top: bool) -> Label:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	return label
 
+func set_foyer_return_hint(enabled: bool) -> void:
+	_return_from_delivery = enabled
+	if not enabled:
+		foyer_return_hint.hide()
+
 func _physics_process(_dt: float) -> void:
+	foyer_return_hint.visible = _return_from_delivery and on_bank and not village_transit.active and not player.controls_suspended
 	prompt.visible = can_cross() and forage.target_at(player.global_position) == null
 	if prompt.visible:
 		prompt.text = "F · Revenir sur la parcelle" if on_bank else "F · Suivre le chemin de la berge"
@@ -87,6 +105,7 @@ func cross() -> void:
 	if not can_cross():
 		return
 	if on_bank:
+		set_foyer_return_hint(false)
 		place(return_to_plot.global_position, back_yaw, back_zoom)
 	else:
 		back_yaw = rig.yaw_goal
