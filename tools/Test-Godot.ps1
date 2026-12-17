@@ -222,9 +222,9 @@ try {
     $env:LANTERNE_TEST_PROFILE_DIR = Join-Path $logs ('lanterne-profile-test-village-habite-' + [guid]::NewGuid().ToString('N'))
     $null = [IO.Directory]::CreateDirectory($env:LANTERNE_TEST_PROFILE_DIR)
     if (-not (Test-Path -LiteralPath (Join-Path $project 'levels/village/residents/_assets_prives') -PathType Container)) {
-        Invoke-Godot -Name 'village-sans-modeles' -Arguments @('--fixed-fps','60','--quit-after','8000','--script','res://levels/village/residents/check_village_habite.gd','--','--sans-modeles') -Marker '^LANTERNE_SANS_MODELES 11/11$' -Minimum 1
+        Invoke-Godot -Name 'village-sans-modeles' -Arguments @('--fixed-fps','60','--quit-after','8000','--script','res://levels/village/residents/check_village_habite.gd','--','--sans-modeles') -Marker '^LANTERNE_SANS_MODELES 12/12$' -Minimum 1
     }
-    Invoke-Godot -Name 'village-habite' -Arguments @('--fixed-fps','60','--quit-after','18000','--script','res://levels/village/residents/check_village_habite.gd') -Marker '^LANTERNE_CARTE_DIALOGUE 49/49$' -Minimum 1
+    Invoke-Godot -Name 'village-habite' -Arguments @('--fixed-fps','60','--quit-after','18000','--script','res://levels/village/residents/check_village_habite.gd') -Marker '^LANTERNE_CARTE_DIALOGUE 58/58$' -Minimum 1
 
     $env:LANTERNE_TEST_PROFILE_DIR = Join-Path $logs ('lanterne-profile-test-balise-retour-' + [guid]::NewGuid().ToString('N'))
     $null = [IO.Directory]::CreateDirectory($env:LANTERNE_TEST_PROFILE_DIR)
