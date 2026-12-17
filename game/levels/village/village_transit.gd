@@ -56,12 +56,14 @@ func cross() -> void:
 		return
 	if active:
 		if is_instance_valid(inhabitants):
+			bank.set_foyer_return_hint(inhabitants.ui.pli.state() == "livre")
 			inhabitants.on_exit()
 		bank.place(entrance.global_position + Vector3(-1.48,0,0),previous_yaw,previous_size)
 		village.hide()
 		village.process_mode=Node.PROCESS_MODE_DISABLED
 		bank.river.show()
 	else:
+		bank.set_foyer_return_hint(false)
 		if not is_instance_valid(village):
 			village=VillageScene.instantiate() as Node3D
 			village.embedded=true

@@ -286,7 +286,8 @@ func _refresh_journal() -> void:
 			if journal.text != text:
 				journal.text = text
 		"livre":
-			journal.text = "Le pli du soir · Terminé\nBalise : regarde près de la porte du foyer."
+			var retour := "Retour : prends le chemin de la Berge, au sud du village.\n" if paths != null else ""
+			journal.text = "Le pli du soir · Terminé\n" + retour + "Balise : regarde près de la porte du foyer."
 		_:
 			journal.text = ""
 

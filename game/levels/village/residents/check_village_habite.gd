@@ -48,6 +48,7 @@ func run() -> void:
 		and await walk(bank.entrance.global_position + Vector3(-.25,0,0),260), "départ à pied de la parcelle")
 	await tap()
 	verify(bank.on_bank, "F vers la Berge")
+	verify(not bank.foyer_return_hint.visible, "pas de guidage retour pendant le trajet aller")
 	var origin: Vector3 = bank.river.global_position
 	for point: Vector3 in [Vector3(-3.55,0,1.65), Vector3(3.4,0,1.65), Vector3(7.7,0,1.63), Vector3(8.35,0,1.64)]:
 		verify(await walk(origin + point,320), "franchissement physique %s" % point)
@@ -62,7 +63,7 @@ func run() -> void:
 		player.global_position = transit.village.get_node("Markers/Exit").global_position
 		await frames(9)
 		await tap()
-		verify(not transit.active and bank.on_bank, "sans pack : retour Berge inchangé")
+		verify(not transit.active and bank.on_bank and not bank.foyer_return_hint.visible, "sans pack : retour Berge inchangé et sans indice")
 		print("LANTERNE_SANS_MODELES %d/%d" % [passed, passed+failed])
 		quit(0 if failed == 0 else 1)
 		return
@@ -117,6 +118,8 @@ func run() -> void:
 	await tap_key(KEY_ENTER)
 	verify(not ui.panel.visible and not player.controls_suspended and profile.pli_state() == "livre"
 		and forage.inventory.count(forage.Ledger.Storage.BAG, &"wood") == 1, "remise unique puis fermeture au clavier")
+	verify(ui.journal.text.contains("chemin de la Berge, au sud du village"), "le journal indique la sortie après la remise")
+	await shot("91-01-journal-retour-village.png")
 	var received: bool = ui.journal.text.ends_with("Balise : regarde près de la porte du foyer.")
 	var saved_return: Dictionary = profile.store.load_profile()
 	verify(received and not ui.journal.text.contains("Mina") and saved_return.status == "main"
@@ -136,6 +139,15 @@ func run() -> void:
 	verify(persisted.status == "main" and persisted.profile.pli_du_soir == "livre"
 		and forage.inventory.count(forage.Ledger.Storage.BAG, &"wood") == 1,
 		"dialogue F : suivi et récompense écrits ensemble")
+	verify(bank.foyer_return_hint.visible and bank.foyer_return_hint.text.contains("panneau « Parcelle »"), "sur la berge : rappel du pont et du panneau Parcelle")
+	await shot("91-02-rappel-pont.png")
+	for point: Vector3 in [Vector3(3.38,0,1.65), Vector3(-3.52,0,1.65), Vector3(-5.1,0,2.8)]:
+		verify(await walk(origin + point, 320), "retour à pied par le pont : %s" % point)
+	verify(await walk(bank.river.return_marker.global_position, 320) and bank.prompt.visible, "panneau Parcelle rejoint depuis le pont")
+	await tap()
+	verify(not bank.on_bank and not bank.foyer_return_hint.visible, "rappel retiré au retour sur la parcelle")
+	var decor := home.get_node("Decoration")
+	verify(decor.facade_balise.balise_visible(), "la balise est allumée au retour sur la parcelle")
 	clear_move()
 	print("LANTERNE_CARTE_DIALOGUE %d/%d" % [passed, passed+failed])
 	quit(0 if failed == 0 else 1)
