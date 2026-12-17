@@ -32,11 +32,11 @@ func run() -> void:
 	var transit = bank.village_transit
 	var forage: LanterneForageSession = home.get_node("Forage")
 	var fixture_mode := "--sans-modeles" not in OS.get_cmdline_user_args()
-	if fixture_mode and not Residents.assets_ready():
+	if fixture_mode and not Residents.assets_ready() and "--figurines" not in OS.get_cmdline_user_args():
 		transit._resident_fixture_factory = make_fixture
 		print("MODE silhouettes synthétiques (aucun modèle privé nécessaire)")
 	elif fixture_mode:
-		print("MODE modèles locaux (jamais en CI publique)")
+		print("MODE figurines publiques" if not Residents.assets_ready() else "MODE modèles locaux (jamais en CI publique)")
 	await frames(9)
 	verify(not home.has_node("HomeProfile"), "profil réel désactivé")
 	var isolated := OS.get_environment("LANTERNE_TEST_PROFILE_DIR").simplify_path()
@@ -52,13 +52,16 @@ func run() -> void:
 	var origin: Vector3 = bank.river.global_position
 	for point: Vector3 in [Vector3(-3.55,0,1.65), Vector3(3.4,0,1.65), Vector3(7.7,0,1.63), Vector3(8.35,0,1.64)]:
 		verify(await walk(origin + point,320), "franchissement physique %s" % point)
+	await shot("entree-village-berge.png")
 	await tap()
 	verify(transit.active, "F vers le village")
 	if not transit.active:
 		quit(1)
 		return
 	if not fixture_mode:
-		verify(not is_instance_valid(transit.inhabitants), "sans pack : aucune population partielle")
+		verify(is_instance_valid(transit.inhabitants) and transit.inhabitants.actors.size() == 24
+			and transit.inhabitants.actors.has("mina") and transit.inhabitants.actors.has("tao"),
+			"sans modèles privés : les 24 habitants et la quête sont présents")
 		verify(profile.pli_state() == "a_proposer" and profile.snapshot().version == 1, "sans pack : aucun déblocage/migration")
 		player.global_position = transit.village.get_node("Markers/Exit").global_position
 		await frames(9)
@@ -85,8 +88,9 @@ func run() -> void:
 		and await walk(tao.global_position + Vector3(-.2,0,-.8),260) and player.is_on_floor(), "boîte atteinte à pied sans téléportation")
 	await tap()
 	verify(ui.speaker_id == "tao" and transit.active and fallthrough[0] == 0, "F ouvre seulement le dialogue de Tao")
+	await shot("tao-et-dialogue.png")
 	animate(tao, &"Wave")
-	verify(root.gui_get_focus_owner() == ui.accept, "Tao : action principale sélectionnée à l’ouverture")
+	verify(root.gui_get_focus_owner() == ui.accept and ui.accept.text == "Accepter la quête", "Tao : la quête est sélectionnée à l’ouverture")
 	await tap_key(KEY_TAB)
 	verify(root.gui_get_focus_owner() == ui._close_button, "Tab sélectionne le refus")
 	await tap_key(KEY_ENTER)
@@ -106,7 +110,7 @@ func run() -> void:
 	await tap()
 	verify(ui.speaker_id == "mina" and transit.active and fallthrough[0] == 0, "F ouvre seulement le dialogue de Mina")
 	animate(mina, &"Wave")
-	verify(root.gui_get_focus_owner() == ui.accept, "Mina : Remettre le pli sélectionné")
+	verify(root.gui_get_focus_owner() == ui.accept and ui.accept.text == "Remettre la lettre", "Mina : Remettre la lettre sélectionné")
 	var filled := forage.inventory.exchange({}, {&"stone": 240})
 	await tap_key(KEY_ENTER)
 	verify(filled and profile.pli_state() == "confie" and ui.journal.text.contains("près de la bibliothèque")

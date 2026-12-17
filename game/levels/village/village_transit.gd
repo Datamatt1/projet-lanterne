@@ -22,8 +22,8 @@ func _ready() -> void:
 	entrance=Marker3D.new()
 	entrance.name="VersLeVillage"
 	bank.river.add_child(entrance)
-	entrance.position=Vector3(8.35,.04,1.64)
-	bank.river.signpost(Vector3(8.52,0,2.52),"Village des Saules",bank.river.matte("#62483d"),bank.river.matte("#b68a62"),bank.river.matte("#f4d197"))
+	entrance.position=bank.river.VILLAGE_ENTRY
+	bank.river.village_gateway()
 	var layer := CanvasLayer.new()
 	layer.layer=3
 	add_child(layer)
@@ -71,7 +71,7 @@ func cross() -> void:
 			add_child(village)
 		village.process_mode=Node.PROCESS_MODE_INHERIT
 		village.show()
-		if not is_instance_valid(inhabitants) and (_resident_fixture_factory.is_valid() or Residents.assets_ready()):
+		if not is_instance_valid(inhabitants):
 			var save := player.get_parent().get_node_or_null("HomeProfile")
 			inhabitants = Residents.new()
 			inhabitants.name = "Habitants"

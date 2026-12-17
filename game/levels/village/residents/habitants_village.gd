@@ -1,5 +1,6 @@
 extends Node3D
-## Shared village controller. Art is optional and kept outside public source.
+## Le village utilise les modèles locaux disponibles ou les figurines publiques.
+const Figurines := preload("res://levels/village/residents/figurines.gd")
 const Dialogues := preload("res://levels/village/residents/rencontres.gd")
 const Sentiers := preload("res://levels/village/residents/sentiers.gd")
 const MODEL_DIR := "res://levels/village/residents/_assets_prives"
@@ -30,12 +31,14 @@ func setup(owner_transit: Node3D, save: Node, fixture_factory: Callable) -> bool
 			art = fixture_factory.call(idx)
 		else:
 			var asset := "%s/PNJ%02d.glb" % [MODEL_DIR, idx]
-			var scene := load(asset) as PackedScene
+			var scene := load(asset) as PackedScene if ResourceLoader.exists(asset, "PackedScene") else null
 			if scene != null:
 				art = scene.instantiate() as Node3D
 			var art_path := "%s/PNJ%02d.png" % [MODEL_DIR, idx]
 			if ResourceLoader.exists(art_path, "Texture2D"):
 				ui.portraits[id] = load(art_path)
+		if art == null:
+			art = Figurines.make_resident(idx)
 		if art == null:
 			ui.free()
 			ui = null
@@ -74,7 +77,7 @@ func _commit(data: Dictionary, reward: bool) -> bool:
 	var result: String = profile.commit_pli(data, reward)
 	match result:
 		"bag_full":
-			ui.failure_detail = "Ton sac est plein. Fais une place pour la récompense et reparle à Mina : tu as toujours le pli."
+			ui.failure_detail = "Ton sac est plein. Fais une place pour la récompense et reparle à Mina : tu as toujours la lettre."
 		"save_unavailable":
 			ui.failure_detail = "La remise n’a pas pu être confirmée. Si la sauvegarde est bloquée, ferme cette fenêtre et relance le jeu."
 	return result == "ok"

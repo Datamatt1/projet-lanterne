@@ -69,15 +69,15 @@ func speak(id: String, record: Dictionary, phase: String) -> Dictionary:
 		"tao":
 			match phase:
 				"a_proposer":
-					return {"text": "Tu passes à la bibliothèque ? Mina attend un pli. Peux-tu le lui porter ?", "action": "accepter_pli"}
+					return {"text": "Tu passes à la bibliothèque ? Mina attend une lettre. Tu peux la lui apporter ?", "action": "accepter_pli"}
 				"confie":
 					return {"text": "Mina est souvent à la bibliothèque. Merci de faire le détour.", "action": ""}
 				"livre":
-					return {"text": "Pli remis ! Merci. Ça me laisse le temps d’aller écouter Noé.", "action": ""}
+					return {"text": "Tu as terminé la quête ! Merci. Ça me laisse le temps d’aller écouter Noé.", "action": ""}
 		"mina":
 			if phase == "confie":
-				return {"text": "Le pli de Tao ? Attends, je marque ma page.", "action": "remettre_pli"}
+				return {"text": "La lettre de Tao ? Attends, je marque ma page.", "action": "remettre_pli"}
 			if phase == "livre":
-				return {"text": "Merci pour le pli ! De retour au foyer, regarde près de ta porte. Une petite balise t’y attend.", "action": ""}
+				return {"text": "Merci pour la lettre ! De retour au foyer, regarde près de ta porte. Une petite balise t’y attend.", "action": ""}
 	return {"text": record.line, "action": ""}
 

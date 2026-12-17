@@ -12,6 +12,7 @@ const Z_MIN := -10.0
 const Z_MAX := 10.0
 const BRIDGE_Z := 1.65
 const BRIDGE_HALF := 1.0
+const VILLAGE_ENTRY := Vector3(8.35, 0.04, 1.64)
 
 @onready var arrival: Marker3D = $Arrival
 @onready var return_marker: Marker3D = $Return
@@ -55,12 +56,12 @@ func _ready() -> void:
 		rng.randf_range(.12, .77)
 	for chain: Array in [
 		[Vector2(-9.0, 3.05), Vector2(-6.6, 3.03), Vector2(-4.3, 2.42), Vector2(-2.9, 1.65)],
-		[Vector2(3.2, 1.65), Vector2(4.9, 1.47), Vector2(5.4, 0.20), Vector2(4.5, -2.35)],
-		[Vector2(3.2, 1.68), Vector2(4.92, 3.17), Vector2(6.7, 4.65), Vector2(8.0, 3.8), Vector2(8.2, 1.7), Vector2(5.0, 1.50)],
+		[Vector2(4.76, 1.71), Vector2(5.30, 0.68), Vector2(5.34, -0.38), Vector2(4.5, -2.35)],
+		[Vector2(3.2, 1.65), Vector2(4.8, 1.71), Vector2(6.2, 1.79), Vector2(7.5, 1.71), Vector2(VILLAGE_ENTRY.x, VILLAGE_ENTRY.z), Vector2(10.65, 1.64)],
 	]:
 		trail(chain, path, chalk)
 	build_bridge(timber, wood_light, under, metal, glow)
-	for point: Vector3 in [Vector3(8.15, 0, 5.85), Vector3(-6.5, 0, -3.4), Vector3(7.5, 0, -5.35), Vector3(-7.5, 0, 6.7), Vector3(9.6, 0, 1.6)]:
+	for point: Vector3 in [Vector3(8.15, 0, 5.85), Vector3(-6.5, 0, -3.4), Vector3(7.5, 0, -5.35), Vector3(-7.5, 0, 6.7), Vector3(9.9, 0, -0.75)]:
 		willow(point, rng.randf_range(0.69, 0.98) if point.x != 8.15 else 1.20, timber, deep_leaves, leaves, tips)
 	var reed_bed := Leaves.new()
 	for i in range(92):
@@ -304,6 +305,24 @@ func build_bridge(dark: Material, oak: Material, shade: Material, metal: Materia
 	lamp(Vector3(-3.17, 0, BRIDGE_Z - 0.94), dark, metal, glow)
 	lamp(Vector3(3.17, 0, BRIDGE_Z + 0.94), dark, metal, glow)
 
+func village_gateway() -> void:
+	var beams := timber_ink("#62483d", true)
+	var caps := timber_ink("#af825c", false)
+	var iron := matte("#596c70")
+	var amber := matte("#ffbf63", 1.55)
+	# Le seuil cadre le chemin sans le bloquer, et le texte reste sur le côté.
+	for z: float in [0.87, 2.43]:
+		var pier := Vector3(8.95, 0.0, z)
+		block(pier + Vector3.UP * .66, Vector3(.16, 1.32, .16), beams)
+		block(pier + Vector3.UP * 1.31, Vector3(.23, .10, .23), caps)
+		block(pier + Vector3.UP * .10, Vector3(.23, .20, .23), iron)
+	block(Vector3(8.95, 1.45, 1.65), Vector3(.19, .16, 1.76), caps)
+	lamp(Vector3(8.55, 0.0, 2.63), beams, iron, amber)
+	signpost(Vector3(7.58, 0.0, .85), "Village →", beams, matte("#b68a62"), matte("#fff0bf"), .0068)
+	for j in range(5):
+		block(Vector3(8.56 + float(j) * .112, .020, 1.65),
+			Vector3(.095, .025, 1.02), caps if j % 2 == 0 else beams)
+
 func trail(points: Array, mat: Material, fleck: Material) -> void:
 	var samples: Array[Vector3] = []
 	for i in range(points.size()-1):
@@ -401,7 +420,7 @@ func lamp(p: Vector3, wood: Material, iron: Material, glow: Material) -> void:
 	l.omni_range = 2.8
 	add_child(l)
 
-func signpost(p: Vector3, words: String, dark: Material, face: Material, ink: StandardMaterial3D) -> void:
+func signpost(p: Vector3, words: String, dark: Material, face: Material, ink: StandardMaterial3D, lettering: float = .004) -> void:
 	block(p + Vector3(0, 0.49, 0), Vector3(0.11, 0.96, 0.12), dark)
 	block(p + Vector3(0, 0.89, 0.006), Vector3(1.13, 0.34, 0.13), dark)
 	block(p + Vector3(0, 0.89, 0.077), Vector3(1.06, 0.28, 0.017), face)
@@ -409,7 +428,7 @@ func signpost(p: Vector3, words: String, dark: Material, face: Material, ink: St
 	label.position = p + Vector3(0, 0.89, 0.096)
 	label.modulate = ink.albedo_color
 	label.text = words
-	label.pixel_size = 0.0040
+	label.pixel_size = lettering
 	label.font_size = 23
 	label.outline_size = 3
 	add_child(label)
