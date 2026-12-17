@@ -2,7 +2,7 @@ extends CanvasLayer
 ## Adaptateur du prototype. La scène injecte le joueur, les acteurs et un itinéraire par paire de repères.
 const Residents := preload("res://levels/village/residents/habitants.gd")
 const Pli := preload("res://levels/village/residents/pli_transaction.gd")
-const PLI_OBJECTIVE := "Le pli du soir · Remettre le pli à Mina"
+const PLI_OBJECTIVE := "Quête du soir · Retrouver Mina"
 const MINA_LANDMARKS := {"bibliotheque": "la bibliothèque", "place": "la place"}
 const REACH := 2.0
 const MINUTES_PER_REAL_SECOND := 1.7
@@ -264,14 +264,14 @@ func _show_dialogue() -> void:
 	offered = answer.action
 	accept.visible = _commit.is_valid() and not offered.is_empty()
 	_close_button.text = "Pas maintenant · Échap" if accept.visible else "Fermer · Échap"
-	accept.text = "Accepter le pli" if offered == "accepter_pli" else "Remettre le pli"
+	accept.text = "Accepter la quête" if offered == "accepter_pli" else "Remettre la lettre"
 
 func _choose() -> void:
 	if not panel.visible or not _near(speaker_id) or offered.is_empty():
 		return
 	failure_detail = ""
 	if not pli.attempt(speaker_id, offered, _commit):
-		body.text = "Le pli n’a pas pu être enregistré. Tu peux réessayer." if failure_detail.is_empty() else failure_detail
+		body.text = "La quête n’a pas pu être enregistrée. Tu peux réessayer." if failure_detail.is_empty() else failure_detail
 		return
 	_refresh_journal()
 	_show_dialogue()
@@ -287,7 +287,7 @@ func _refresh_journal() -> void:
 				journal.text = text
 		"livre":
 			var retour := "Retour : prends le chemin de la Berge, au sud du village.\n" if paths != null else ""
-			journal.text = "Le pli du soir · Terminé\n" + retour + "Balise : regarde près de la porte du foyer."
+			journal.text = "Quête du soir · Terminée\n" + retour + "Balise : regarde près de la porte du foyer."
 		_:
 			journal.text = ""
 

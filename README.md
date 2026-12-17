@@ -19,7 +19,7 @@ Importez `game/project.godot` avec **Godot 4.8 standard** (GDScript, rendu Compa
 2. Suivez le **chemin de l’Est**, puis utilisez **F** au passage vers la Berge. Traversez le pont et longez la rive jusqu’au panneau **Village des Saules**. Appuyez sur **F** pour entrer.
 3. Le panneau au bout du chemin sud permet de revenir à la Berge avec **F**. Reprenez le chemin en sens inverse pour rentrer au foyer.
 
-**Village vide ?** C’est normal dans une copie publique sans les modèles des habitants. On peut quand même visiter le village et revenir au foyer. Avec le lot de modèles local autorisé, parlez à Tao avec **F** : il passe près de la boîte aux lettres au début de la visite. Après avoir accepté son pli, le journal indique où chercher Mina. Voir [Habitants des Saules](docs/HABITANTS_DES_SAULES.md) pour le lot local et [Village des Saules](docs/VILLAGE_DES_SAULES.md) pour le trajet.
+**Première quête au village.** Après le pont, suivez le chemin jusqu’au portique du Village des Saules. Parlez à Tao avec **F** : il passe près de la boîte aux lettres au début de la visite. Après avoir accepté la quête, le journal indique où chercher Mina. Les habitants ont un visuel même sans les modèles locaux. Voir [Habitants des Saules](docs/HABITANTS_DES_SAULES.md) pour le lot local et [Village des Saules](docs/VILLAGE_DES_SAULES.md) pour le trajet.
 
 Pour les premiers essais de la parcelle, voir la [recette historique](docs/PARCELLE_JOUABLE.md).
 

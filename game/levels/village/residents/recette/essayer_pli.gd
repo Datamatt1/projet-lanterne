@@ -30,13 +30,14 @@ func _start() -> void:
 	var profile: Node = home.enable_profile(scratch)
 	var bank: Node3D = home.get_node("RiverTransit")
 	var transit: Node3D = bank.village_transit
-	transit._resident_fixture_factory = Silhouettes.make_fixture
+	if "--silhouettes" in args:
+		transit._resident_fixture_factory = Silhouettes.make_fixture
 	root.title = "Projet Lanterne · Recette du pli (partie de test)"
 	var layer := CanvasLayer.new()
 	layer.layer = 12
 	home.add_child(layer)
 	var badge := Label.new()
-	badge.text = "RECETTE · Silhouettes et sauvegarde de test"
+	badge.text = "RECETTE · Sauvegarde de test"
 	badge.position = Vector2(26, 15)
 	badge.add_theme_constant_override("outline_size", 5)
 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
